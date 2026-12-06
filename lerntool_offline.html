@@ -3705,6 +3705,41 @@ function bruecheSetzen(wurzel){
     });
     fertig();
   });
+  tiefSetzen(wurzel);
+}
+/* Indizes: F_N, E_kin, η_ges, F_x,res, log_a  ->  echte Tiefstellung */
+const TIEF_RE=/([A-Za-zα-ωΑ-Ωϑ])_([A-Za-zäöüÄÖÜß0-9⊥∥]+(?:,(?=[a-zäöü]{2})[a-zäöü]+)?)/g;
+function tiefSetzen(wurzel){
+  if(!wurzel||wurzel.nodeType!==1||wurzel.closest(BR_AUS)) return;
+  const tw=document.createTreeWalker(wurzel,NodeFilter.SHOW_TEXT,{acceptNode:n=>
+    n.nodeValue.indexOf('_')>=0 && n.parentElement && !n.parentElement.closest(BR_AUS+',SUB,SUP')
+      ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT});
+  const knoten=[]; while(tw.nextNode()) knoten.push(tw.currentNode);
+  knoten.forEach(n=>{
+    const s=n.nodeValue; TIEF_RE.lastIndex=0; if(!TIEF_RE.test(s)) return;
+    const frag=document.createDocumentFragment(); let letzt=0, m; TIEF_RE.lastIndex=0;
+    while((m=TIEF_RE.exec(s))){
+      frag.appendChild(document.createTextNode(s.slice(letzt,m.index)+m[1]));
+      const sub=document.createElement('sub'); sub.textContent=m[2]; frag.appendChild(sub);
+      letzt=m.index+m[0].length;
+    }
+    frag.appendChild(document.createTextNode(s.slice(letzt)));
+    n.parentNode.replaceChild(frag,n);
+  });
+}
+/* dasselbe in den Zeichnungen (SVG-Text) */
+function vTief(svg){
+  svg.querySelectorAll('text').forEach(t=>{
+    if(t.querySelector('tspan')) return;
+    const s=t.textContent; TIEF_RE.lastIndex=0; if(!TIEF_RE.test(s)) return;
+    t.textContent=''; let letzt=0, m, tief=false; TIEF_RE.lastIndex=0;
+    const stueck=(txt,unten)=>{ if(!txt) return; const ts=document.createElementNS(VNS,'tspan'); ts.textContent=txt;
+      if(unten){ ts.setAttribute('font-size','72%'); ts.setAttribute('dy','0.42em'); }
+      else if(tief){ ts.setAttribute('dy','-0.3em'); }
+      tief=unten; t.appendChild(ts); };
+    while((m=TIEF_RE.exec(s))){ stueck(s.slice(letzt,m.index)+m[1],false); stueck(m[2],true); letzt=m.index+m[0].length; }
+    stueck(s.slice(letzt),false);
+  });
 }
 /* Alles, was später auf der Seite erscheint, gleich mit setzen */
 (function bruchBeobachter(){
@@ -4422,6 +4457,7 @@ function mountViz(wurzel){
       try{ v.zeichne(svg,stand,erg,neu); }
       catch(e){ ve(svg,'text',{x:20,y:30,class:'vtxt'},'Zeichnung nicht darstellbar'); }
       try{ vBrueche(svg); }catch(e){}
+      try{ vTief(svg); }catch(e){}
       if(v.werte){
         wBox.innerHTML=v.werte(stand,erg).map(w=>
           '<div class="vwert'+(w[2]?' '+w[2]:'')+'"><span>'+vtief(w[0])+'</span><b>'+w[1]+'</b></div>').join('');

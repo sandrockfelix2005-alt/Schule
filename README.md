@@ -112,6 +112,7 @@ Beide bündeln alles in einer App für Handy und PC:
 | **Erklärvideos** | In jedem der 37 Lernkapitel 1–5 passende Videos bei Studyflix (125 Links, aus deren Video-Übersicht ausgewählt und auf Erreichbarkeit geprüft) |
 | **Rechengesetze** | Formelsammlung → Reiter „Rechengesetze“: alle Potenz-, Wurzel- und Logarithmengesetze mit Beispielen und typischen Fehlern; auch über die Suche und aus den Kapiteln erreichbar |
 | **Brüche** | Werden beim Anzeigen überall als Bruch mit Bruchstrich gesetzt (Kapitel, Rechentrainer, Quiz, Zeichnungen), auch Einheiten wie m/s, kN/m² oder €/m³; Daten (03/2023), Betonsorten (C25/30) und Wortpaare (und/oder) bleiben mit Schrägstrich |
+| **Tiefstellung** | Indizes wie F_N, E_kin, η_ges oder log_a werden beim Anzeigen echt tiefgestellt (Kapitel, Formelsammlung, Trainer, Zeichnungen); Deutsch bleibt unverändert |
 | **Lexikon** | 74 Begriffe mit ausführlicher Erklärung |
 | **`tools/bauen.py`** | baut die drei Fassungen neu – nach einem Container-Reset genügt dieser Aufruf |
 | **Notizen** | eigene Merker je Modul (bleiben auf dem Gerät) |
