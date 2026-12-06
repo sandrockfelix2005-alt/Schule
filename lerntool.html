@@ -1,4 +1,7 @@
 <title>Lerntool Bautechnik · Semester 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
   :root{
     --ground:#F4F6F8; --surface:#FFFFFF; --surface-2:#EEF1F5;
@@ -665,6 +668,210 @@
     h1{font-size:24px}
     .layout{display:block}
   }
+  /* ================= DESIGN 2026 =================
+     VOICE  Lernwerkzeug für jeden Tag: ruhig, klar, sehr gut lesbar
+     IDEA   die Baustelle: Betongrau, weiße Tafeln, Signalgelb für das, was gerade dran ist
+     PICTURE der Inhalt selbst; Zeichnungen in Planblau und Signalorange
+     COLOUR Beton #ECEBE7, Weiß, Tinte #15171A, Signalgelb #FFC21A als Fläche, Planblau #1F5FBF, Signalorange #E2580C
+     TYPE   Archivo 800 für Überschriften, Inter für Text
+     LAYOUT Aufbau bleibt: Seitenleiste am Laptop, Leiste oben am Handy */
+  :root{
+    --ground:#ECEBE7; --surface:#FFFFFF; --surface-2:#F4F3F0;
+    --ink:#15171A; --muted:#55595F; --line:#D6D4CE; --line-soft:#E6E4DF;
+    --accent:#FFC21A; --accent-deep:#7D5800; --accent-soft:#FFF4D1; --auf-accent:#16130A;
+    --mark:#E2580C; --mark-deep:#B8440A; --mark-soft:#FDE9DD;
+    --blue:#1F5FBF; --grid:#E3E1DC;
+    --good:#1C7A4C; --good-bg:#E2F3EA; --fehler:#C0261C; --fehler-bg:#FCE9E7; --fehler-line:#F0C3BE;
+    --schule:#1F4E99; --schule-bg:#E7EEF9; --schule-line:#C2D3EE;
+    --radius:14px; --maxw:900px; --lesebreite:720px; --kapbreite:1040px;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --display:"Archivo","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --schatten:0 1px 2px rgba(20,22,26,.06),0 2px 8px rgba(20,22,26,.04);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --ground:#111315; --surface:#1A1D21; --surface-2:#22262B;
+      --ink:#EDEEF0; --muted:#A3A9B1; --line:#30353C; --line-soft:#272B31;
+      --accent:#FFC21A; --accent-deep:#FFD35A; --accent-soft:#2D2614;
+      --mark:#FF8F3F; --mark-deep:#FFA765; --mark-soft:#33241A;
+      --blue:#7DAEFF; --grid:#1E2227;
+      --good:#5FCB92; --good-bg:#16291F; --fehler:#FF8B80; --fehler-bg:#2E1B19; --fehler-line:#4C2C28;
+      --schule:#8EB4F0; --schule-bg:#18233A; --schule-line:#2C4468;
+      --schatten:0 1px 2px rgba(0,0,0,.3);
+    }
+  }
+  :root[data-theme="light"]{
+    --ground:#ECEBE7; --surface:#FFFFFF; --surface-2:#F4F3F0;
+    --ink:#15171A; --muted:#55595F; --line:#D6D4CE; --line-soft:#E6E4DF;
+    --accent:#FFC21A; --accent-deep:#7D5800; --accent-soft:#FFF4D1;
+    --mark:#E2580C; --mark-deep:#B8440A; --mark-soft:#FDE9DD;
+    --blue:#1F5FBF; --grid:#E3E1DC;
+    --good:#1C7A4C; --good-bg:#E2F3EA; --fehler:#C0261C; --fehler-bg:#FCE9E7; --fehler-line:#F0C3BE;
+    --schule:#1F4E99; --schule-bg:#E7EEF9; --schule-line:#C2D3EE;
+    --schatten:0 1px 2px rgba(20,22,26,.06),0 2px 8px rgba(20,22,26,.04);
+  }
+  :root[data-theme="dark"]{
+    --ground:#111315; --surface:#1A1D21; --surface-2:#22262B;
+    --ink:#EDEEF0; --muted:#A3A9B1; --line:#30353C; --line-soft:#272B31;
+    --accent:#FFC21A; --accent-deep:#FFD35A; --accent-soft:#2D2614;
+    --mark:#FF8F3F; --mark-deep:#FFA765; --mark-soft:#33241A;
+    --blue:#7DAEFF; --grid:#1E2227;
+    --good:#5FCB92; --good-bg:#16291F; --fehler:#FF8B80; --fehler-bg:#2E1B19; --fehler-line:#4C2C28;
+    --schule:#8EB4F0; --schule-bg:#18233A; --schule-line:#2C4468;
+    --schatten:0 1px 2px rgba(0,0,0,.3);
+  }
+  body{background:var(--ground);background-image:none;font-size:16.5px;line-height:1.65;text-rendering:optimizeLegibility}
+  ::selection{background:var(--accent);color:#16130A}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  main{padding:44px clamp(18px,4vw,52px) 100px}
+
+  /* Schrift */
+  h1{font-family:var(--display);font-size:clamp(30px,3.4vw,42px);font-weight:800;line-height:1.08;letter-spacing:-.025em;margin:0 0 12px}
+  h2{font-family:var(--display);font-size:24px;font-weight:750;letter-spacing:-.015em;line-height:1.2;border-top:none;padding-top:0;margin:44px 0 14px}
+  h3{font-size:18px;font-weight:700;line-height:1.35}
+  .lead{font-size:17.5px;line-height:1.6;color:var(--muted);max-width:62ch;margin-bottom:26px}
+  .kicker{font-family:var(--sans);font-size:14.5px;font-weight:650;text-transform:none;letter-spacing:0;color:var(--accent-deep);margin-bottom:8px}
+  strong{font-weight:700}
+  ul,ol{padding-left:22px}
+  li{margin:6px 0}
+
+  /* Kleine Beschriftungen: in normaler Schrift statt Großbuchstaben-Code */
+  .eyebrow,.semlbl,.brand-txt span,th,.kapbody th,.fc-face .tag,.lexd .fach,.sres .typ,.kauf .knr,.frow .fth,.amarke,.tstoff .tsl,
+  .tpmark,.termtag .tmark,.viz .vlabel,.qmeta,.blattthema,.rth,.rweg .lbl,.umark,.dok .badge,.seg button,.rscore,.side-progress,
+  .kapitem .kmeta,.kopfkopf,.panel.fehler li b{font-family:var(--sans);text-transform:none;letter-spacing:0}
+  .eyebrow{font-size:13px;font-weight:650;color:var(--muted);margin:22px 0 6px 10px}
+  .semlbl{font-size:13px;font-weight:650}
+  .rth,.viz .vlabel,.qmeta,.fc-face .tag{font-size:13.5px;font-weight:650}
+  .rscore,.kapitem .kmeta,.side-progress{font-size:13px}
+  th{font-size:13.5px;font-weight:700;color:var(--ink)}
+
+  /* Seitenleiste */
+  .sidebar{width:264px;background:var(--surface);border-right:1px solid var(--line);padding:22px 14px}
+  .brand-mark{background:var(--accent);border:none;color:#16130A;font-family:var(--display);font-weight:800;border-radius:10px;font-size:15px}
+  .brand-txt strong{font-family:var(--display);font-size:17px;font-weight:800;letter-spacing:-.01em}
+  .brand-txt span{font-size:13px;color:var(--muted)}
+  nav a{font-size:15px;font-weight:550;padding:9px 12px;border-radius:10px;border:none;gap:10px}
+  nav a .n{display:none}
+  nav a:hover{background:var(--surface-2)}
+  nav a.active{background:var(--accent);color:#16130A;font-weight:700}
+  nav a.active:hover{background:var(--accent)}
+  .bar{height:8px;border:none;background:var(--surface-2)}
+  .bar > i{background:var(--good)}
+  .gsearch,.semsel,.search{font-size:15px;border-radius:10px}
+
+  /* Flächen */
+  .panel,.stat,.qbox,.rbox,.kapitem,.larskarte,.viz,.fc-face,.lexd,.sres,.kauf,details,.syncbox{border-radius:var(--radius);box-shadow:var(--schatten)}
+  .panel{padding:20px 22px}
+  .panel.tip{border-left:5px solid var(--accent)}
+  .stat{padding:18px}
+  .stat .num{font-family:var(--display);font-size:36px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+  .stat .lbl{font-size:14.5px}
+  table{font-size:15px}
+  th,td{padding:9px 12px}
+
+  /* Umschalter und Auswahl-Chips */
+  .seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:none;border-radius:12px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+  .seg button{font-size:14.5px;font-weight:600;color:var(--muted);background:transparent;border-radius:9px;padding:8px 15px;min-height:40px}
+  .seg button:hover{color:var(--ink)}
+  .seg button.on{background:var(--ink);color:var(--surface);font-weight:700}
+  .modpick button{font-size:14.5px;font-weight:550;padding:8px 15px;min-height:40px;border-radius:999px}
+  .modpick button:hover{border-color:var(--ink)}
+  .modpick button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+
+  /* Knöpfe: gelb heißt „das ist der nächste Schritt“ */
+  .reingabe button,.qknoepfe button,.blattsteuer button,.kopfeingabe button,.kapnav button,.fc-controls button,.timerbar button,.syncknoepfe button{border-radius:10px;font-weight:600;min-height:44px}
+  .reingabe button.prim,.qknoepfe button.prim,.blattsteuer button.prim,.kopfeingabe button.prim,.dok .dbtn .prim{background:var(--accent);border-color:var(--accent);color:#16130A;font-weight:700}
+  .reingabe input,.kopfeingabe input{font-size:17px;border-radius:10px}
+
+  /* Lernkapitel: Lesetext groß und ruhig */
+  .kapitem{border-radius:12px}
+  .kapitem.on{border-color:var(--ink);background:var(--accent-soft)}
+  .kapbody{font-size:17px}
+  .kapbody p,.kapbody ul,.kapbody ol{font-size:17px;line-height:1.75}
+  .kapbody h1{font-family:var(--display);font-size:34px;font-weight:800;line-height:1.1;letter-spacing:-.025em;border-top:none;padding-top:8px;margin-top:30px}
+  .kapbody h1 + h1{font-family:var(--sans);font-size:21px;font-weight:600;letter-spacing:0;color:var(--muted)}
+  .kapbody h2{font-family:var(--display);font-size:26px;font-weight:750;letter-spacing:-.015em;line-height:1.2;margin:64px 0 18px;padding:0 0 10px;border-top:none;border-bottom:3px solid var(--accent)}
+  .kapbody h3{font-size:19px;font-weight:700;color:var(--ink);padding-left:0;border-left:none;margin:38px 0 10px}
+  .kapbody h4{font-size:17px}
+  .kapbody table{font-size:15.5px}
+  .kapbody th{font-size:14px;background:var(--surface-2)}
+  .kapbody pre{font-size:15px;line-height:1.65;background:var(--surface);border-radius:12px;padding:16px 18px}
+  .kapbody blockquote{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 22px;box-shadow:var(--schatten)}
+  .kapbody blockquote h3{font-size:17px}
+  .kapbody details{border-radius:12px}
+  .kapbody summary{font-size:16px;color:var(--ink)}
+  .kapbody details[open]{border-color:var(--ink)}
+
+  /* Zeichnungen: im Plan sind Kräfte und Kurven orange, Gegenkräfte blau */
+  .viz{--accent:var(--mark);--accent-deep:var(--mark-deep);--accent-soft:var(--mark-soft);padding:24px 26px}
+  .viz .vkopf h4{font-family:var(--display);font-size:21px;font-weight:750;letter-spacing:-.01em}
+  .viz .vwas{font-size:15.5px}
+  .viz .vbuehne{background:var(--surface-2);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;border-radius:12px;border:1px solid var(--line-soft)}
+  .viz .vzeile{font-size:15.5px}
+  .viz .vzeile output,.viz .vwert b{font-family:var(--sans);font-variant-numeric:tabular-nums}
+  .viz .vwert{border-radius:12px;font-size:14px}
+  .viz .vwert b{font-size:19px;font-weight:750}
+  .viz .vweg{font-family:var(--sans);font-size:15px;line-height:1.9}
+
+  @media (max-width:820px){
+    .topbar{box-shadow:var(--schatten)}
+    .mobnav button{font-size:14px;padding:9px 15px;font-weight:550}
+    .mobnav button.active{background:var(--accent);color:#16130A;border-color:var(--accent);font-weight:700}
+    main{padding:22px 16px 84px}
+    h1{font-size:28px}
+    .kapbody h1{font-size:27px}
+    .kapbody h2{font-size:22px;margin:48px 0 14px}
+    .kapbody h3{font-size:17.5px}
+    .kapbody p,.kapbody ul,.kapbody ol{font-size:16.5px;line-height:1.7}
+    .kapbody pre{font-size:13.5px;padding:12px}
+    .kapbody table{font-size:14px}
+    .lead{font-size:16.5px}
+  }
+
+
+  /* --- Zeichnungen: Materialfarben, Beschriftung, Pfeile --- */
+  :root,:root[data-theme="light"]{
+    --v-erde:#E8DCC4; --v-erde-korn:#A98E62; --v-beton:#DEDCD6; --v-beton-korn:#99958C; --v-ziegel:#D9A284;
+    --v-wasser-1:#DCEBFA; --v-wasser-2:#A9CDF0; --v-stahl-1:#F8F9FA; --v-stahl-2:#BEC4CB; --v-stahl-3:#8E959E;
+    --v-holz-1:#EDCF9C; --v-holz-2:#CE9F60; --v-asphalt:#4A4E55;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--v-erde:#3B3226; --v-erde-korn:#6F5C3F; --v-beton:#3A3D42; --v-beton-korn:#61666E; --v-ziegel:#6A4334;
+      --v-wasser-1:#1F3A57; --v-wasser-2:#183150; --v-stahl-1:#8C929B; --v-stahl-2:#545961; --v-stahl-3:#34383E;
+      --v-holz-1:#8D6C40; --v-holz-2:#5F4627; --v-asphalt:#2C2F34}
+  }
+  :root[data-theme="dark"]{--v-erde:#3B3226; --v-erde-korn:#6F5C3F; --v-beton:#3A3D42; --v-beton-korn:#61666E; --v-ziegel:#6A4334;
+      --v-wasser-1:#1F3A57; --v-wasser-2:#183150; --v-stahl-1:#8C929B; --v-stahl-2:#545961; --v-stahl-3:#34383E;
+      --v-holz-1:#8D6C40; --v-holz-2:#5F4627; --v-asphalt:#2C2F34}
+  .viz .vtxt{font-family:var(--sans);font-size:13px;font-weight:600;fill:var(--ink);font-variant-numeric:tabular-nums}
+  .viz .vtxtm{font-family:var(--sans);font-size:12px;font-weight:500;fill:var(--muted);font-variant-numeric:tabular-nums}
+  .viz[data-viz=polynomdivision] .vtxt,.viz[data-viz=polynomdivision] .vtxtm,
+  .viz[data-viz=dualsystem] .vtxt,.viz[data-viz=dualsystem] .vtxtm{font-family:var(--mono);font-weight:500}
+  .viz .vbuehne svg text{stroke-width:4px}
+  .viz .vkraft,.viz .vreak,.viz .vgruen{stroke-linecap:round;stroke-width:2.6;fill:none}
+  .viz .vgruen{stroke:var(--good)}
+  .viz .vduenn{stroke-width:1.7}
+  .viz .vspitze{stroke-width:1!important;stroke-linejoin:round;stroke-dasharray:none!important}
+  .viz .vspitze.vkraft{fill:var(--accent)} .viz .vspitze.vreak{fill:var(--blue)} .viz .vspitze.vgruen{fill:var(--good)}
+  .viz .vspitze.vmasz,.viz .vspitze.vhilf2{fill:var(--muted);stroke:var(--muted)}
+  .viz .vmaszt{stroke:var(--ink);stroke-width:1.5}
+  .viz .vschr{stroke:var(--ink);stroke-width:1}
+  .viz .vkante{stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+  .viz path.vkante:not([fill]),.viz ellipse.vkante:not([fill]),.viz circle.vkante:not([fill]){fill:none}
+  .viz .vlagerk{fill:var(--surface);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+  .viz .vgelenk{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+  .viz .vwspz{fill:var(--surface);stroke:var(--blue);stroke-width:1.4;stroke-linejoin:round}
+  .viz .vwspl{stroke:var(--blue);stroke-width:1.4}
+  .viz .vschatten{filter:url(#v-schatten)}
+  .viz .vweg sub,.viz .vwert sub,.viz .vwas sub{font-size:.74em;line-height:0}
+
+
+  /* Handy: Themen als eine wischbare Zeile statt einer Wand aus Knöpfen */
+  @media (max-width:600px){
+    #rthema,#blatt-themen{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-16px;padding-right:16px;
+      scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+    #rthema button,#blatt-themen button,#rthema label,#blatt-themen label{flex:none;scroll-snap-align:start}
+  }
 </style>
 
 <header class="topbar">
@@ -749,7 +956,7 @@
       <div class="kicker">DAA-Technikum · Start Oktober 2026</div>
       <h1>Dein Lerntool für Bautechnik</h1>
       <p class="lead">Semester 1 ist <strong>komplett aufbereitet</strong> – mit dem <strong>vollständigen Lehrstoff</strong> in <span id="st-kap2">23</span> Lernkapiteln: Zusammenfassungen (kompakt &amp; ausführlich), Karteikarten zum Umdrehen, Übungsaufgaben mit Lösung, ein durchsuchbares Lexikon und ein abhakbarer Lernplan. Läuft offline auf dem Handy.</p>
-      <p class="lead" style="margin:-12px 0 18px;font-family:var(--mono);font-size:12.5px">
+      <p class="lead" style="margin:-12px 0 18px;font-size:14px">
         Stand <span id="bauStand2">unbekannt</span> · <span id="bauArt2"></span></p>
       <div class="cards-grid">
         <div class="stat"><div class="num" id="st-kap">23</div><div class="lbl">Lernkapitel</div></div>
@@ -761,7 +968,7 @@
       </div>
       <h2>Die Fächer im 1. Semester</h2>
       <table>
-        <tr><th>Fach</th><th>Module</th><th class="mono">Status</th></tr>
+        <tr><th>Fach</th><th>Module</th><th>Status</th></tr>
         <tr><td>Deutsch/Kommunikation</td><td>Fachbeschreibung, LM 1</td><td>LM 1 fertig</td></tr>
         <tr><td>Mathematik I</td><td>Fachbeschr., LM 1–4, Formeln</td><td>LM 1–4 fertig ✓</td></tr>
         <tr><td>Naturwissenschaft</td><td>Fachbeschr., LM 1–2, Formeln</td><td>LM 1–2 fertig ✓</td></tr>
@@ -3716,13 +3923,32 @@ function vn(x,n){                                  /* deutsche Zahl mit Tausende
 function ve(p,tag,at,txt){
   const e=document.createElementNS(VNS,tag);
   for(const k in at) e.setAttribute(k,at[k]);
-  if(txt!==undefined) e.textContent=txt;
+  if(txt!==undefined){
+    const t=String(txt), re=/([A-Za-zα-ωΑ-Ω])_([A-Za-z0-9äöü]+)/g;
+    if(tag==='text' && re.test(t)){
+      /* F_G wird zu F mit tiefgestelltem G */
+      re.lastIndex=0; let i=0, m, tief=false;
+      const dazu=(x,unten)=>{ if(!x) return;
+        if(!unten && !tief){ e.appendChild(document.createTextNode(x)); return; }
+        const ts=document.createElementNS(VNS,'tspan');
+        if(unten){ ts.setAttribute('dy','.3em'); ts.setAttribute('font-size','.74em'); tief=true; }
+        else { ts.setAttribute('dy','-.222em'); tief=false; }
+        ts.textContent=x; e.appendChild(ts); };
+      while((m=re.exec(t))){ dazu(t.slice(i,m.index+1),false); dazu(m[2],true); i=re.lastIndex; }
+      dazu(t.slice(i),false);
+    } else e.textContent=t;
+  }
   p.appendChild(e); return e;
 }
+/* dasselbe für HTML-Texte unter den Zeichnungen */
+function vtief(x){ return String(x).replace(/([A-Za-zα-ωΑ-Ω])_([A-Za-z0-9äöü]+)/g,'$1<sub>$2</sub>'); }
 function vpfeil(p,x1,y1,x2,y2,klasse,groesse){
-  ve(p,'line',{x1:x1,y1:y1,x2:x2,y2:y2,class:klasse});
-  const w=Math.atan2(y2-y1,x2-x1), L=groesse||9, s=0.42;
-  ve(p,'polyline',{points:[x2-L*Math.cos(w-s),y2-L*Math.sin(w-s),x2,y2,x2-L*Math.cos(w+s),y2-L*Math.sin(w+s)].join(' '),class:klasse});
+  /* Pfeil mit gefüllter Spitze; die Linie endet in der Spitze, damit nichts durchsticht */
+  const w=Math.atan2(y2-y1,x2-x1), lang=Math.hypot(x2-x1,y2-y1),
+        L=Math.min((groesse||9)*1.2, Math.max(4,lang*0.6)), q=0.4, k=L*0.7;
+  if(lang>k) ve(p,'line',{x1:x1,y1:y1,x2:x2-k*Math.cos(w),y2:y2-k*Math.sin(w),class:klasse});
+  ve(p,'polygon',{points:[x2,y2, x2-L*Math.cos(w-q),y2-L*Math.sin(w-q), x2-L*0.72*Math.cos(w),y2-L*0.72*Math.sin(w),
+    x2-L*Math.cos(w+q),y2-L*Math.sin(w+q)].join(' '),class:klasse+' vspitze'});
 }
 /* Achsenkreuz fuer Funktionsgrafiken; liefert Umrechner Welt -> Bildpunkt */
 function vachsen(s,o){
@@ -3756,6 +3982,131 @@ function vgraf(s,A,f,x0,x1,klasse,schritte){
   ve(s,'path',{d:d,class:klasse||'vkurve'});
 }
 
+/* ---------- Zeichen-Bausteine: Materialien, Lager, Boden, Maße ----------
+   Muster und Verläufe liegen einmal in einem unsichtbaren SVG am Seitenende.
+   Ihre Farben kommen aus CSS-Variablen, damit das dunkle Design mitzieht. */
+(function vdefsAnlegen(){
+  if(document.getElementById('vdefs')) return;
+  const d=document.createElementNS(VNS,'svg');
+  d.id='vdefs'; d.setAttribute('width','0'); d.setAttribute('height','0'); d.setAttribute('aria-hidden','true');
+  d.setAttribute('style','position:absolute;width:0;height:0;overflow:hidden;pointer-events:none');
+  d.innerHTML='<defs>'+
+   /* gewachsener Boden: Grundton mit Körnern und kurzen Strichen */
+   '<pattern id="v-erde" width="22" height="16" patternUnits="userSpaceOnUse">'+
+     '<rect width="22" height="16" style="fill:var(--v-erde)"/>'+
+     '<circle cx="4" cy="4" r="1.1" style="fill:var(--v-erde-korn)"/><circle cx="15" cy="10" r="1.4" style="fill:var(--v-erde-korn)"/>'+
+     '<circle cx="9" cy="13" r=".8" style="fill:var(--v-erde-korn)"/><circle cx="19" cy="3" r=".9" style="fill:var(--v-erde-korn)"/>'+
+     '<path d="M11 5 l3 -2 M2 11 l3 -2" style="stroke:var(--v-erde-korn);stroke-width:.9"/></pattern>'+
+   /* Beton im Schnitt: Zuschlagkörner und kleine Dreiecke */
+   '<pattern id="v-beton" width="26" height="22" patternUnits="userSpaceOnUse">'+
+     '<rect width="26" height="22" style="fill:var(--v-beton)"/>'+
+     '<circle cx="5" cy="6" r="1.6" style="fill:none;stroke:var(--v-beton-korn);stroke-width:.9"/>'+
+     '<circle cx="18" cy="15" r="2.1" style="fill:none;stroke:var(--v-beton-korn);stroke-width:.9"/>'+
+     '<path d="M14 4 l3 4 h-5 z M4 16 l2.5 3.5 h-4.5 z" style="fill:none;stroke:var(--v-beton-korn);stroke-width:.9"/>'+
+     '<circle cx="22" cy="5" r=".9" style="fill:var(--v-beton-korn)"/><circle cx="10" cy="19" r=".8" style="fill:var(--v-beton-korn)"/>'+
+     '<circle cx="11" cy="11" r=".7" style="fill:var(--v-beton-korn)"/></pattern>'+
+   /* Mauerwerk */
+   '<pattern id="v-mauer" width="28" height="14" patternUnits="userSpaceOnUse">'+
+     '<rect width="28" height="14" style="fill:var(--v-ziegel)"/>'+
+     '<path d="M0 .5 H28 M0 7.5 H28 M7 0 V7 M21 7 V14" style="stroke:var(--surface);stroke-width:1.2"/></pattern>'+
+   /* Schraffur für Schnittflächen */
+   '<pattern id="v-schraffur" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'+
+     '<line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--muted);stroke-width:1.1"/></pattern>'+
+   '<pattern id="v-mlinie" width="9" height="9" patternUnits="userSpaceOnUse">'+
+     '<line x1="4.5" y1="0" x2="4.5" y2="9" style="stroke:var(--mark);stroke-width:1;opacity:.55"/></pattern>'+
+   /* Wasser: oben heller, unten satter */
+   '<linearGradient id="v-wasser" x1="0" y1="0" x2="0" y2="1">'+
+     '<stop offset="0" style="stop-color:var(--v-wasser-1)"/><stop offset="1" style="stop-color:var(--v-wasser-2)"/></linearGradient>'+
+   /* Stahl: gebürstet, waagrecht liegend */
+   '<linearGradient id="v-stahl" x1="0" y1="0" x2="0" y2="1">'+
+     '<stop offset="0" style="stop-color:var(--v-stahl-1)"/><stop offset=".45" style="stop-color:var(--v-stahl-2)"/>'+
+     '<stop offset=".55" style="stop-color:var(--v-stahl-3)"/><stop offset="1" style="stop-color:var(--v-stahl-2)"/></linearGradient>'+
+   '<linearGradient id="v-stahlq" x1="0" y1="0" x2="1" y2="0">'+
+     '<stop offset="0" style="stop-color:var(--v-stahl-2)"/><stop offset=".35" style="stop-color:var(--v-stahl-1)"/>'+
+     '<stop offset="1" style="stop-color:var(--v-stahl-3)"/></linearGradient>'+
+   /* Holz */
+   '<linearGradient id="v-holz" x1="0" y1="0" x2="0" y2="1">'+
+     '<stop offset="0" style="stop-color:var(--v-holz-1)"/><stop offset="1" style="stop-color:var(--v-holz-2)"/></linearGradient>'+
+   /* Rundung: Licht von links oben, farbneutral über eine Fläche gelegt */
+   '<linearGradient id="v-rund" x1="0" y1="0" x2="1" y2="0">'+
+     '<stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".3" stop-color="#fff" stop-opacity=".55"/>'+
+     '<stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>'+
+   '<radialGradient id="v-kugel" cx=".36" cy=".32" r=".72">'+
+     '<stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity=".08"/>'+
+     '<stop offset="1" stop-color="#000" stop-opacity=".26"/></radialGradient>'+
+   '<linearGradient id="v-deckel" x1="0" y1="0" x2="1" y2="1">'+
+     '<stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>'+
+   '<radialGradient id="v-erdkugel" cx=".35" cy=".3" r=".8">'+
+     '<stop offset="0" stop-color="#9FD0FF"/><stop offset=".6" stop-color="#2F78C8"/><stop offset="1" stop-color="#173F73"/></radialGradient>'+
+   '<radialGradient id="v-mondkugel" cx=".35" cy=".3" r=".8">'+
+     '<stop offset="0" stop-color="#F4F3EF"/><stop offset=".65" stop-color="#B9B7B0"/><stop offset="1" stop-color="#7E7C76"/></radialGradient>'+
+   '<filter id="v-schatten" x="-20%" y="-20%" width="140%" height="150%">'+
+     '<feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#000" flood-opacity=".2"/></filter>'+
+  '</defs>';
+  (document.body||document.documentElement).appendChild(d);
+})();
+
+/* Boden im Schnitt: Fläche mit Erdmuster, oben eine kräftige Kante */
+function vboden(s,x1,x2,y,t){
+  ve(s,'rect',{x:x1,y:y,width:x2-x1,height:t||36,fill:'url(#v-erde)'});
+  ve(s,'line',{x1:x1,y1:y,x2:x2,y2:y,class:'vlinie'});
+}
+/* Bodenstrich der Statik: Linie mit kurzen Schraffurstrichen darunter */
+function vschraffe(s,x1,x2,y){
+  ve(s,'line',{x1:x1,y1:y,x2:x2,y2:y,class:'vlinie'});
+  for(let x=x1+7;x<=x2+0.1;x+=7) ve(s,'line',{x1:x,y1:y,x2:x-7,y2:y+7,class:'vschr'});
+}
+/* Auflager unter einem Punkt (x|y): Festlager oder Loslager mit Rollen. Liefert die Unterkante. */
+function vlager(s,x,y,los){
+  const h=19, b=14;
+  ve(s,'polygon',{points:`${x},${y} ${x-b},${y+h} ${x+b},${y+h}`,class:'vlagerk'});
+  ve(s,'circle',{cx:x,cy:y+0.5,r:3.4,class:'vgelenk'});
+  let u=y+h;
+  if(los){
+    [-8,0,8].forEach(d=>ve(s,'circle',{cx:x+d,cy:u+3.6,r:3.2,class:'vgelenk'}));
+    u+=7.2;
+  }
+  vschraffe(s,x-b-6,x+b+6,u);
+  return u+7;
+}
+/* Maßkette wie in der Bauzeichnung: Maßlinie, Hilfslinien, Schrägstriche, Zahl darüber */
+function vmass(s,x1,y1,x2,y2,txt,o){
+  o=o||{};
+  const w=Math.atan2(y2-y1,x2-x1), nx=-Math.sin(w), ny=Math.cos(w);
+  ve(s,'line',{x1:x1,y1:y1,x2:x2,y2:y2,class:'vmasz'});
+  [[x1,y1],[x2,y2]].forEach(([x,y])=>{
+    ve(s,'line',{x1:x-4.5*Math.cos(w-Math.PI/4),y1:y-4.5*Math.sin(w-Math.PI/4),
+                 x2:x+4.5*Math.cos(w-Math.PI/4),y2:y+4.5*Math.sin(w-Math.PI/4),class:'vmaszt'});
+    if(o.hilf!==false) ve(s,'line',{x1:x+nx*6,y1:y+ny*6,x2:x-nx*(o.hl||6),y2:y-ny*(o.hl||6),class:'vmasz'});
+  });
+  if(txt===undefined) return;
+  const mx=(x1+x2)/2, my=(y1+y2)/2, senk=Math.abs(Math.sin(w))>0.7;
+  if(senk) ve(s,'text',{x:mx+(o.links?-8:8),y:my+4,class:o.klasse||'vtxtm','text-anchor':o.links?'end':'start'},txt);
+  else ve(s,'text',{x:mx,y:my+(o.unten?16:-6),class:o.klasse||'vtxtm','text-anchor':'middle'},txt);
+}
+/* gebogener Pfeil um einen Punkt: zeigt den Drehsinn eines Moments */
+function vbogen(s,cx,cy,r,a1,a2,klasse){
+  const P=a=>[cx+r*Math.cos(a*Math.PI/180), cy-r*Math.sin(a*Math.PI/180)];
+  const [x1,y1]=P(a1), [x2,y2]=P(a2), gross=Math.abs(a2-a1)>180?1:0, pos=a2>a1?0:1;
+  ve(s,'path',{d:`M ${x1} ${y1} A ${r} ${r} 0 ${gross} ${pos} ${x2} ${y2}`,class:klasse});
+  const t=a2>a1?1:-1, a=a2*Math.PI/180, tx=-Math.sin(a)*t, ty=-Math.cos(a)*t, L=8, q=0.42;
+  const wi=Math.atan2(ty,tx);
+  ve(s,'polygon',{points:[x2+2*tx,y2+2*ty, x2-L*Math.cos(wi-q),y2-L*Math.sin(wi-q), x2-L*Math.cos(wi+q),y2-L*Math.sin(wi+q)].join(' '),
+    class:klasse+' vspitze'});
+}
+/* Wasserspiegel-Zeichen ▽ mit zwei Strichen darunter */
+function vwsp(s,x,y){
+  ve(s,'polygon',{points:`${x-6},${y-11} ${x+6},${y-11} ${x},${y-1}`,class:'vwspz'});
+  ve(s,'line',{x1:x-9,y1:y+4,x2:x+9,y2:y+4,class:'vwspl'});
+  ve(s,'line',{x1:x-5,y1:y+8,x2:x+5,y2:y+8,class:'vwspl'});
+}
+/* Schwerpunkt-Zeichen: Kreis mit zwei gefüllten Vierteln */
+function vsp(s,x,y,r){
+  r=r||5.5;
+  ve(s,'circle',{cx:x,cy:y,r:r,fill:'var(--surface)',stroke:'var(--ink)','stroke-width':1.4});
+  ve(s,'path',{d:`M ${x} ${y} L ${x+r} ${y} A ${r} ${r} 0 0 1 ${x} ${y+r} Z M ${x} ${y} L ${x-r} ${y} A ${r} ${r} 0 0 1 ${x} ${y-r} Z`,fill:'var(--ink)'});
+}
+
 const VIZ={};   /* wird von den einzelnen Dateien gefuellt */
 
 /* ---------- Rahmen bauen ---------- */
@@ -3770,7 +4121,7 @@ function mountViz(wurzel){
 
     box.innerHTML=
       '<div class="vkopf"><span class="vlabel">Zum Ausprobieren</span><h4>'+v.titel+'</h4>'+
-      (v.was?'<p class="vwas">'+v.was+'</p>':'')+'</div>'+
+      (v.was?'<p class="vwas">'+vtief(v.was)+'</p>':'')+'</div>'+
       '<div class="vbuehne"><svg viewBox="'+(v.vb||'0 0 640 260')+'" role="img" aria-label="'+v.titel+'"></svg></div>'+
       '<p class="vhinweis">← Zeichnung seitlich verschiebbar →</p>'+
       '<div class="vregler"></div><div class="vwerte"></div>'+
@@ -3800,9 +4151,9 @@ function mountViz(wurzel){
       catch(e){ ve(svg,'text',{x:20,y:30,class:'vtxt'},'Zeichnung nicht darstellbar'); }
       if(v.werte){
         wBox.innerHTML=v.werte(stand,erg).map(w=>
-          '<div class="vwert'+(w[2]?' '+w[2]:'')+'"><span>'+w[0]+'</span><b>'+w[1]+'</b></div>').join('');
+          '<div class="vwert'+(w[2]?' '+w[2]:'')+'"><span>'+vtief(w[0])+'</span><b>'+w[1]+'</b></div>').join('');
       }
-      if(gBox) gBox.innerHTML=v.weg(stand,erg);
+      if(gBox) gBox.innerHTML=vtief(v.weg(stand,erg));
     }
     neu();
   });
@@ -3820,27 +4171,31 @@ VIZ.massekraft={
                ['Gewichtskraft auf der Erde', vn(r.F,1)+' N  =  '+vn(r.kN,3)+' kN','a'],
                ['auf dem Mond', vn(r.FM,1)+' N','g']],
  zeichne:(s,st,r)=>{
-   const kx=150, ky=70, w=Math.max(34,Math.min(96,Math.pow(st.m,0.33)*9));
-   /* Erde */
-   ve(s,'text',{x:kx,y:24,class:'vtxt','text-anchor':'middle'},'auf der Erde · g = 9,81 m/s²');
-   ve(s,'rect',{x:kx-w/2,y:ky,width:w,height:w*0.62,rx:4,fill:'var(--accent-soft)',stroke:'var(--accent)','stroke-width':1.5});
-   ve(s,'text',{x:kx,y:ky+w*0.62/2+5,class:'vtxt','text-anchor':'middle'},
-     st.m>=1000? vn(st.m/1000,1)+' t' : vn(st.m,0)+' kg');
+   const ky=74, w=Math.max(50,Math.min(100,Math.pow(st.m,0.33)*9)), hg=w*0.62, mx=440, kx=150;
+   const txt=st.m>=1000? vn(st.m/1000,1)+' t' : vn(st.m,0)+' kg';
+   function gewicht(x){
+     ve(s,'path',{d:`M ${x-w*0.17} ${ky+1} A ${w*0.17} ${w*0.17} 0 0 1 ${x+w*0.17} ${ky+1}`,fill:'none',stroke:'var(--ink)','stroke-width':Math.max(2.5,w*0.06)});
+     ve(s,'polygon',{points:`${x-w*0.36},${ky} ${x+w*0.36},${ky} ${x+w/2},${ky+hg} ${x-w/2},${ky+hg}`,fill:'url(#v-stahl)',class:'vkante vschatten'});
+     ve(s,'text',{x:x,y:ky+hg/2+5,class:'vtxt','text-anchor':'middle'},txt);
+   }
+   function himmel(x,titel,kugel,mond){
+     ve(s,'circle',{cx:x-106,cy:20,r:10.5,fill:'url(#'+kugel+')'});
+     if(mond){ ve(s,'circle',{cx:x-109,cy:17,r:2.4,fill:'#000',opacity:.13});
+               ve(s,'circle',{cx:x-102,cy:24,r:1.7,fill:'#000',opacity:.13}); }
+     else ve(s,'path',{d:`M ${x-113} ${15} q 4 -3 8 0 q 2 4 -2 6 q -5 1 -6 -6 M ${x-103} ${22} q 4 0 5 4 q -4 2 -5 -4`,fill:'#3E9B5A',opacity:.85});
+     ve(s,'text',{x:x+8,y:25,class:'vtxt','text-anchor':'middle'},titel);
+   }
+   himmel(kx,'auf der Erde · g = 9,81 m/s²','v-erdkugel',false);
+   himmel(mx,'auf dem Mond · g = 1,62 m/s²','v-mondkugel',true);
+   gewicht(kx); gewicht(mx);
    /* Feste Laenge fuer die Erde, der Mond genau im Verhaeltnis der Fallbeschleunigungen -
       sonst widerspraeche das Bild dem Text "nur ein Sechstel". */
-   const lE=112;
-   vpfeil(s,kx,ky+w*0.62+6,kx,ky+w*0.62+6+lE,'vkraft');
-   ve(s,'text',{x:kx,y:ky+w*0.62+lE+26,class:'vtxt','text-anchor':'middle',fill:'var(--accent-deep)'},vn(r.F,0)+' N');
-   /* Mond */
-   const mx=440;
-   ve(s,'text',{x:mx,y:24,class:'vtxt','text-anchor':'middle'},'auf dem Mond · g = 1,62 m/s²');
-   ve(s,'rect',{x:mx-w/2,y:ky,width:w,height:w*0.62,rx:4,fill:'var(--surface-2)',stroke:'var(--line)','stroke-width':1.5});
-   ve(s,'text',{x:mx,y:ky+w*0.62/2+5,class:'vtxt','text-anchor':'middle'},
-     st.m>=1000? vn(st.m/1000,1)+' t' : vn(st.m,0)+' kg');
-   const lM=lE*1.62/9.81;
-   vpfeil(s,mx,ky+w*0.62+6,mx,ky+w*0.62+6+lM,'vreak');
-   ve(s,'text',{x:mx,y:ky+w*0.62+lM+26,class:'vtxt','text-anchor':'middle',fill:'var(--blue)'},vn(r.FM,0)+' N');
-   ve(s,'line',{x1:320,y1:34,x2:320,y2:236,class:'vhilf'});
+   const lE=112, lM=lE*1.62/9.81;
+   vpfeil(s,kx,ky+hg+6,kx,ky+hg+6+lE,'vkraft',11);
+   ve(s,'text',{x:kx,y:ky+hg+lE+28,class:'vtxt','text-anchor':'middle',fill:'var(--accent-deep)'},'F_G = '+vn(r.F,0)+' N');
+   vpfeil(s,mx,ky+hg+6,mx,ky+hg+6+lM,'vreak',11);
+   ve(s,'text',{x:mx,y:ky+hg+lM+28,class:'vtxt','text-anchor':'middle',fill:'var(--blue)'},'F_G = '+vn(r.FM,0)+' N');
+   ve(s,'line',{x1:320,y1:40,x2:320,y2:240,class:'vhilf'});
    ve(s,'text',{x:320,y:288,class:'vtxtm','text-anchor':'middle'},
      'Die Pfeile sind maßstäblich – der Mondpfeil ist ein Sechstel so lang.');
  },
@@ -3851,7 +4206,7 @@ VIZ.massekraft={
 
 /* --- Druck: gleiche Kraft, andere Flaeche --- */
 VIZ.druckflaeche={
- titel:'Warum Fläche über den Druck entscheidet', vb:'0 0 640 280',
+ titel:'Warum Fläche über den Druck entscheidet', vb:'0 0 640 300',
  was:'Die Kraft bleibt gleich, nur die Fläche ändert sich. Genau darauf beruht jedes Fundament – und jedes Raupenfahrwerk.',
  regler:[{k:'m',l:'Last',min:50,max:8000,step:50,val:5000,e:v=>v>=1000?vn(v/1000,2)+' t':vn(v,0)+' kg'},
          {k:'a',l:'Kantenlänge der Fläche',min:0.1,max:2.5,step:0.05,val:0.3,e:v=>vn(v,2)+' m'},
@@ -3862,36 +4217,37 @@ VIZ.druckflaeche={
                ['Bodenpressung', vn(r.p,1)+' kN/m²','a'],
                [r.p<=s.zul?'Nachweis':'Nachweis', r.p<=s.zul? 'erfüllt ✓' : 'nicht erfüllt ✗', r.p<=s.zul?'g':'r']],
  zeichne:(s,st,r)=>{
-   const cx=250, sohle=206, sk=Math.min(150/Math.max(st.a,0.1), 150/2.5)*1.6;
+   const cx=250, sohle=196, sk=Math.min(150/Math.max(st.a,0.1), 150/2.5)*1.6;
    const bw=Math.max(14,st.a*sk);
-   /* Last als Block */
-   ve(s,'rect',{x:cx-34,y:70,width:68,height:46,rx:5,fill:'var(--accent-soft)',stroke:'var(--accent)','stroke-width':1.5});
-   ve(s,'text',{x:cx,y:98,class:'vtxt','text-anchor':'middle'},
+   vboden(s,40,462,sohle,40);
+   /* Last als Stahlgewicht */
+   const lw=74, lh=44, ly=54;
+   ve(s,'path',{d:`M ${cx-lw*0.18} ${ly} A ${lw*0.18} ${lw*0.16} 0 0 1 ${cx+lw*0.18} ${ly}`,fill:'none',stroke:'var(--ink)','stroke-width':3.2});
+   ve(s,'polygon',{points:`${cx-lw*0.36},${ly} ${cx+lw*0.36},${ly} ${cx+lw/2},${ly+lh} ${cx-lw/2},${ly+lh}`,fill:'url(#v-stahl)',class:'vkante vschatten'});
+   ve(s,'text',{x:cx,y:ly+lh/2+6,class:'vtxt','text-anchor':'middle'},
      st.m>=1000? vn(st.m/1000,2)+' t' : vn(st.m,0)+' kg');
-   vpfeil(s,cx,120,cx,sohle-22,'vkraft');
-   ve(s,'text',{x:cx+10,y:150,class:'vtxt',fill:'var(--accent-deep)'},'F = '+vn(r.F,1)+' kN');
-   /* Fundamentflaeche */
-   ve(s,'rect',{x:cx-bw/2,y:sohle-20,width:bw,height:20,fill:'var(--surface-2)',stroke:'var(--ink)','stroke-width':2});
-   ve(s,'line',{x1:60,y1:sohle,x2:470,y2:sohle,class:'vlinie'});
-   for(let i=0;i<14;i++) ve(s,'line',{x1:62+i*30,y1:sohle,x2:56+i*30,y2:sohle+10,class:'vmasz'});
-   ve(s,'line',{x1:cx-bw/2,y1:sohle+20,x2:cx+bw/2,y2:sohle+20,class:'vmasz'});
-   ve(s,'line',{x1:cx-bw/2,y1:sohle+15,x2:cx-bw/2,y2:sohle+25,class:'vmasz'});
-   ve(s,'line',{x1:cx+bw/2,y1:sohle+15,x2:cx+bw/2,y2:sohle+25,class:'vmasz'});
-   ve(s,'text',{x:cx,y:sohle+38,class:'vtxtm','text-anchor':'middle'},vn(st.a,2)+' m × '+vn(st.a,2)+' m');
+   vpfeil(s,cx,ly+lh+8,cx,sohle-26,'vkraft',11);
+   ve(s,'text',{x:cx+12,y:138,class:'vtxt',fill:'var(--accent-deep)'},'F = '+vn(r.F,1)+' kN');
+   /* Fundament aus Beton */
+   ve(s,'rect',{x:cx-bw/2,y:sohle-22,width:bw,height:22,fill:'url(#v-beton)',class:'vkante'});
+   /* Bodenpressung: der Boden drückt gleichmäßig zurück */
+   const n=Math.max(2,Math.min(9,Math.round(bw/18))), lp=Math.min(30,8+18*r.p/st.zul);
+   for(let i=0;i<n;i++){const x=cx-bw/2+bw*(i+0.5)/n; vpfeil(s,x,sohle+4+lp,x,sohle+2,'vreak vduenn',7);}
+   vmass(s,cx-bw/2,sohle+50,cx+bw/2,sohle+50,vn(st.a,2)+' m × '+vn(st.a,2)+' m',{hl:4,unten:true});
    /* Druckbalken rechts */
-   const bx=486, by=48, bh=176, bwid=78;
+   const bx=496, by=46, bh=176, bwid=70;
    const skala=Math.max(st.zul*1.6, r.p*1.05);
-   ve(s,'rect',{x:bx,y:by,width:bwid,height:bh,fill:'var(--surface-2)',stroke:'var(--line)','stroke-width':1,rx:5});
+   ve(s,'rect',{x:bx,y:by,width:bwid,height:bh,fill:'var(--surface)',stroke:'var(--line)','stroke-width':1,rx:8});
    const hoehe=Math.min(bh, bh*r.p/skala);
-   ve(s,'rect',{x:bx,y:by+bh-hoehe,width:bwid,height:hoehe,rx:4,
-     fill: r.p<=st.zul ? 'var(--good)' : '#C2603C', opacity:0.55});
+   ve(s,'rect',{x:bx+5,y:by+bh-hoehe+(hoehe>5?5:0),width:bwid-10,height:Math.max(0,hoehe-(hoehe>5?10:0)),rx:5,
+     fill: r.p<=st.zul ? 'var(--good)' : 'var(--fehler)', opacity:0.75});
    const yz=by+bh-bh*st.zul/skala;
    ve(s,'line',{x1:bx-8,y1:yz,x2:bx+bwid+6,y2:yz,stroke:'var(--ink)','stroke-width':2,'stroke-dasharray':'5 3'});
-   ve(s,'text',{x:bx+bwid+10,y:yz-5,class:'vtxtm'},'zulässig');
-   ve(s,'text',{x:bx+bwid+10,y:yz+11,class:'vtxtm'},vn(st.zul,0));
-   ve(s,'text',{x:bx+bwid/2,y:by-9,class:'vtxtm','text-anchor':'middle'},'Bodenpressung');
-   ve(s,'text',{x:bx+bwid/2,y:by+bh+18,class:'vtxt','text-anchor':'middle'},vn(r.p,0)+' kN/m²');
-   ve(s,'text',{x:250,y:268,class:'vtxtm','text-anchor':'middle'},
+   ve(s,'text',{x:bx-12,y:yz-4,class:'vtxtm','text-anchor':'end'},'zulässig');
+   ve(s,'text',{x:bx-12,y:yz+11,class:'vtxtm','text-anchor':'end'},vn(st.zul,0));
+   ve(s,'text',{x:bx+bwid/2,y:by-10,class:'vtxtm','text-anchor':'middle'},'Bodenpressung');
+   ve(s,'text',{x:bx+bwid/2,y:by+bh+20,class:'vtxt','text-anchor':'middle'},vn(r.p,0)+' kN/m²');
+   ve(s,'text',{x:250,y:290,class:'vtxtm','text-anchor':'middle'},
      r.p<=st.zul ? 'Die Fläche reicht aus.' : 'Mindestens '+vn(r.noetig,2)+' m Kantenlänge nötig.');
  },
  weg:(s,r)=>'F = m · g = '+vn(s.m,0)+' · 9,81 = '+vn(r.F*1000,0)+' N = <b>'+vn(r.F,2)+' kN</b><br>'+
@@ -4324,39 +4680,45 @@ VIZ.koerper={
  werte:(s,r)=>[['Volumen', vn(r.V,4)+' m³','a'],['Oberfläche', vn(r.O,4)+' m²','b'],
                ['Masse bei Beton', vn(r.V*2400,0)+' kg','g']],
  zeichne:(s,st,r)=>{
-   const cx=300, unten=232, sk=Math.min(150/Math.max(st.d,0.4), 175/Math.max(st.art===2?st.d:st.h,0.4));
-   const rr=r.r*sk, hh=(st.art===2? st.d : st.h)*sk;
+   const cx=300, unten=216, sk=Math.min(150/Math.max(st.d,0.4), 160/Math.max(st.art===2?st.d:st.h,0.4));
+   const rr=r.r*sk, hh=(st.art===2? st.d : st.h)*sk, ry=rr*0.28;
+   /* weicher Schatten am Boden */
+   ve(s,'ellipse',{cx:cx+6,cy:unten+(st.art===2?2:ry)+3,rx:rr*1.05,ry:Math.max(4,rr*0.13),fill:'#000',opacity:.09});
    if(st.art===0){
-     const oy=unten-hh;
-     ve(s,'path',{d:`M ${cx-rr} ${oy} L ${cx-rr} ${unten} A ${rr} ${rr*0.28} 0 0 0 ${cx+rr} ${unten} L ${cx+rr} ${oy}`,class:'vflaeche'});
-     ve(s,'path',{d:`M ${cx-rr} ${oy} L ${cx-rr} ${unten} A ${rr} ${rr*0.28} 0 0 0 ${cx+rr} ${unten} L ${cx+rr} ${oy}`,class:'vlinie',fill:'none'});
-     ve(s,'ellipse',{cx:cx,cy:oy,rx:rr,ry:rr*0.28,class:'vflaeche'});
-     ve(s,'ellipse',{cx:cx,cy:oy,rx:rr,ry:rr*0.28,class:'vlinie',fill:'none'});
-     ve(s,'path',{d:`M ${cx-rr} ${unten} A ${rr} ${rr*0.28} 0 0 1 ${cx+rr} ${unten}`,class:'vhilf'});
+     const oy=unten-hh, mantel=`M ${cx-rr} ${oy} L ${cx-rr} ${unten} A ${rr} ${ry} 0 0 0 ${cx+rr} ${unten} L ${cx+rr} ${oy} Z`;
+     ve(s,'path',{d:mantel,fill:'var(--accent-soft)'});
+     ve(s,'path',{d:mantel,fill:'url(#v-rund)'});
+     ve(s,'path',{d:`M ${cx-rr} ${unten} A ${rr} ${ry} 0 0 1 ${cx+rr} ${unten}`,class:'vhilf'});
+     ve(s,'path',{d:`M ${cx-rr} ${oy} L ${cx-rr} ${unten} A ${rr} ${ry} 0 0 0 ${cx+rr} ${unten} L ${cx+rr} ${oy}`,class:'vkante'});
+     ve(s,'ellipse',{cx:cx,cy:oy,rx:rr,ry:ry,fill:'var(--accent-soft)'});
+     ve(s,'ellipse',{cx:cx,cy:oy,rx:rr,ry:ry,fill:'url(#v-deckel)',class:'vkante'});
+     ve(s,'line',{x1:cx-rr,y1:oy,x2:cx+rr,y2:oy,class:'vhilf2'});
+     ve(s,'circle',{cx:cx,cy:oy,r:2.4,fill:'var(--ink)'});
    } else if(st.art===1){
-     const oy=unten-hh;
-     ve(s,'path',{d:`M ${cx} ${oy} L ${cx-rr} ${unten} A ${rr} ${rr*0.28} 0 0 0 ${cx+rr} ${unten} Z`,class:'vflaeche'});
-     ve(s,'path',{d:`M ${cx} ${oy} L ${cx-rr} ${unten} A ${rr} ${rr*0.28} 0 0 0 ${cx+rr} ${unten} Z`,class:'vlinie',fill:'none'});
-     ve(s,'path',{d:`M ${cx-rr} ${unten} A ${rr} ${rr*0.28} 0 0 1 ${cx+rr} ${unten}`,class:'vhilf'});
+     const oy=unten-hh, mantel=`M ${cx} ${oy} L ${cx-rr} ${unten} A ${rr} ${ry} 0 0 0 ${cx+rr} ${unten} Z`;
+     ve(s,'path',{d:mantel,fill:'var(--accent-soft)'});
+     ve(s,'path',{d:mantel,fill:'url(#v-rund)'});
+     ve(s,'path',{d:`M ${cx-rr} ${unten} A ${rr} ${ry} 0 0 1 ${cx+rr} ${unten}`,class:'vhilf'});
      ve(s,'line',{x1:cx,y1:oy,x2:cx,y2:unten,class:'vhilf'});
-     ve(s,'line',{x1:cx,y1:oy,x2:cx+rr,y2:unten,stroke:'var(--blue)','stroke-width':2});
-     ve(s,'text',{x:cx+rr/2-18,y:oy+hh/2-13,class:'vtxt',fill:'var(--blue)'},'s = '+vn(r.m,2)+' m');
+     ve(s,'line',{x1:cx,y1:unten,x2:cx+rr,y2:unten,class:'vhilf'});
+     ve(s,'polyline',{points:`${cx+9},${unten} ${cx+9},${unten-9} ${cx},${unten-9}`,class:'vmasz'});
+     ve(s,'path',{d:mantel,class:'vkante'});
+     ve(s,'line',{x1:cx,y1:oy,x2:cx+rr,y2:unten,stroke:'var(--blue)','stroke-width':2.4,'stroke-linecap':'round'});
+     ve(s,'text',{x:cx+rr/2+12,y:oy+hh/2-4,class:'vtxt',fill:'var(--blue)'},'s = '+vn(r.m,2)+' m');
    } else {
      const cy=unten-rr;
-     ve(s,'circle',{cx:cx,cy:cy,r:rr,class:'vflaeche'});
-     ve(s,'circle',{cx:cx,cy:cy,r:rr,class:'vlinie',fill:'none'});
-     ve(s,'ellipse',{cx:cx,cy:cy,rx:rr,ry:rr*0.3,class:'vhilf'});
-     ve(s,'line',{x1:cx,y1:cy,x2:cx+rr,y2:cy,stroke:'var(--accent)','stroke-width':2});
-     ve(s,'text',{x:cx+rr/2,y:cy-8,class:'vtxt','text-anchor':'middle',fill:'var(--accent-deep)'},'r');
+     ve(s,'circle',{cx:cx,cy:cy,r:rr,fill:'var(--accent-soft)'});
+     ve(s,'circle',{cx:cx,cy:cy,r:rr,fill:'url(#v-kugel)'});
+     ve(s,'path',{d:`M ${cx-rr} ${cy} A ${rr} ${rr*0.3} 0 0 1 ${cx+rr} ${cy}`,class:'vhilf'});
+     ve(s,'path',{d:`M ${cx-rr} ${cy} A ${rr} ${rr*0.3} 0 0 0 ${cx+rr} ${cy}`,stroke:'var(--ink)','stroke-width':1.1,fill:'none',opacity:.6});
+     ve(s,'circle',{cx:cx,cy:cy,r:rr,class:'vkante'});
+     ve(s,'line',{x1:cx,y1:cy,x2:cx+rr,y2:cy,stroke:'var(--accent)','stroke-width':2.4,'stroke-linecap':'round'});
+     ve(s,'circle',{cx:cx,cy:cy,r:2.6,fill:'var(--ink)'});
+     ve(s,'text',{x:cx+rr/2,y:cy-9,class:'vtxt','text-anchor':'middle',fill:'var(--accent-deep)'},'r');
    }
-   if(st.art!==2){
-     const oy=unten-hh;
-     ve(s,'line',{x1:cx+rr+34,y1:oy,x2:cx+rr+34,y2:unten,class:'vmasz'});
-     ve(s,'line',{x1:cx+rr+29,y1:oy,x2:cx+rr+39,y2:oy,class:'vmasz'});
-     ve(s,'line',{x1:cx+rr+29,y1:unten,x2:cx+rr+39,y2:unten,class:'vmasz'});
-     ve(s,'text',{x:cx+rr+44,y:(oy+unten)/2+4,class:'vtxt'},'h = '+vn(st.h,1)+' m');
-   }
-   ve(s,'text',{x:cx,y:262,class:'vtxtm','text-anchor':'middle'},'d = '+vn(st.d,1)+' m');
+   if(st.art!==2) vmass(s,cx+rr+32,unten-hh,cx+rr+32,unten,'h = '+vn(st.h,1)+' m',{hl:4});
+   const dy=unten+(st.art===2?0:ry)+18;
+   vmass(s,cx-rr,dy,cx+rr,dy,'d = '+vn(st.d,1)+' m',{hl:4,unten:true});
  },
  weg:(s,r)=>{
    if(s.art===0) return 'V = π·r²·h = π · '+vn(r.r,2)+'² · '+vn(s.h,1)+' = <b>'+vn(r.V,4)+' m³</b><br>'+
@@ -4761,27 +5123,38 @@ VIZ.schiefeebene={
  werte:(s,r)=>[['Gewichtskraft F_G', vn(r.FG,0)+' N','a'],['Normalkraft F_N', vn(r.FN,0)+' N','b'],
                ['Hangabtrieb F_H', vn(r.FH,0)+' N','g']],
  zeichne:(s,st,r)=>{
-   const bx=70, by=192, len=400, ex=bx+len*Math.cos(r.r), ey=by-len*Math.sin(r.r);
-   ve(s,'polygon',{points:`${bx},${by} ${ex},${ey} ${ex},${by}`,fill:'var(--surface)',stroke:'var(--line)','stroke-width':1});
-   ve(s,'line',{x1:bx,y1:by,x2:ex,y2:ey,class:'vlinie'});
-   ve(s,'path',{d:`M ${bx+58} ${by} A 58 58 0 0 0 ${bx+58*Math.cos(r.r)} ${by-58*Math.sin(r.r)}`,class:'vmasz'});
-   ve(s,'text',{x:bx+70,y:by-14,class:'vtxt'},'α = '+st.al+'°');
-   const t=0.55, kx=bx+len*t*Math.cos(r.r), ky=by-len*t*Math.sin(r.r);
-   const w=34,hh=24, nx=Math.sin(r.r), ny=Math.cos(r.r);
-   ve(s,'polygon',{points:[kx-w/2*Math.cos(r.r),ky+w/2*Math.sin(r.r), kx+w/2*Math.cos(r.r),ky-w/2*Math.sin(r.r),
-     kx+w/2*Math.cos(r.r)-hh*nx,ky-w/2*Math.sin(r.r)-hh*ny, kx-w/2*Math.cos(r.r)-hh*nx,ky+w/2*Math.sin(r.r)-hh*ny].join(' '),
-     fill:'var(--accent-soft)',stroke:'var(--accent)','stroke-width':1.5});
-   const sk=85/Math.max(r.FG,1);
-   const gx=kx, gy=ky+r.FG*sk, nX=kx+r.FN*sk*nx, nY=ky+r.FN*sk*ny;
-   const hX=kx-r.FH*sk*Math.cos(r.r), hY=ky+r.FH*sk*Math.sin(r.r);
-   ve(s,'line',{x1:nX,y1:nY,x2:gx,y2:gy,class:'vhilf'});
-   ve(s,'line',{x1:hX,y1:hY,x2:gx,y2:gy,class:'vhilf'});
-   vpfeil(s,kx,ky,gx,gy,'vkraft');
-   ve(s,'text',{x:gx,y:gy+19,class:'vtxt','text-anchor':'middle',fill:'var(--accent-deep)'},'F_G');
-   vpfeil(s,kx,ky,nX,nY,'vreak');
-   ve(s,'text',{x:nX+11,y:nY+14,class:'vtxt',fill:'var(--blue)'},'F_N');
-   vpfeil(s,kx,ky,hX,hY,'vreak');
-   ve(s,'text',{x:hX-6,y:hY+20,class:'vtxt','text-anchor':'end',fill:'var(--blue)'},'F_H');
+   const bx=58, by=212, len=440, c=Math.cos(r.r), sn=Math.sin(r.r), ex=bx+len*c, ey=by-len*sn;
+   vboden(s,20,620,by,40);
+   /* Keil aus Beton */
+   ve(s,'polygon',{points:`${bx},${by} ${ex},${ey} ${ex},${by}`,fill:'url(#v-beton)',class:'vkante'});
+   ve(s,'polyline',{points:`${ex-11},${by} ${ex-11},${by-11} ${ex},${by-11}`,class:'vmasz'});
+   /* Winkel */
+   ve(s,'path',{d:`M ${bx} ${by} L ${bx+66} ${by} A 66 66 0 0 0 ${bx+66*c} ${by-66*sn} Z`,fill:'var(--accent-soft)',stroke:'none'});
+   ve(s,'path',{d:`M ${bx+66} ${by} A 66 66 0 0 0 ${bx+66*c} ${by-66*sn}`,stroke:'var(--accent)','stroke-width':1.6,fill:'none'});
+   ve(s,'text',{x:bx+74,y:Math.min(by-7,by-78*Math.sin(r.r/2)+5),class:'vtxt',fill:'var(--accent-deep)'},'α = '+st.al+'°');
+   /* Kiste auf der Ebene */
+   const t=0.52, kx=bx+len*t*c, ky=by-len*t*sn, w=62, hh=40;
+   const g=ve(s,'g',{transform:`translate(${kx} ${ky}) rotate(${-st.al})`});
+   ve(g,'rect',{x:-w/2,y:-hh,width:w,height:hh,rx:3,fill:'url(#v-holz)',stroke:'var(--ink)','stroke-width':1.6,class:'vschatten'});
+   ve(g,'path',{d:`M ${-w/2+4} ${-hh/2} H ${w/2-4} M ${-w/2+4} ${-hh+4} L ${w/2-4} ${-4}`,stroke:'var(--ink)','stroke-width':1,opacity:.35,fill:'none'});
+   ve(g,'text',{x:w/2-5,y:-hh+13,class:'vtxtm','text-anchor':'end',fill:'var(--ink)'},vn(st.m,0)+' kg');
+   /* Kräfte greifen im Schwerpunkt an */
+   const gx0=kx-hh/2*sn, gy0=ky-hh/2*c, sk=96/Math.max(r.FG,1);
+   const gx=gx0, gy=gy0+r.FG*sk, nX=gx0+r.FN*sk*sn, nY=gy0+r.FN*sk*c;
+   const hX=gx0-r.FH*sk*c, hY=gy0+r.FH*sk*sn;
+   ve(s,'line',{x1:nX,y1:nY,x2:gx,y2:gy,class:'vhilf2'});
+   ve(s,'line',{x1:hX,y1:hY,x2:gx,y2:gy,class:'vhilf2'});
+   if(r.FN*sk>16&&r.FH*sk>16){
+     const q=9;
+     ve(s,'polyline',{points:[gx0+q*sn,gy0+q*c, gx0+q*sn-q*c,gy0+q*c+q*sn, gx0-q*c,gy0+q*sn].join(' '),class:'vmasz'});
+   }
+   vpfeil(s,gx0,gy0,nX,nY,'vreak',10);
+   vpfeil(s,gx0,gy0,hX,hY,'vgruen',10);
+   vpfeil(s,gx0,gy0,gx,gy,'vkraft',10);
+   vsp(s,gx0,gy0);
+   ve(s,'text',{x:gx+9,y:gy+4,class:'vtxt',fill:'var(--accent-deep)'},'F_G');
+   ve(s,'text',{x:nX+13*sn+4,y:nY+13*c+5,class:'vtxt',fill:'var(--blue)'},'F_N');
+   ve(s,'text',{x:hX-12*c,y:hY+12*sn+4,class:'vtxt','text-anchor':'end',fill:'var(--good)'},'F_H');
  },
  weg:(s,r)=>'F_G = m · g = '+s.m+' · 9,81 = <b>'+vn(r.FG,1)+' N</b><br>'+
    'F_N = F_G · cos α = '+vn(r.FG,1)+' · '+vn(Math.cos(r.r),5)+' = <b>'+vn(r.FN,1)+' N</b><br>'+
@@ -4840,25 +5213,30 @@ VIZ.hebel={
                ['nötige Kraft rechts', vn(r.F2,1)+' N','b'],
                ['Kraftersparnis', vn((1-r.F2/s.F1)*100,1)+' %','g']],
  zeichne:(s,st,r)=>{
-   const cx=320, cy=130, sk=95;
-   ve(s,'line',{x1:cx-st.l1*sk,y1:cy,x2:cx+st.l2*sk,y2:cy,class:'vlinie','stroke-width':4});
-   ve(s,'polygon',{points:`${cx},${cy+4} ${cx-15},${cy+30} ${cx+15},${cy+30}`,class:'vlinie'});
-   ve(s,'line',{x1:cx-22,y1:cy+33,x2:cx+22,y2:cy+33,class:'vlinie'});
+   const cx=320, cy=118, sk=95;
+   const xl=cx-st.l1*sk, xr=cx+st.l2*sk;
+   /* Drehpunkt mit Fundament */
+   ve(s,'polygon',{points:`${cx},${cy} ${cx-17},${cy+32} ${cx+17},${cy+32}`,fill:'url(#v-beton)',class:'vkante'});
+   vschraffe(s,cx-28,cx+28,cy+32);
+   /* Hebel als Holzbohle */
+   ve(s,'rect',{x:xl-8,y:cy-6,width:xr-xl+16,height:12,rx:2,fill:'url(#v-holz)',stroke:'var(--ink)','stroke-width':1.5,class:'vschatten'});
+   ve(s,'path',{d:`M ${xl-4} ${cy-1.5} Q ${(xl+cx)/2} ${cy-3.5} ${cx-10} ${cy-1} M ${cx+12} ${cy+1.5} Q ${(cx+xr)/2} ${cy-.5} ${xr+4} ${cy+2}`,
+     stroke:'var(--ink)','stroke-width':.8,opacity:.3,fill:'none'});
+   ve(s,'circle',{cx:cx,cy:cy,r:3.6,class:'vgelenk'});
    const skF=70/Math.max(st.F1,r.F2,1);
    /* Kräfte drücken von oben auf den Hebel */
-   vpfeil(s,cx-st.l1*sk,cy-8-st.F1*skF,cx-st.l1*sk,cy-6,'vkraft');
-   ve(s,'text',{x:cx-st.l1*sk,y:cy-16-st.F1*skF,class:'vtxt','text-anchor':'middle',fill:'var(--accent-deep)'},'F₁ = '+vn(st.F1,0)+' N');
-   vpfeil(s,cx+st.l2*sk,cy-8-r.F2*skF,cx+st.l2*sk,cy-6,'vreak');
-   ve(s,'text',{x:cx+st.l2*sk,y:cy-16-r.F2*skF,class:'vtxt','text-anchor':'middle',fill:'var(--blue)'},'F₂ = '+vn(r.F2,1)+' N');
-   [[-st.l1,'l₁'],[st.l2,'l₂']].forEach(([l,n])=>{
-     const x=cx+l*sk;
-     ve(s,'line',{x1:cx,y1:cy+52,x2:x,y2:cy+52,class:'vmasz'});
-     ve(s,'line',{x1:x,y1:cy+47,x2:x,y2:cy+57,class:'vmasz'});
-     ve(s,'text',{x:(cx+x)/2,y:cy+70+(n==='l₂'?17:0),class:'vtxt','text-anchor':'middle'},
-       n+' = '+vn(Math.abs(l),2)+' m');
-   });
-   ve(s,'text',{x:cx,y:cy+48,class:'vtxtm','text-anchor':'middle'},'Drehpunkt');
-   ve(s,'text',{x:320,y:232,class:'vtxtm','text-anchor':'middle'},'Beide Drehmomente sind gleich groß: '+vn(r.M,1)+' Nm');
+   vpfeil(s,xl,cy-10-st.F1*skF,xl,cy-7,'vkraft',10);
+   ve(s,'text',{x:xl,y:cy-18-st.F1*skF,class:'vtxt','text-anchor':'middle',fill:'var(--accent-deep)'},'F₁ = '+vn(st.F1,0)+' N');
+   vpfeil(s,xr,cy-10-r.F2*skF,xr,cy-7,'vreak',10);
+   ve(s,'text',{x:xr,y:cy-18-r.F2*skF,class:'vtxt','text-anchor':'middle',fill:'var(--blue)'},'F₂ = '+vn(r.F2,1)+' N');
+   /* Drehsinn der beiden Momente */
+   vbogen(s,cx,cy,40,112,160,'vkraft vduenn');
+   vbogen(s,cx,cy,40,68,20,'vreak vduenn');
+   /* Hebelarme */
+   vmass(s,xl,cy+58,cx,cy+58,'l₁ = '+vn(st.l1,2)+' m',{hl:4});
+   vmass(s,cx,cy+58,xr,cy+58,'l₂ = '+vn(st.l2,2)+' m',{hl:4,unten:true});
+   ve(s,'text',{x:cx+24,y:cy+28,class:'vtxtm'},'Drehpunkt');
+   ve(s,'text',{x:320,y:238,class:'vtxtm','text-anchor':'middle'},'Beide Drehmomente sind gleich groß: '+vn(r.M,1)+' Nm');
  },
  weg:(s,r)=>'F₁ · l₁ = F₂ · l₂<br>'+
    vn(s.F1,0)+' · '+vn(s.l1,2)+' = F₂ · '+vn(s.l2,2)+'  →  F₂ = '+vn(r.M,1)+' / '+vn(s.l2,2)+' = <b>'+vn(r.F2,1)+' N</b><br>'+
@@ -4867,41 +5245,46 @@ VIZ.hebel={
 
 /* --- Auflagerkraefte am Traeger --- */
 VIZ.traeger={
- titel:'Auflagerkräfte am Träger', vb:'0 0 640 285',
+ titel:'Auflagerkräfte am Träger', vb:'0 0 640 355',
  was:'Zieh die Last hin und her. Das nähere Auflager trägt mehr – und beide zusammen ergeben immer die Last.',
  regler:[{k:'a',l:'Abstand von A',min:0.3,max:5.7,step:0.05,val:2,e:v=>vn(v,2)+' m'},
          {k:'F',l:'Größe der Last',min:2,max:40,step:0.5,val:12,e:v=>vn(v,1)+' kN'}],
- rechne:s=>{const L=6, FB=s.F*s.a/L; return {L:L,FB:FB,FA:s.F-FB,M:s.F*s.a};},
+ rechne:s=>{const L=6, FB=s.F*s.a/L; return {L:L,FB:FB,FA:s.F-FB,M:s.F*s.a,Mmax:(s.F-FB)*s.a};},
  werte:(s,r)=>[['Auflagerkraft A', vn(r.FA)+' kN','a'],['Auflagerkraft B', vn(r.FB)+' kN','b'],
                ['Summe = Last', vn(r.FA+r.FB)+' kN','g']],
  zeichne:(s,st,r)=>{
-   const X0=50, X1=590, Y=120, px=X0+(st.a/r.L)*(X1-X0);
-   ve(s,'line',{x1:X0-18,y1:Y,x2:X1+18,y2:Y,class:'vhilf'});
-   ve(s,'line',{x1:X0,y1:Y,x2:X1,y2:Y,class:'vlinie','stroke-width':2.5});
-   [[X0,'A'],[X1,'B']].forEach(([x,n])=>{
-     ve(s,'polygon',{points:`${x},${Y+2} ${x-13},${Y+24} ${x+13},${Y+24}`,class:'vlinie',fill:'none'});
-     ve(s,'line',{x1:x-19,y1:Y+27,x2:x+19,y2:Y+27,class:'vlinie'});
-     ve(s,'text',{x:x,y:Y+45,class:'vtxt','text-anchor':'middle'},n);
-   });
-   vpfeil(s,px,34,px,Y-4,'vkraft');
-   ve(s,'text',{x:px,y:26,class:'vtxt','text-anchor':'middle',fill:'var(--accent-deep)'},'F = '+vn(st.F,1)+' kN');
-   const sk=46/Math.max(r.FA,r.FB,0.001);
-   vpfeil(s,X0,Y+80+r.FA*sk,X0,Y+34,'vreak');
-   vpfeil(s,X1,Y+80+r.FB*sk,X1,Y+34,'vreak');
-   ve(s,'text',{x:X0,y:Y+96+r.FA*sk,class:'vtxt','text-anchor':'middle',fill:'var(--blue)'},vn(r.FA)+' kN');
-   ve(s,'text',{x:X1,y:Y+96+r.FB*sk,class:'vtxt','text-anchor':'middle',fill:'var(--blue)'},vn(r.FB)+' kN');
-   ve(s,'line',{x1:X0,y1:Y-58,x2:px,y2:Y-58,class:'vmasz'});
-   ve(s,'line',{x1:X0,y1:Y-63,x2:X0,y2:Y-53,class:'vmasz'});
-   ve(s,'line',{x1:px,y1:Y-63,x2:px,y2:Y-53,class:'vmasz'});
-   ve(s,'text',{x:(X0+px)/2,y:Y-64,class:'vtxtm','text-anchor':'middle'},'a = '+vn(st.a,2)+' m');
-   ve(s,'line',{x1:X0+24,y1:Y+58,x2:X1-24,y2:Y+58,class:'vmasz'});
-   ve(s,'line',{x1:X0+24,y1:Y+53,x2:X0+24,y2:Y+63,class:'vmasz'});
-   ve(s,'line',{x1:X1-24,y1:Y+53,x2:X1-24,y2:Y+63,class:'vmasz'});
-   ve(s,'text',{x:(X0+X1)/2,y:Y+53,class:'vtxtm','text-anchor':'middle'},'l = 6,00 m');
+   const X0=64, X1=576, Y=112, th=15, px=X0+(st.a/r.L)*(X1-X0);
+   /* Last */
+   vpfeil(s,px,Y-th-62,px,Y-th-2,'vkraft',11);
+   ve(s,'text',{x:Math.min(560,Math.max(80,px)),y:Y-th-70,class:'vtxt','text-anchor':'middle',fill:'var(--accent-deep)'},'F = '+vn(st.F,1)+' kN');
+   vmass(s,X0,Y-th-32,px,Y-th-32,'a = '+vn(st.a,2)+' m',{hl:4});
+   /* Träger: Stahlprofil in der Ansicht */
+   ve(s,'rect',{x:X0-16,y:Y-th,width:X1-X0+32,height:th,fill:'url(#v-stahl)',stroke:'var(--ink)','stroke-width':1.6,class:'vschatten'});
+   ve(s,'path',{d:`M ${X0-16} ${Y-th+3.5} H ${X1+16} M ${X0-16} ${Y-3.5} H ${X1+16}`,stroke:'var(--ink)','stroke-width':.8,opacity:.4});
+   const uA=vlager(s,X0,Y,false), uB=vlager(s,X1,Y,true);
+   ve(s,'text',{x:X0-26,y:Y+16,class:'vtxt','text-anchor':'end'},'A');
+   ve(s,'text',{x:X1+26,y:Y+16,class:'vtxt'},'B');
+   /* Auflagerkräfte von unten */
+   const sk=44/Math.max(r.FA,r.FB,0.001), uu=Math.max(uA,uB)+2;
+   vpfeil(s,X0,uu+30+r.FA*sk,X0,uA+2,'vreak',10);
+   vpfeil(s,X1,uu+30+r.FB*sk,X1,uB+2,'vreak',10);
+   ve(s,'text',{x:X0+10,y:uu+26,class:'vtxt',fill:'var(--blue)'},'F_A = '+vn(r.FA)+' kN');
+   ve(s,'text',{x:X1-10,y:uu+26,class:'vtxt','text-anchor':'end',fill:'var(--blue)'},'F_B = '+vn(r.FB)+' kN');
+   vmass(s,X0,uu+92,X1,uu+92,'l = 6,00 m',{hl:4});
+   /* Momentenlinie: Dreieck mit der Spitze unter der Last */
+   const yM=uu+122, dM=Math.max(3,58*r.Mmax/Math.max(st.F*r.L/4,0.001));
+   ve(s,'polygon',{points:`${X0},${yM} ${px},${yM+dM} ${X1},${yM}`,fill:'var(--accent-soft)'});
+   ve(s,'polygon',{points:`${X0},${yM} ${px},${yM+dM} ${X1},${yM}`,fill:'url(#v-mlinie)'});
+   ve(s,'polyline',{points:`${X0},${yM} ${px},${yM+dM} ${X1},${yM}`,fill:'none',stroke:'var(--accent)','stroke-width':2.2,'stroke-linejoin':'round'});
+   ve(s,'line',{x1:X0,y1:yM,x2:X1,y2:yM,class:'vlinie','stroke-width':1.5});
+   ve(s,'text',{x:X0-12,y:yM+5,class:'vtxt','text-anchor':'end',fill:'var(--accent-deep)'},'M');
+   ve(s,'line',{x1:px,y1:Y,x2:px,y2:yM+dM,class:'vhilf'});
+   ve(s,'text',{x:Math.min(548,Math.max(92,px)),y:yM+dM+17,class:'vtxt','text-anchor':'middle',fill:'var(--accent-deep)'},'max M = '+vn(r.Mmax)+' kNm');
  },
  weg:(s,r)=>'Momente um A:  F_B · 6,00 = '+vn(s.F,1)+' · '+vn(s.a,2)+' = '+vn(r.M)+' kNm<br>'+
    'F_B = '+vn(r.M)+' / 6,00 = <b>'+vn(r.FB)+' kN</b><br>'+
-   'Kräftegleichgewicht:  F_A = '+vn(s.F,1)+' − '+vn(r.FB)+' = <b>'+vn(r.FA)+' kN</b>'
+   'Kräftegleichgewicht:  F_A = '+vn(s.F,1)+' − '+vn(r.FB)+' = <b>'+vn(r.FA)+' kN</b><br>'+
+   'Größtes Biegemoment genau unter der Last:  M_max = F_A · a = '+vn(r.FA)+' · '+vn(s.a,2)+' = <b>'+vn(r.Mmax)+' kNm</b>'
 };
 
 /* --- Kippsicherheit --- */
@@ -4917,36 +5300,35 @@ VIZ.kippen={
                ['Erddruck E', vn(r.E,2)+' kN/m','b'],
                ['Sicherheit η', vn(r.eta,2)+(r.eta>=1.5?'  ✓':'  ✗'), r.eta>=1.5?'g':'r']],
  zeichne:(s,st,r)=>{
-   const sohle=210, sk=Math.min(165/Math.max(st.h,1), 115/Math.max(st.b,0.4));
-   const bw=st.b*sk, bh=st.h*sk, lx=232;
-   for(let i=0;i<11;i++) ve(s,'line',{x1:lx-70+i*10,y1:sohle,x2:lx-76+i*10,y2:sohle+10,class:'vmasz'});
-   ve(s,'line',{x1:lx-72,y1:sohle,x2:lx+bw+180,y2:sohle,class:'vlinie'});
-   ve(s,'rect',{x:lx,y:sohle-bh,width:bw,height:bh,class:'vflaeche'});
-   ve(s,'rect',{x:lx,y:sohle-bh,width:bw,height:bh,class:'vlinie',fill:'none'});
-   /* Erddruckdreieck rechts */
-   const dmax=Math.min(140, r.E*3.2);
-   ve(s,'polygon',{points:`${lx+bw},${sohle-bh} ${lx+bw},${sohle} ${lx+bw+dmax},${sohle}`,
-     fill:'var(--blue)',opacity:0.16});
+   const sohle=200, sk=Math.min(158/Math.max(st.h,1), 115/Math.max(st.b,0.4));
+   const bw=st.b*sk, bh=st.h*sk, lx=214, rechts=616;
+   /* Erdreich hinter der Mauer und Boden darunter */
+   ve(s,'rect',{x:lx+bw,y:sohle-bh,width:rechts-lx-bw,height:bh,fill:'url(#v-erde)'});
+   ve(s,'line',{x1:lx+bw,y1:sohle-bh,x2:rechts,y2:sohle-bh,class:'vlinie'});
+   vboden(s,30,rechts,sohle,14);
+   /* Erddruckdreieck */
+   const dmax=Math.min(150, r.E*3.2);
+   ve(s,'polygon',{points:`${lx+bw},${sohle-bh} ${lx+bw},${sohle} ${lx+bw+dmax},${sohle}`,fill:'var(--blue)',opacity:.22});
+   ve(s,'line',{x1:lx+bw,y1:sohle-bh,x2:lx+bw+dmax,y2:sohle,stroke:'var(--blue)','stroke-width':1.8});
    for(let i=1;i<=6;i++){const y=sohle-bh+bh*i/7, l=dmax*(y-(sohle-bh))/bh;
-     vpfeil(s,lx+bw+l,y,lx+bw+3,y,'vreak',7);}
+     if(l>9) vpfeil(s,lx+bw+l,y,lx+bw+2,y,'vreak vduenn',7);}
+   /* Mauer aus Beton */
+   ve(s,'rect',{x:lx,y:sohle-bh,width:bw,height:bh,fill:'url(#v-beton)',class:'vkante'});
+   /* Resultierende des Erddrucks bei h/3 */
    const yR=sohle-bh/3;
-   ve(s,'circle',{cx:lx,cy:sohle,r:4.5,fill:'var(--accent)'});
-   ve(s,'text',{x:lx-14,y:sohle+5,class:'vtxt','text-anchor':'end',fill:'var(--accent-deep)'},'Kippkante');
-   vpfeil(s,lx+bw/2,sohle-bh/2,lx+bw/2,sohle-6,'vkraft');
-   ve(s,'text',{x:lx+bw/2+9,y:sohle-bh/2-6,class:'vtxt',fill:'var(--accent-deep)'},'G');
-   ve(s,'line',{x1:lx+bw,y1:yR,x2:lx+bw+dmax+16,y2:yR,class:'vhilf'});
-   ve(s,'text',{x:lx+bw+dmax+22,y:yR+4,class:'vtxt',fill:'var(--blue)'},'E greift bei h/3 an');
-   /* Breitenmass unter der Mauer */
-   ve(s,'line',{x1:lx,y1:sohle+18,x2:lx+bw,y2:sohle+18,class:'vmasz'});
-   ve(s,'line',{x1:lx,y1:sohle+13,x2:lx,y2:sohle+23,class:'vmasz'});
-   ve(s,'line',{x1:lx+bw,y1:sohle+13,x2:lx+bw,y2:sohle+23,class:'vmasz'});
-   ve(s,'text',{x:lx+bw/2,y:sohle+34,class:'vtxtm','text-anchor':'middle'},'b = '+vn(st.b,2)+' m');
-   /* Hoehenmass links */
-   ve(s,'line',{x1:lx-30,y1:sohle-bh,x2:lx-30,y2:sohle,class:'vmasz'});
-   ve(s,'line',{x1:lx-35,y1:sohle-bh,x2:lx-25,y2:sohle-bh,class:'vmasz'});
-   ve(s,'line',{x1:lx-35,y1:sohle,x2:lx-25,y2:sohle,class:'vmasz'});
-   ve(s,'text',{x:lx-38,y:sohle-bh/2+4,class:'vtxtm','text-anchor':'end'},'h = '+vn(st.h,1)+' m');
-   ve(s,'text',{x:320,y:262,class:'vtxt','text-anchor':'middle',fill:r.eta>=1.5?'var(--good)':'#C2603C'},
+   ve(s,'line',{x1:lx+bw+dmax*2/3+10,y1:yR,x2:lx+bw+dmax+14,y2:yR,class:'vhilf'});
+   vpfeil(s,lx+bw+dmax*2/3+10,yR,lx+bw+3,yR,'vreak',10);
+   ve(s,'text',{x:lx+bw+dmax+20,y:yR+4,class:'vtxt',fill:'var(--blue)'},'E greift bei h/3 an');
+   /* Eigengewicht im Schwerpunkt */
+   vpfeil(s,lx+bw/2,sohle-bh/2,lx+bw/2,sohle-bh/2+Math.min(70,bh/2-4),'vkraft',10);
+   vsp(s,lx+bw/2,sohle-bh/2);
+   ve(s,'text',{x:lx+bw/2+10,y:sohle-bh/2-8,class:'vtxt',fill:'var(--accent-deep)'},'G');
+   /* Kippkante */
+   ve(s,'circle',{cx:lx,cy:sohle,r:5,fill:'var(--accent)',stroke:'var(--surface)','stroke-width':1.5});
+   ve(s,'text',{x:lx-12,y:sohle-8,class:'vtxt','text-anchor':'end',fill:'var(--accent-deep)'},'Kippkante');
+   vmass(s,lx,sohle+30,lx+bw,sohle+30,'b = '+vn(st.b,2)+' m',{hl:4,unten:true});
+   vmass(s,lx-30,sohle-bh,lx-30,sohle,'h = '+vn(st.h,1)+' m',{hl:4,links:true});
+   ve(s,'text',{x:320,y:264,class:'vtxt','text-anchor':'middle',fill:r.eta>=1.5?'var(--good)':'var(--fehler)'},
      r.eta>=1.5? 'η = '+vn(r.eta,2)+' ≥ 1,5 – Nachweis erfüllt, die Mauer steht.' : 'η = '+vn(r.eta,2)+' < 1,5 – Nachweis nicht erfüllt, die Mauer würde kippen.');
  },
  weg:(s,r)=>'Standsicherndes Moment: G = b·h·γ = '+vn(s.b,2)+' · '+vn(s.h,1)+' · 24 = '+vn(r.G,2)+' kN/m<br>'+
@@ -5003,24 +5385,36 @@ VIZ.anhalteweg={
  werte:(s,r)=>[['Reaktionsweg', vn(r.sr,2)+' m','b'],['Bremsweg', vn(r.sb,2)+' m','a'],
                ['Anhalteweg', vn(r.ges,2)+' m','g']],
  zeichne:(s,st,r)=>{
-   const x0=40, breite=560, maxs=90, sk=breite/maxs, y=104;
-   ve(s,'line',{x1:x0,y1:y+38,x2:x0+breite,y2:y+38,class:'vlinie'});
+   const x0=86, breite=528, maxs=90, sk=breite/maxs, yb=108, yr=144;
+   /* Straße in der Seitenansicht */
+   ve(s,'rect',{x:14,y:yr,width:612,height:12,fill:'var(--v-asphalt)'});
+   ve(s,'line',{x1:14,y1:yr+6,x2:626,y2:yr+6,stroke:'#fff','stroke-width':1.6,'stroke-dasharray':'12 10',opacity:.75});
    for(let m=0;m<=maxs;m+=10){ const x=x0+m*sk;
-     ve(s,'line',{x1:x,y1:y+38,x2:x,y2:y+45,class:'vmasz'});
-     ve(s,'text',{x:x,y:y+60,class:'vtxtm','text-anchor':'middle'},m+' m'); }
+     ve(s,'line',{x1:x,y1:yr+12,x2:x,y2:yr+19,class:'vmasz'});
+     ve(s,'text',{x:x,y:yr+33,class:'vtxtm','text-anchor':'middle'},m+' m'); }
    const wR=Math.min(r.sr,maxs)*sk, wB=Math.min(r.sb,maxs-Math.min(r.sr,maxs))*sk;
-   ve(s,'rect',{x:x0,y:y,width:wR,height:30,fill:'var(--blue)',opacity:0.62,rx:3});
-   ve(s,'rect',{x:x0+wR,y:y,width:wB,height:30,fill:'var(--accent)',opacity:0.78,rx:3});
-   const mitt=x=>Math.min(562,Math.max(80,x));   /* mittig gesetzte Texte im Rahmen halten */
-   ve(s,'text',{x:mitt(x0+wR/2),y:y-9,class:'vtxt','text-anchor':'middle',fill:'var(--blue)'},'Reaktion '+vn(r.sr,1)+' m');
-   ve(s,'text',{x:mitt(x0+wR+wB/2),y:y-27,class:'vtxt','text-anchor':'middle',fill:'var(--accent-deep)'},'Bremsen '+vn(r.sb,1)+' m');
-   /* Fahrzeug */
-   ve(s,'rect',{x:x0-26,y:y+4,width:24,height:22,rx:4,fill:'var(--surface-2)',stroke:'var(--ink)','stroke-width':1.5});
+   ve(s,'rect',{x:x0,y:yb,width:wR,height:26,fill:'var(--blue)',opacity:0.8,rx:4});
+   ve(s,'rect',{x:x0+wR,y:yb,width:wB,height:26,fill:'var(--accent)',opacity:0.85,rx:4});
+   ve(s,'line',{x1:x0,y1:yb+33,x2:x0+wR+wB,y2:yb+33,class:'vhilf'});
+   const mitt=x=>Math.min(570,Math.max(110,x));
+   ve(s,'text',{x:mitt(x0+wR/2),y:yb-9,class:'vtxt','text-anchor':'middle',fill:'var(--blue)'},'Reaktion '+vn(r.sr,1)+' m');
+   ve(s,'text',{x:mitt(x0+wR+wB/2),y:yb-28,class:'vtxt','text-anchor':'middle',fill:'var(--accent-deep)'},'Bremsen '+vn(r.sb,1)+' m');
+   /* Auto, Front an der Startlinie */
+   const fx=x0-3, yu=yr;
+   ve(s,'path',{d:`M ${fx-58} ${yu-7} V ${yu-16} Q ${fx-58} ${yu-20} ${fx-53} ${yu-20} H ${fx-42} L ${fx-33} ${yu-30} H ${fx-17} L ${fx-8} ${yu-20} L ${fx-2} ${yu-18} Q ${fx} ${yu-17} ${fx} ${yu-13} V ${yu-7} Z`,
+     fill:'var(--ink)',class:'vschatten'});
+   ve(s,'path',{d:`M ${fx-39} ${yu-21} L ${fx-32} ${yu-28} H ${fx-26} V ${yu-21} Z M ${fx-23} ${yu-21} V ${yu-28} H ${fx-18} L ${fx-12} ${yu-21} Z`,fill:'var(--surface-2)',opacity:.9});
+   [fx-45,fx-13].forEach(x=>{ ve(s,'circle',{cx:x,cy:yu-6,r:6,fill:'var(--ink)',stroke:'var(--surface-2)','stroke-width':1.5});
+     ve(s,'circle',{cx:x,cy:yu-6,r:2.2,fill:'var(--surface-2)'}); });
+   ve(s,'rect',{x:fx-3,y:yu-16,width:3,height:3,rx:1,fill:'var(--accent)'});
+   [0,6,12].forEach(d=>ve(s,'line',{x1:fx-76,y1:yu-24+d,x2:fx-64+d/2,y2:yu-24+d,class:'vmasz'}));
+   /* Haltepunkt */
    const ende=x0+wR+wB;
-   ve(s,'line',{x1:ende,y1:y-42,x2:ende,y2:y+38,class:'vhilf'});
-   ve(s,'text',{x:mitt(ende),y:y-48,class:'vtxt','text-anchor':'middle'},'Stillstand nach '+vn(r.ges,1)+' m');
-   if(r.ges>maxs) ve(s,'text',{x:320,y:200,class:'vtxt','text-anchor':'middle',fill:'var(--accent-deep)'},'Der Balken ist bei 90 m abgeschnitten.');
-   ve(s,'text',{x:320,y:222,class:'vtxtm','text-anchor':'middle'},'Doppelte Geschwindigkeit heißt vierfacher Bremsweg.');
+   ve(s,'line',{x1:ende,y1:yb-40,x2:ende,y2:yr+12,class:'vhilf2'});
+   ve(s,'rect',{x:ende-1.5,y:yr,width:3,height:12,fill:'var(--fehler)'});
+   ve(s,'text',{x:mitt(ende),y:yb-46,class:'vtxt','text-anchor':'middle'},'Stillstand nach '+vn(r.ges,1)+' m');
+   if(r.ges>maxs) ve(s,'text',{x:320,y:206,class:'vtxt','text-anchor':'middle',fill:'var(--accent-deep)'},'Der Balken ist bei 90 m abgeschnitten.');
+   ve(s,'text',{x:320,y:230,class:'vtxtm','text-anchor':'middle'},'Doppelte Geschwindigkeit heißt vierfacher Bremsweg.');
  },
  weg:(s,r)=>'v = '+s.v+' : 3,6 = '+vn(r.v,3)+' m/s<br>'+
    'Reaktionsweg = v · t = '+vn(r.v,3)+' · '+vn(s.tr,1)+' = <b>'+vn(r.sr,2)+' m</b>  (gleichförmige Bewegung)<br>'+
@@ -5075,29 +5469,29 @@ VIZ.schweredruck={
                ['Resultierende Kraft', vn(r.F/1000,2)+' kN','b'],
                ['Angriffspunkt', vn(r.arm,3)+' m über der Sohle','g']],
  zeichne:(s,st,r)=>{
-   const wx=250, sohle=214, hoch=Math.min(170, st.h*30), wy0=sohle-hoch;
+   const wx=250, sohle=212, hoch=Math.min(166, st.h*30), wy0=sohle-hoch, rechts=wx+262;
    const br=Math.min(190, r.p/1000*4.4);
-   ve(s,'line',{x1:wx,y1:wy0-14,x2:wx,y2:sohle,class:'vlinie','stroke-width':2.5});
-   ve(s,'line',{x1:wx-60,y1:sohle,x2:wx+250,y2:sohle,class:'vlinie'});
-   for(let i=0;i<9;i++) ve(s,'line',{x1:wx-58+i*10,y1:sohle,x2:wx-64+i*10,y2:sohle+10,class:'vmasz'});
-   ve(s,'polygon',{points:`${wx},${wy0} ${wx},${sohle} ${wx+br},${sohle}`,class:'vflaeche'});
+   /* Wasser, Boden, Wand */
+   ve(s,'rect',{x:wx,y:wy0,width:rechts-wx,height:hoch,fill:'url(#v-wasser)'});
+   ve(s,'line',{x1:wx,y1:wy0,x2:rechts,y2:wy0,stroke:'var(--blue)','stroke-width':2});
+   vwsp(s,rechts-26,wy0);
+   vboden(s,wx-128,rechts,sohle,24);
+   ve(s,'rect',{x:wx-16,y:wy0-16,width:16,height:sohle-wy0+16,fill:'url(#v-beton)',class:'vkante'});
+   /* Druckdreieck */
+   ve(s,'polygon',{points:`${wx},${wy0} ${wx},${sohle} ${wx+br},${sohle}`,fill:'var(--accent-soft)',opacity:.85});
+   ve(s,'polygon',{points:`${wx},${wy0} ${wx},${sohle} ${wx+br},${sohle}`,fill:'url(#v-mlinie)'});
    ve(s,'line',{x1:wx,y1:wy0,x2:wx+br,y2:sohle,class:'vkurve'});
-   for(let i=1;i<=7;i++){const y=wy0+hoch*i/8, l=br*(y-wy0)/hoch; vpfeil(s,wx+l,y,wx+4,y,'vkraft',7);}
+   for(let i=1;i<=7;i++){const y=wy0+hoch*i/8, l=br*(y-wy0)/hoch; if(l>9) vpfeil(s,wx+l,y,wx+2,y,'vkraft vduenn',7);}
    ve(s,'text',{x:wx+br+10,y:sohle-8,class:'vtxt',fill:'var(--accent-deep)'},'p = '+vn(r.p,0)+' Pa');
-   /* links neben die Wand: rechts davon steht bei flachem Wasserstand die
-      Resultierende und der Bodendruck */
-   ve(s,'text',{x:wx-10,y:wy0-6,class:'vtxtm','text-anchor':'end'},'oben: p = 0');
+   ve(s,'text',{x:wx-24,y:wy0-4,class:'vtxtm','text-anchor':'end'},'oben: p = 0');
+   /* Resultierende bei h/3 */
    const yR=sohle-hoch/3;
-   ve(s,'line',{x1:wx-40,y1:yR,x2:wx+br,y2:yR,class:'vhilf'});
-   vpfeil(s,wx+Math.min(br,130),yR,wx+6,yR,'vreak');
-   /* bei geringer Fuellhoehe ruecken Resultierende und Bodendruck zusammen -
-      die Resultierende bekommt einen Mindestabstand nach oben */
-   ve(s,'text',{x:wx+Math.min(br,130)+8,y:Math.min(yR-7, sohle-28),class:'vtxt',fill:'var(--blue)'},'F = '+vn(r.F/1000,1)+' kN');
-   ve(s,'line',{x1:wx-34,y1:yR,x2:wx-34,y2:sohle,class:'vmasz'});
-   ve(s,'text',{x:wx-40,y:(yR+sohle)/2+4,class:'vtxt','text-anchor':'end'},'h/3');
-   ve(s,'line',{x1:wx-88,y1:wy0,x2:wx-88,y2:sohle,class:'vmasz'});
-   ve(s,'text',{x:wx-94,y:(wy0+sohle)/2+4,class:'vtxt','text-anchor':'end'},'h = '+vn(st.h,1)+' m');
-   ve(s,'text',{x:320,y:246,class:'vtxtm','text-anchor':'middle'},'Der Schwerpunkt eines Dreiecks liegt bei einem Drittel – nicht in der Mitte.');
+   vpfeil(s,wx+Math.min(br,130)+14,yR,wx+3,yR,'vreak',11);
+   ve(s,'text',{x:wx+Math.min(br,130)+22,y:Math.min(yR-7, sohle-28),class:'vtxt',fill:'var(--blue)'},'F = '+vn(r.F/1000,1)+' kN');
+   vmass(s,wx-44,yR,wx-44,sohle,'h/3',{hl:4,links:true,klasse:'vtxt'});
+   vmass(s,wx-104,wy0,wx-104,sohle,'h = '+vn(st.h,1)+' m',{hl:4,links:true,klasse:'vtxt'});
+   ve(s,'line',{x1:wx-50,y1:yR,x2:wx-16,y2:yR,class:'vhilf'});
+   ve(s,'text',{x:320,y:252,class:'vtxtm','text-anchor':'middle'},'Der Schwerpunkt eines Dreiecks liegt bei einem Drittel – nicht in der Mitte.');
  },
  weg:(s,r)=>'p = ρ · g · h = 1000 · 9,81 · '+vn(s.h,1)+' = <b>'+vn(r.p,0)+' Pa</b> = '+vn(r.p/100000,4)+' bar<br>'+
    'Der Druck steigt dreieckförmig, im Mittel wirkt also p/2:<br>'+
@@ -5118,25 +5512,33 @@ VIZ.hydraulik={
                ['Übersetzung', vn(r.i,1)+' : 1','b'],
                ['nötiger Hub am kleinen', vn(r.s1,1)+' cm','g']],
  zeichne:(s,st,r)=>{
-   const y=170, boden=196;
+   const y=170, boden=198, rohr=14;
    const b1=Math.max(16,Math.sqrt(st.A1)*9), b2=Math.max(30,Math.sqrt(st.A2)*4.4);
    const x1=130, x2=430;
-   ve(s,'path',{d:`M ${x1-b1/2} ${y-60} L ${x1-b1/2} ${boden} L ${x2+b2/2} ${boden} L ${x2+b2/2} ${y-70}`,
-     fill:'none',stroke:'var(--line)','stroke-width':2});
-   ve(s,'path',{d:`M ${x1-b1/2} ${y} L ${x1-b1/2} ${boden} L ${x2+b2/2} ${boden} L ${x2+b2/2} ${y-24} L ${x2-b2/2} ${y-24} L ${x2-b2/2} ${boden-6} L ${x1+b1/2} ${boden-6} L ${x1+b1/2} ${y} Z`,
-     fill:'var(--blue)',opacity:0.18});
-   ve(s,'rect',{x:x1-b1/2,y:y-10,width:b1,height:11,fill:'var(--surface-2)',stroke:'var(--ink)','stroke-width':1.5});
-   ve(s,'rect',{x:x2-b2/2,y:y-34,width:b2,height:11,fill:'var(--surface-2)',stroke:'var(--ink)','stroke-width':1.5});
-   const sk=Math.min(80/Math.max(st.F1,1), 80/Math.max(r.F2/1000*4,1));
-   vpfeil(s,x1,y-10-Math.min(70,st.F1*0.12)-16,x1,y-14,'vkraft');
-   ve(s,'text',{x:x1,y:y-32-Math.min(70,st.F1*0.12),class:'vtxt','text-anchor':'middle',fill:'var(--accent-deep)'},'F₁ = '+vn(st.F1,0)+' N');
-   const lg=Math.min(84, r.F2/1000*7);
-   vpfeil(s,x2,y-38,x2,y-38-lg,'vreak');
-   ve(s,'text',{x:x2,y:y-46-lg,class:'vtxt','text-anchor':'middle',fill:'var(--blue)'},'F₂ = '+vn(r.F2/1000,1)+' kN hebt');
+   /* Hydrauliköl */
+   ve(s,'path',{d:`M ${x1-b1/2} ${y+1} V ${boden} H ${x2+b2/2} V ${y-23} H ${x2-b2/2} V ${boden-rohr} H ${x1+b1/2} V ${y+1} Z`,
+     fill:'url(#v-wasser)'});
+   /* Zylinder und Leitung */
+   ve(s,'path',{d:`M ${x1-b1/2} ${y-62} V ${boden} H ${x2+b2/2} V ${y-72}`,fill:'none',stroke:'var(--ink)','stroke-width':3,'stroke-linejoin':'round'});
+   ve(s,'path',{d:`M ${x1+b1/2} ${y-62} V ${boden-rohr} H ${x2-b2/2} V ${y-72}`,fill:'none',stroke:'var(--ink)','stroke-width':3,'stroke-linejoin':'round'});
+   /* kleiner Kolben mit Stange */
+   ve(s,'rect',{x:x1-b1/2+1.5,y:y-10,width:b1-3,height:11,fill:'url(#v-stahl)',stroke:'var(--ink)','stroke-width':1.3});
+   ve(s,'rect',{x:x1-3,y:y-40,width:6,height:30,fill:'url(#v-stahlq)',stroke:'var(--ink)','stroke-width':1});
+   ve(s,'rect',{x:x1-b1/2-5,y:y-46,width:b1+10,height:6,rx:2,fill:'url(#v-stahl)',stroke:'var(--ink)','stroke-width':1.3});
+   /* großer Kolben mit Hubtisch */
+   ve(s,'rect',{x:x2-b2/2+1.5,y:y-35,width:b2-3,height:12,fill:'url(#v-stahl)',stroke:'var(--ink)','stroke-width':1.3});
+   ve(s,'rect',{x:x2-6,y:y-60,width:12,height:25,fill:'url(#v-stahlq)',stroke:'var(--ink)','stroke-width':1});
+   ve(s,'rect',{x:x2-b2*0.45,y:y-67,width:b2*0.9,height:7,rx:2,fill:'url(#v-stahl)',stroke:'var(--ink)','stroke-width':1.3,class:'vschatten'});
+   const l1=Math.min(70,st.F1*0.12)+16;
+   vpfeil(s,x1,y-48-l1,x1,y-48,'vkraft',10);
+   ve(s,'text',{x:x1,y:y-56-l1,class:'vtxt','text-anchor':'middle',fill:'var(--accent-deep)'},'F₁ = '+vn(st.F1,0)+' N');
+   const lg=Math.min(66, 12+r.F2/1000*6);
+   vpfeil(s,x2,y-69,x2,y-69-lg,'vreak',10);
+   ve(s,'text',{x:x2,y:y-77-lg,class:'vtxt','text-anchor':'middle',fill:'var(--blue)'},'F₂ = '+vn(r.F2/1000,1)+' kN hebt');
    ve(s,'text',{x:x1,y:boden+22,class:'vtxtm','text-anchor':'middle'},'A₁ = '+vn(st.A1,1)+' cm²');
    ve(s,'text',{x:x2,y:boden+22,class:'vtxtm','text-anchor':'middle'},'A₂ = '+vn(st.A2,0)+' cm²');
-   ve(s,'text',{x:(x1+x2)/2,y:boden-16,class:'vtxt','text-anchor':'middle',fill:'var(--blue)'},'p = '+vn(r.p/100000,2)+' bar überall gleich');
-   ve(s,'text',{x:320,y:244,class:'vtxtm','text-anchor':'middle'},'Kraft mal Weg bleibt auf beiden Seiten gleich – Arbeit lässt sich nicht vermehren.');
+   ve(s,'text',{x:(x1+x2)/2,y:boden-rohr-10,class:'vtxt','text-anchor':'middle',fill:'var(--blue)'},'p = '+vn(r.p/100000,2)+' bar überall gleich');
+   ve(s,'text',{x:320,y:248,class:'vtxtm','text-anchor':'middle'},'Kraft mal Weg bleibt auf beiden Seiten gleich – Arbeit lässt sich nicht vermehren.');
  },
  weg:(s,r)=>'Der Druck ist überall gleich: p = F₁/A₁ = F₂/A₂<br>'+
    'F₂ = F₁ · A₂/A₁ = '+vn(s.F1,0)+' · '+vn(s.A2,0)+'/'+vn(s.A1,1)+' = '+vn(s.F1,0)+' · '+vn(r.i,1)+' = <b>'+vn(r.F2,0)+' N</b><br>'+
@@ -5158,21 +5560,27 @@ VIZ.auftrieb={
  werte:(s,r)=>[['Auftriebskraft', vn(r.FA,1)+' kN','a'],['Eigengewicht', vn(r.G,1)+' kN','b'],
                ['Sicherheit η', vn(r.eta,3)+(r.eta>=1.05?'  ✓':'  ✗'), r.eta>=1.05?'g':'r']],
  zeichne:(s,st,r)=>{
-   const cx=320, wsp=110, sk=Math.min(360/st.l, 46/Math.max(st.t,0.4));
-   const bw=st.l*sk, bt=st.t*sk;
-   ve(s,'rect',{x:40,y:wsp,width:560,height:130,fill:'var(--blue)',opacity:0.13});
-   ve(s,'line',{x1:40,y1:wsp,x2:600,y2:wsp,stroke:'var(--blue)','stroke-width':2});
-   ve(s,'text',{x:52,y:wsp-9,class:'vtxtm',fill:'var(--blue)'},'Grundwasserstand');
-   const oben=wsp-bt*0.45, unten=wsp+bt;
-   ve(s,'path',{d:`M ${cx-bw/2} ${oben} L ${cx-bw/2} ${unten} L ${cx+bw/2} ${unten} L ${cx+bw/2} ${oben}`,
-     fill:'none',stroke:'var(--ink)','stroke-width':3});
-   ve(s,'rect',{x:cx-bw/2,y:wsp,width:bw,height:unten-wsp,fill:'var(--accent)',opacity:0.14});
-   for(let i=0;i<=6;i++){const x=cx-bw/2+bw*i/6;
-     vpfeil(s,x,unten+34,x,unten+6,'vreak',7);}
-   ve(s,'text',{x:cx,y:unten+52,class:'vtxt','text-anchor':'middle',fill:'var(--blue)'},'Auftrieb '+vn(r.FA,0)+' kN');
-   vpfeil(s,cx,oben-46,cx,oben-8,'vkraft');
-   ve(s,'text',{x:cx,y:oben-54,class:'vtxt','text-anchor':'middle',fill:'var(--accent-deep)'},'Eigengewicht '+vn(r.G,0)+' kN');
-   ve(s,'text',{x:cx,y:252,class:'vtxt','text-anchor':'middle',fill:r.eta>=1.05?'var(--good)':'var(--bad,#C2603C)'},
+   const cx=320, wsp=114, sk=Math.min(360/st.l, 46/Math.max(st.t,0.4));
+   const bw=st.l*sk, bt=st.t*sk, d=Math.max(4,Math.min(14,st.d*sk*2.2));
+   const oben=wsp-Math.max(16,bt*0.45), unten=wsp+bt, L=cx-bw/2, R=cx+bw/2, fuss=236;
+   /* Boden und Grundwasser */
+   ve(s,'rect',{x:30,y:oben,width:580,height:fuss-oben,fill:'url(#v-erde)'});
+   ve(s,'rect',{x:30,y:wsp,width:580,height:fuss-wsp,fill:'url(#v-wasser)',opacity:.78});
+   ve(s,'path',{d:`M 30 ${oben} H ${L} M ${R} ${oben} H 610`,class:'vlinie'});
+   ve(s,'path',{d:`M 30 ${wsp} H ${L} M ${R} ${wsp} H 610`,stroke:'var(--blue)','stroke-width':2,'stroke-dasharray':'10 4'});
+   vwsp(s,66,wsp);
+   ve(s,'text',{x:80,y:wsp-6,class:'vtxtm',fill:'var(--blue)'},'Grundwasser');
+   /* Wanne aus Beton */
+   ve(s,'path',{d:`M ${L} ${oben} V ${unten} H ${R} V ${oben} H ${R-d} V ${unten-d} H ${L+d} V ${oben} Z`,
+     fill:'url(#v-beton)',class:'vkante'});
+   ve(s,'rect',{x:L+d,y:oben,width:bw-2*d,height:unten-d-oben,fill:'var(--surface-2)'});
+   /* Auftrieb von unten, Eigengewicht von oben */
+   for(let i=0;i<=6;i++){const x=L+bw*i/6; vpfeil(s,x,unten+32,x,unten+4,'vreak',8);}
+   ve(s,'text',{x:cx,y:unten+50,class:'vtxt','text-anchor':'middle',fill:'var(--blue)'},'Auftrieb '+vn(r.FA,0)+' kN');
+   vpfeil(s,cx,oben-44,cx,oben+Math.min(28,(unten-d-oben)*0.7),'vkraft',11);
+   ve(s,'text',{x:cx,y:oben-52,class:'vtxt','text-anchor':'middle',fill:'var(--accent-deep)'},'Eigengewicht '+vn(r.G,0)+' kN');
+   vmass(s,R+18,wsp,R+18,unten,'t',{hl:4});
+   ve(s,'text',{x:cx,y:258,class:'vtxt','text-anchor':'middle',fill:r.eta>=1.05?'var(--good)':'var(--fehler)'},
      r.eta>=1.05? 'η = '+vn(r.eta,3)+' – die Wanne bleibt liegen.' : 'η = '+vn(r.eta,3)+' – die Wanne schwimmt auf!');
  },
  weg:(s,r)=>'Verdrängtes Volumen: V = '+vn(s.l,1)+' · '+vn(s.b,1)+' · '+vn(s.t,1)+' = '+vn(r.V,2)+' m³<br>'+
@@ -5194,20 +5602,27 @@ VIZ.ausdehnung={
                ['Längenänderung', vn(r.dl*1000,2)+' mm','b'],
                ['neue Länge', vn(s.l+r.dl,4)+' m','g']],
  zeichne:(s,st,r)=>{
-   const x0=60, breite=460, y=88;
-   ve(s,'rect',{x:x0,y:y,width:breite,height:26,fill:'var(--surface-2)',stroke:'var(--line)','stroke-width':1.5,rx:3});
-   ve(s,'text',{x:x0+breite/2,y:y+18,class:'vtxt','text-anchor':'middle'},r.name+', kalt');
-   const lupe=6000;                                   /* Dehnung 6000-fach ueberhoeht zeigen */
-   const zu=Math.min(80, r.dl/st.l*breite*lupe/10);
-   const y2=y+62;
-   ve(s,'rect',{x:x0,y:y2,width:breite+zu,height:26,fill:'var(--accent)',opacity:0.28,rx:3});
-   ve(s,'rect',{x:x0,y:y2,width:breite+zu,height:26,fill:'none',stroke:'var(--accent)','stroke-width':1.5,rx:3});
-   ve(s,'text',{x:x0+breite/2,y:y2+18,class:'vtxt','text-anchor':'middle'},r.name+', um '+st.dt+' K erwärmt');
-   ve(s,'line',{x1:x0+breite,y1:y-10,x2:x0+breite,y2:y2+38,class:'vhilf'});
-   vpfeil(s,x0+breite,y2+50,x0+breite+zu,y2+50,'vkraft',8);
-   ve(s,'text',{x:x0+breite+zu/2,y:y2+68,class:'vtxt','text-anchor':'middle',
-     fill:'var(--accent-deep)'},'Δl = '+vn(r.dl*1000,2)+' mm');
-   ve(s,'text',{x:320,y:200,class:'vtxtm','text-anchor':'middle'},'Die Dehnung ist in der Zeichnung stark übertrieben dargestellt.');
+   const x0=70, breite=440, y=74, y2=y+70, hb=28;
+   const stoff=['url(#v-beton)','url(#v-stahl)','url(#v-stahl)','url(#v-stahl)','url(#v-mauer)'][st.stoff];
+   /* fester Anschluss links */
+   ve(s,'rect',{x:x0-18,y:y-16,width:18,height:y2+hb+16-(y-16),fill:'url(#v-schraffur)'});
+   ve(s,'line',{x1:x0,y1:y-16,x2:x0,y2:y2+hb+16,class:'vlinie'});
+   ve(s,'text',{x:x0-22,y:y-22,class:'vtxtm'},'fest');
+   /* kalt */
+   ve(s,'rect',{x:x0,y:y,width:breite,height:hb,fill:stoff,class:'vkante'});
+   ve(s,'text',{x:x0+breite/2,y:y+hb/2+5,class:'vtxt','text-anchor':'middle'},r.name+', kalt');
+   /* warm: Dehnung 6000-fach überhöht */
+   const lupe=6000, zu=Math.min(80, r.dl/st.l*breite*lupe/10);
+   ve(s,'rect',{x:x0,y:y2,width:breite+zu,height:hb,fill:stoff});
+   ve(s,'rect',{x:x0,y:y2,width:breite+zu,height:hb,fill:'var(--accent)',opacity:.3,class:'vkante',stroke:'var(--accent)'});
+   ve(s,'text',{x:x0+breite/2,y:y2+hb/2+5,class:'vtxt','text-anchor':'middle'},r.name+', um '+st.dt+' K erwärmt');
+   /* Wärme steigt auf */
+   for(let i=0;i<5;i++){ const x=x0+60+i*80;
+     ve(s,'path',{d:`M ${x} ${y2-6} q -4 -5 0 -10 q 4 -5 0 -10`,fill:'none',stroke:'var(--accent)','stroke-width':1.6,'stroke-linecap':'round',opacity:.8}); }
+   ve(s,'line',{x1:x0+breite,y1:y-10,x2:x0+breite,y2:y2+hb+12,class:'vhilf'});
+   vpfeil(s,x0+breite,y2+hb+16,x0+breite+Math.max(zu,2),y2+hb+16,'vkraft',8);
+   ve(s,'text',{x:x0+breite+zu/2,y:y2+hb+36,class:'vtxt','text-anchor':'middle',fill:'var(--accent-deep)'},'Δl = '+vn(r.dl*1000,2)+' mm');
+   ve(s,'text',{x:320,y:220,class:'vtxtm','text-anchor':'middle'},'Die Dehnung ist in der Zeichnung stark übertrieben dargestellt.');
  },
  weg:(s,r)=>'Δl = α · l₁ · Δϑ = '+vn(r.al*1e6,0)+'·10⁻⁶ · '+vn(s.l,1)+' · '+s.dt+'<br>'+
    'Δl = '+vn(r.dl,6)+' m = <b>'+vn(r.dl*1000,2)+' mm</b><br>'+
