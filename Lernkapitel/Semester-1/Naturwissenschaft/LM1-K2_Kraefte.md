@@ -144,14 +144,7 @@ Kräftemaßstab z. B.:  1 cm ≙ 10 kN
 
 Jede Kraft lässt sich in **zwei Komponenten** zerlegen – meist in x- und y-Richtung.
 
-```
-        │
-     F_y│      ╱ F
-        │    ╱
-        │  ╱  α
-        └────────
-           F_x
-```
+<div class="skizze" data-sk="komponenten"></div>
 
 > ### 💡 Die Zerlegungsformeln
 > ```
@@ -222,15 +215,7 @@ Waagerechte Komponente: F_h = 25 · sin40° = 25 · 0,6428 = 16,07 kN
 
 Greifen zwei Kräfte an einem Punkt an, ergibt sich die **Resultierende R** als Diagonale des Parallelogramms.
 
-```
-        ╱────────╱
-       ╱        ╱
-   F₂ ╱   R    ╱
-     ╱      ╱
-    ╱    ╱
-   ●──────────
-        F₁
-```
+<div class="skizze" data-sk="parallelogramm"></div>
 
 ### Rechnerisch: über Komponenten
 
@@ -285,15 +270,7 @@ tan α = 20,00 / 22,68 = 0,8818  →  α = 41,4°
 
 Auf einer geneigten Fläche (Winkel α) teilt sich die Gewichtskraft in **zwei Komponenten** auf:
 
-```
-              ╱│
-            ╱  │ F_N (Normalkraft, ⊥ zur Ebene)
-          ╱    │
-        ╱  ●───┘
-      ╱   ╱│
-    ╱  F_H│ F_G
-  ╱_______↓________ α
-```
+<div class="skizze" data-sk="schiefe"></div>
 
 > ### 💡 Die beiden Komponenten
 > ```

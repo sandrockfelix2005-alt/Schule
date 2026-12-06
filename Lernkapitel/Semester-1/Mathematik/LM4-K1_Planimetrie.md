@@ -53,13 +53,7 @@ Die **Planimetrie** ist die Geometrie der **ebenen Figuren**. Für dich als Baut
 
 ### Winkelarten
 
-```
-    spitz         recht        stumpf       gestreckt
-      ╱             │             ╲            
-     ╱              │              ╲       ────────
-    ╱____        ___│___        ____╲___    
-    < 90°          = 90°         > 90°        = 180°
-```
+<div class="skizze" data-sk="winkelarten"></div>
 
 | Art | Größe | Beispiel im Bau |
 |-----|-------|-----------------|
@@ -74,11 +68,7 @@ Die **Planimetrie** ist die Geometrie der **ebenen Figuren**. Für dich als Baut
 
 Wenn sich zwei Geraden schneiden, entstehen vier Winkel:
 
-```
-        β  │  α
-     ──────┼──────
-        γ  │  δ
-```
+<div class="skizze" data-sk="scheitel"></div>
 
 > ### 💡 Die Winkelsätze
 > **Scheitelwinkel** (liegen sich gegenüber) sind **gleich groß**:
@@ -94,17 +84,7 @@ Wenn sich zwei Geraden schneiden, entstehen vier Winkel:
 
 Werden zwei **parallele** Geraden g₁ und g₂ von einer dritten Geraden geschnitten, entstehen acht Winkel:
 
-```
-           ╱
-    β₁ ╱ α₁
-  ────╱──────── g₁
-     ╱ γ₁  δ₁
-    ╱
-   ╱ β₂ ╱ α₂
-  ────╱──────── g₂
-     ╱ γ₂  δ₂
-    ╱
-```
+<div class="skizze" data-sk="parallelen"></div>
 
 > ### 💡 Merke (aus dem Modul)
 > **An parallelen Geraden sind Stufenwinkel gleich groß.**
@@ -210,16 +190,7 @@ Das Ergebnis ist eine **ähnliche** Figur.
 > a : b = c : d
 > ```
 
-```
-        Z
-       ╱ ╲
-      ╱   ╲
-   a ╱     ╲ c
-    ╱───────╲     ← 1. Parallele
-   ╱         ╲
-  ╱     b     ╲ d
- ╱─────────────╲  ← 2. Parallele
-```
+<div class="skizze" data-sk="strahlen"></div>
 
 ### 🏗️ Bau-Beispiel 1 – Baumhöhe über den Schatten
 
@@ -313,17 +284,7 @@ Das rechtwinklige Dreieck ist das **wichtigste Dreieck der Bautechnik**.
 
 ### Die Bezeichnungen
 
-```
-        C
-        │╲
-        │  ╲
-      b │    ╲ a
-        │      ╲
-        │________╲
-        A    c    B
-        
-Rechter Winkel bei C
-```
+<div class="skizze" data-sk="rechtwinklig"></div>
 
 | Seite | Name | Lage |
 |-------|------|------|
@@ -366,15 +327,7 @@ a = √144 = 12 cm
 
 Fällt man vom rechten Winkel die **Höhe h** auf die Hypotenuse, teilt sie diese in die Abschnitte **p** und **q**:
 
-```
-        C
-        │╲
-        │  ╲
-        │ h  ╲
-        │      ╲
-        │___p___│___q___╲
-        A               B
-```
+<div class="skizze" data-sk="hoehensatz"></div>
 
 > ### 💡 Die Sätze des Euklid
 > **Kathetensatz:** a² = c · p  und  b² = c · q
@@ -443,14 +396,7 @@ Böschungslänge:  l = √(3,50² + 5,25²) = √(12,25 + 27,5625) = √39,8125 
 > ### 💡 Satz des Thales
 > Liegt der Punkt C auf einem Kreis über der Strecke AB, wobei **AB der Durchmesser** ist, dann ist der Winkel bei C immer **90°**.
 
-```
-         C
-        ╱│╲
-       ╱ │ ╲
-      ╱  │  ╲
-    A────┼────B      ← AB = Durchmesser
-       Mittelpunkt
-```
+<div class="skizze" data-sk="thales"></div>
 
 **Anwendung:** Rechten Winkel konstruieren, ohne Winkelmesser.
 

@@ -412,15 +412,7 @@ Weil man mit den neuen Zahlen auch rechnen können soll, entstehen Summen aus ei
 
 Komplexe Zahlen lassen sich **nicht** auf der Zahlengeraden darstellen – sie haben zwei Komponenten. Deshalb braucht man eine **Ebene** (nach Carl Friedrich Gauß benannt):
 
-```
-        Imaginärachse (j)
-              │
-            3 ┤        ● 3 + 2j
-            2 ┤        ╱
-            1 ┤      ╱
-              └────┼────┼────┼──── Realachse
-              0    1    2    3
-```
+<div class="skizze" data-sk="komplex"></div>
 
 - Der **reelle** Anteil wird auf der **waagerechten** Achse abgetragen.
 - Der **imaginäre** Anteil auf der **senkrechten** Achse.

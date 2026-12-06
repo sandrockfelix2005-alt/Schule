@@ -48,15 +48,7 @@ In **ähnlichen** rechtwinkligen Dreiecken (gleiche Winkel) sind die **Seitenver
 
 Bezogen auf einen **bestimmten** Winkel α:
 
-```
-              │╲
-              │  ╲
-   Ankathete  │    ╲  Hypotenuse
-      (b)     │      ╲
-              │________╲
-                 (a)      α
-              Gegenkathete
-```
+<div class="skizze" data-sk="trigdreieck"></div>
 
 | Seite | Definition |
 |-------|-----------|
@@ -245,14 +237,7 @@ Trägt man sin, cos und tan über dem Winkel auf, entstehen **periodische Kurven
 
 ### Die Sinusfunktion
 
-```
-   y
-   1 ┤    ╱‾‾╲
-     │  ╱      ╲
-   0 ┼╱──────────╲──────────╱─── x (Winkel)
-     │0°   90°  180╲  270° ╱ 360°
-  -1 ┤              ╲___╱
-```
+<div class="skizze" data-sk="sinus"></div>
 
 | Eigenschaft | Wert |
 |-------------|------|

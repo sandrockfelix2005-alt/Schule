@@ -40,14 +40,7 @@ Die **Stereometrie** ist die Geometrie der **Körper**. Für dich ist das die **
 > ### 💡 Was ist ein Prisma?
 > Ein **Prisma** entsteht, wenn eine ebene Fläche (die **Grundfläche G**) senkrecht in die Höhe „gezogen" wird. Grund- und Deckfläche sind **kongruent und parallel**.
 
-```
-      ┌──────────┐
-     ╱          ╱│
-    ┌──────────┐ │
-    │          │ │  h
-    │    G     │ ╱
-    └──────────┘
-```
+<div class="skizze" data-sk="quader"></div>
 
 > ### 💡 Die Grundformel
 > ```
@@ -186,15 +179,7 @@ V = π · (0,60 + 0,48)(0,60 − 0,48) · 2,50
 > Kegel:     V = ⅓ · π · r² · h
 > ```
 
-```
-   Prisma          Pyramide
-   ┌────┐             ╱╲
-   │    │            ╱  ╲
-   │    │  h        ╱    ╲   h
-   │    │          ╱      ╲
-   └────┘         └────────┘
-   V = G·h        V = ⅓·G·h
-```
+<div class="skizze" data-sk="prismapyr"></div>
 
 ### Oberflächen
 
@@ -275,13 +260,7 @@ O = 4 · π · 1,20² = 4 · π · 1,44 = 18,10 m²
 > ### 💡 Was ist ein Stumpf?
 > Schneidet man von einer Pyramide oder einem Kegel die **Spitze parallel zur Grundfläche** ab, bleibt ein **Stumpf** übrig. Er hat zwei parallele, **ähnliche** Flächen: G₁ (unten) und G₂ (oben).
 
-```
-        ┌──── G₂ ────┐
-       ╱              ╲
-      ╱                ╲   h
-     ╱                  ╲
-    └───────  G₁  ───────┘
-```
+<div class="skizze" data-sk="stumpf"></div>
 
 > ### 💡 Die Stumpfformel
 > ```

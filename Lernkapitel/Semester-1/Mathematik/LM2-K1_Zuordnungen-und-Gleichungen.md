@@ -46,17 +46,7 @@ x → 35 · x        oder        y = 35x
 
 ### 3. Der Graf im Koordinatensystem
 
-```
-  y (€)
-  350 ┤                          ●
-      │                       ╱
-  175 ┤            ●        ╱
-      │         ╱
-   70 ┤   ●   ╱
-   35 ┤ ● ╱
-      └─┬───┬───┬───┬───┬───┬──► x (m²)
-        1   2   3   ...  5      10
-```
+<div class="skizze" data-sk="proport"></div>
 
 ### Das Koordinatensystem
 

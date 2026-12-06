@@ -218,17 +218,7 @@ Q_ab = Q_auf
 
 Erwärmt man Eis von −20 °C bis zu Dampf von 120 °C, wechseln sich **schräge** und **waagerechte** Abschnitte ab:
 
-```
-  ϑ
- 120 ┤                            ╱
- 100 ┼──────────────────────────╱  ← Verdampfen (Haltepunkt)
-     │                        ╱
-     │                      ╱     ← Wasser erwärmen
-   0 ┼────────╱───────────╱        ← Schmelzen (Haltepunkt)
-     │      ╱
- -20 ┤    ╱                        ← Eis erwärmen
-     └────────────────────────────► zugeführte Energie
-```
+<div class="skizze" data-sk="heizkurve"></div>
 
 | Abschnitt | Formel |
 |-----------|--------|

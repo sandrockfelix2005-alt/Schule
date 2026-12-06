@@ -349,13 +349,7 @@ A = F / p
 
 > ### 💡 Das Formeldreieck als Krücke
 > Bei Formeln mit genau **drei** Größen und **einer Multiplikation** hilft ein Dreieck. Für `F = m · a`:
-> ```
->        ┌─────────┐
->        │    F    │      oben:  das Produkt
->        ├────┬────┤
->        │  m │ a  │      unten: die beiden Faktoren
->        └────┴────┘
-> ```
+> <div class="skizze" data-sk="dreieckFma"></div>
 > **Halte das Gesuchte zu.** Was übrig bleibt, ist die Formel:
 > - F zugehalten → m neben a → **F = m · a**
 > - m zugehalten → F über a → **m = F / a**

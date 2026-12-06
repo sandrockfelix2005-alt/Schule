@@ -153,16 +153,7 @@ Zeichne `y = 2x − 3`.
 | 2 | m = 2 → von P₁ aus 1 rechts, 2 hoch → P₂(1 | −1) |
 | 3 | Gerade durch P₁ und P₂ |
 
-```
-   y
-   3 ┤                    ╱
-   2 ┤                  ╱
-   1 ┤                ╱
-   0 ┼──────────────╱────────► x
-  -1 ┤          ● ╱  (1|-1)
-  -2 ┤          ╱
-  -3 ┤    ●   ╱      (0|-3)
-```
+<div class="skizze" data-sk="gerade"></div>
 
 ### 📐 Lehrbeispiel 2 – Gerade aus zwei Punkten
 
@@ -505,16 +496,7 @@ x = (y + 9)/3
 > ### 💡 Merke
 > Der Graf der Umkehrfunktion ist die **Spiegelung** des ursprünglichen Grafen an der **Winkelhalbierenden y = x**.
 
-```
-   y
-     │        ╱ y = x
-     │      ╱
-     │    ╱   ● Originalfunktion
-     │  ╱   ╱
-     │╱   ╱
-     ┼──╱──────► x
-     │╱  ● Umkehrfunktion (gespiegelt)
-```
+<div class="skizze" data-sk="umkehr"></div>
 
 ### 🏗️ Bau-Beispiel – Kalkulation rückwärts
 

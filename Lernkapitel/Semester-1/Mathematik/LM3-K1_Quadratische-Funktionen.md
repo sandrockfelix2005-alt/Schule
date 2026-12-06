@@ -46,18 +46,7 @@ Ordnet man der Seitenlänge a eines Quadrats den Flächeninhalt a² zu, entsteht
 
 Der Graf von **f(x) = x²** heißt **Normalparabel**.
 
-```
-   y
-   9 ┤ ●                       ● 
-   6 ┤   ╲                   ╱
-   4 ┤     ●               ●
-   2 ┤       ╲           ╱
-   1 ┤         ●       ●
-   0 ┼───────────●●●───────────► x
-      -3  -2  -1  0   1   2   3
-                   ↑
-              Scheitelpunkt S(0|0)
-```
+<div class="skizze" data-sk="parabel"></div>
 
 > ### 💡 Eigenschaften der Normalparabel
 > - **Scheitelpunkt S(0 | 0)** – der tiefste Punkt

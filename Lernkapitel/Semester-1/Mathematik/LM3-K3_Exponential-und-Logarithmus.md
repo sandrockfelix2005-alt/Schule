@@ -85,17 +85,7 @@ Zeichne f(x) = 2ˣ und g(x) = 3ˣ, Wertetabelle von −3 bis 3.
 | **2ˣ** | 0,13 | 0,18 | 0,25 | 0,35 | 0,5 | 0,71 | **1** | 1,41 | 2 | 4 | 8 |
 | **3ˣ** | 0,04 | 0,06 | 0,11 | 0,19 | 0,33 | 0,58 | **1** | 1,73 | 3 | 9 | 27 |
 
-```
-   y
-   9 ┤                        ╱ 3ˣ
-   8 ┤                      ╱╱ 2ˣ
-   6 ┤                    ╱ ╱
-   4 ┤                  ╱ ╱
-   2 ┤            ____╱╱
-   1 ┤────────●═══           ← alle gehen durch (0|1)
-   0 ┼────────┼────────┼────► x
-     -2       0        2
-```
+<div class="skizze" data-sk="expo"></div>
 
 > ### 💡 Eigenschaften jeder Exponentialfunktion
 > - Alle Grafen gehen durch **(0 | 1)** – weil **a⁰ = 1** für jedes a.

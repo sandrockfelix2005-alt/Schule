@@ -34,11 +34,7 @@ Bruchrechnen ist kein Thema, das man einmal versteht und dann abhakt. Es steckt 
 
 ## 4.1 Was ein Bruch ist
 
-```
-     3   ← Zähler    (zählt, wie viele Stücke du hast)
-    ───  ← Bruchstrich (bedeutet: geteilt durch)
-     4   ← Nenner    (benennt, in wie viele Stücke das Ganze geteilt ist)
-```
+<div class="skizze" data-sk="bruch"></div>
 
 Der **Nenner** darf nie 0 sein – durch 0 kann man nicht teilen.
 

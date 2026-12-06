@@ -325,14 +325,7 @@ A = (a + b) · (a + b) = (a + b)²
 
 Zerlegt man das Quadrat, entstehen **vier Teilflächen**:
 
-```
-        a          b
-     ┌──────┬──────────┐
-   a │  a²  │   a·b    │
-     ├──────┼──────────┤
-   b │  a·b │    b²    │
-     └──────┴──────────┘
-```
+<div class="skizze" data-sk="binom"></div>
 
 ```
 A = a² + ab + ab + b² = a² + 2ab + b²

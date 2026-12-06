@@ -74,15 +74,7 @@ Sowohl 3² = 9 als auch (−3)² = 9. Würde man beide zulassen, gäbe es zu x =
 
 Der Graf entsteht durch **Spiegelung** des rechten Parabelastes an der Winkelhalbierenden **y = x**:
 
-```
-   y
-   4 ┤    ╱ y = x
-   3 ┤  ╱          ● (9|3)
-   2 ┤╱      ● (4|2)
-   1 ┤ ● (1|1)
-   0 ┼●──┬───┬───┬───┬───┬───┬───┬───┬──► x
-     0   1   2   3   4  ...  9
-```
+<div class="skizze" data-sk="wurzelfkt"></div>
 
 **Wertetabelle:**
 
@@ -184,19 +176,7 @@ Gewählt: **DN 600**.
 - verläuft von **links unten** nach **rechts oben**
 - gehen durch **(0|0)**, **(1|1)** und **(−1|−1)**
 
-```
-   Gerade Exponenten (x²)        Ungerade Exponenten (x³)
-
-    y                              y
-    │╲            ╱                │            ╱
-    │ ╲          ╱                 │          ╱
-    │  ╲        ╱                  │        ╱
-    ────●●●●────── x         ──────●────────── x
-      symmetrisch                ╱ │
-                               ╱   │
-                             ╱     │
-                          punktsymmetrisch
-```
+<div class="skizze" data-sk="potgerade"></div>
 
 ### 🏗️ Bau-Beispiel – Warum Träger hochkant eingebaut werden
 
@@ -351,17 +331,7 @@ x³ : x⁵ = (x·x·x) / (x·x·x·x·x) = 1/(x·x) = 1/x²
 
 Das ist die **Hyperbel** – die schon aus der antiproportionalen Zuordnung bekannt ist (LM2 K1)!
 
-```
-   y
-     │      │
-     │      │  ╲
-     │      │    ╲___
-  ───┼──────┼─────────── x
- ___╱│      │
-  ╲  │      │
-     │      │
-     x = 0 nicht definiert
-```
+<div class="skizze" data-sk="hyperbel"></div>
 
 **Wichtig:** Bei x = 0 ist die Funktion **nicht definiert** (Division durch Null).
 **D = ℝ \ {0}**
