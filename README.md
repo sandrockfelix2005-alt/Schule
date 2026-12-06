@@ -102,6 +102,8 @@ Beide bündeln alles in einer App für Handy und PC:
 | **Karteikarten** | freies Üben nach Stapeln |
 | **Übungen** | 120 Aufgaben mit aufklappbarer Lösung, **Fehlerbuch** und Fortschrittsanzeige |
 | **Rechentrainer** | 26 Aufgabentypen mit **immer neuen Zahlen**, Rechenweg und Trefferquote je Thema – drei davon zum **Terme vereinfachen**: Term eintippen, das Tool prüft, ob er stimmt und fertig zusammengefasst ist |
+| **Übungsblatt** | im Rechentrainer: Blatt aus beliebigen Themen würfeln, wahlweise mit Lösungen und Rechenweg, als Text kopieren; in der Offline-Datei auch drucken |
+| **Quiz & Kopftraining** | 61 Multiple-Choice-Fragen mit Erklärung, 12 Zuordnen-Aufgaben, 12 Reihenfolge-Aufgaben (Mathe LM 1–4, Naturwissenschaft) und Kopfrechnen auf Zeit in 7 Kategorien; Fehlerfragen und Bestwerte werden gemerkt und zwischen Geräten abgeglichen |
 | **Probeklausur** | 6 Klausuren – je 2 Varianten für Mathematik, Naturwissenschaft und Deutsch, 90 min mit Timer |
 | **Formelsammlung** | durchsuchbar + Trainer „Welche Formel brauche ich?“ |
 | **Lernkapitel** | **der komplette Lehrstoff in 37 Kapiteln**, darunter das Übungskapitel **Terme vereinfachen** – ersetzt die gedruckten Hefte, mit **27 Grafiken zum Ausprobieren** direkt im Text |

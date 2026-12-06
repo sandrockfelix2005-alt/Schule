@@ -136,6 +136,7 @@
   .stat .lbl{font-size:13px;color:var(--muted);margin-top:5px}
 
   .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:16px 0}
+  [hidden]{display:none!important}
   .panel.tip{border-left:3px solid var(--accent)}
   .larsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin:18px 0}
   .larskarte{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;color:var(--ink);text-decoration:none;min-height:44px}
@@ -491,6 +492,74 @@
     .viz .vwert{min-width:100%}
   }
 
+  /* --- Quiz, Kopftraining, Übungsblatt --- */
+  .qseg{flex-wrap:wrap}
+  .qbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:4px 0 20px}
+  .qmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .qfortschritt{height:4px;background:var(--surface-2);border-radius:4px;margin:10px 0 14px;overflow:hidden}
+  .qfortschritt i{display:block;height:100%;background:var(--accent);transition:width .3s}
+  .qfrage{font-size:17px;line-height:1.55;font-weight:600;margin:6px 0 16px}
+  .qfrage small{display:block;font-weight:400;font-size:13.5px;color:var(--muted);margin-top:4px}
+  .qantw{display:grid;gap:9px}
+  .qantw button{display:flex;gap:12px;align-items:flex-start;text-align:left;min-height:48px;padding:11px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;font-size:15px;line-height:1.45;color:var(--ink);cursor:pointer}
+  .qantw button:hover{border-color:var(--accent)}
+  .qantw.fertig button{cursor:default}
+  .qbu{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:700;background:var(--surface);border:1px solid var(--line)}
+  .qantw button.gut,.zuspalte button.gut,.rfliste li.gut{border-color:var(--good);background:var(--good-bg)}
+  .qantw button.schlecht,.zuspalte button.schlecht,.rfliste li.schlecht{border-color:var(--fehler);background:var(--fehler-bg)}
+  .qerkl{margin-top:14px;padding:13px 15px;border-radius:9px;background:var(--surface-2);font-size:14.5px;line-height:1.6}
+  .qerkl.gut{border-left:3px solid var(--good)} .qerkl.schlecht{border-left:3px solid var(--fehler)}
+  .qerkl ul{margin:6px 0 0;padding-left:20px}
+  .qknoepfe{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+  .qknoepfe button,.blattsteuer button,.kopfeingabe button{min-height:44px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:9px 16px;font-size:14px;color:var(--ink);cursor:pointer}
+  .qknoepfe button.prim,.blattsteuer button.prim,.kopfeingabe button.prim{background:var(--accent);color:#1a1305;border-color:var(--accent);font-weight:650}
+  .qende{text-align:center;padding:10px 0}
+  .qende .qknoepfe{justify-content:center}
+  .qzahl{font-size:40px;font-weight:750;line-height:1.1}
+  .qleer{color:var(--muted)}
+  .qhinweis{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+  .qlink{background:none;border:none;color:var(--accent-deep);font-weight:600;cursor:pointer;padding:0;font-size:13.5px;text-decoration:underline}
+  .zuraster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px}
+  .zuspalte{display:grid;gap:8px;align-content:start}
+  .zuspalte button{min-height:48px;padding:9px 12px;text-align:left;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;font-size:14.5px;line-height:1.4;color:var(--ink);cursor:pointer}
+  .zuspalte button.wahl{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent)}
+  .zuspalte button:disabled{cursor:default;opacity:.85}
+  .zuspalte button.wackel{animation:wackel .35s}
+  @keyframes wackel{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  .rfliste{list-style:none;padding:0;margin:0;display:grid;gap:8px;counter-reset:rf}
+  .rfliste li{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;counter-increment:rf}
+  .rfliste li::before{content:counter(rf);flex:none;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted);width:18px}
+  .rftext{flex:1;font-size:14.5px;line-height:1.45}
+  .rfpfeile{display:flex;gap:4px;flex:none}
+  .rfpfeile button{width:44px;height:40px;border:1px solid var(--line);background:var(--surface);border-radius:8px;font-size:17px;color:var(--ink);cursor:pointer}
+  .rfpfeile button:disabled{opacity:.35;cursor:default}
+  .kopfbox{background:var(--surface-2);border-radius:var(--radius);padding:18px;text-align:center}
+  .kopfkopf{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;color:var(--muted)}
+  #kopf-uhr{font-weight:700;color:var(--ink);font-size:16px}
+  #kopf-uhr.knapp{color:var(--fehler)}
+  .kopfaufgabe{font-size:clamp(28px,6vw,42px);font-weight:750;margin:18px 0;font-variant-numeric:tabular-nums}
+  .kopfeingabe{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .kopfeingabe input{width:min(100%,180px);font-size:20px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-family:var(--mono);text-align:center}
+  .kopfmeld{min-height:24px;margin-top:12px;font-size:15px;font-weight:600}
+  .kopfmeld.gut{color:var(--good)} .kopfmeld.schlecht{color:var(--fehler)}
+  .blattsteuer{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:4px 0}
+  .blattsteuer label{display:flex;gap:7px;align-items:center;font-size:14px}
+  .blattsteuer select{font-size:15px;padding:6px 8px;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
+  .blattmeld{font-size:13.5px;color:var(--muted);min-height:18px;margin:8px 0 0}
+  .blatt{margin-top:14px;background:#fff;color:#111;border:1px solid var(--line);border-radius:6px;padding:26px 28px;font-size:15px;line-height:1.6}
+  .blattkopf{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:14px;font-size:13px}
+  .blattkopf strong{display:block;font-size:20px}
+  .blattauf{padding-left:22px;margin:0}
+  .blattauf li{margin:0 0 18px;break-inside:avoid}
+  .blattthema{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:#666}
+  .blattrund{display:block;font-size:13px;color:#555}
+  .blattlinie{margin-top:10px;color:#444;border-bottom:1px dotted #999;padding-bottom:16px}
+  .blattloes{border-top:2px solid #111;margin-top:22px;padding-top:6px}
+  .blattloes h3{margin:8px 0}
+  .blattweg{font-size:13.5px;color:#333;margin:4px 0 10px}
+  @media print{body.blattdruck *{visibility:hidden} body.blattdruck #blatt,body.blattdruck #blatt *{visibility:visible}
+    body.blattdruck #blatt{position:absolute;left:0;top:0;width:100%;border:none;padding:0}}
+  @media (max-width:600px){.zuraster{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.qbox{padding:16px 14px}.blatt{padding:18px 16px}}
   /* --- Rechentrainer --- */
   .rbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
   .rkopf{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}
@@ -616,6 +685,7 @@
     <button data-view="karten">Karteikarten</button>
     <button data-view="uebung">Übungen</button>
     <button data-view="rechnen">Rechentrainer</button>
+    <button data-view="quiz">Quiz</button>
     <button data-view="klausur">Probeklausur</button>
     <button data-view="altklausur">Altklausuren</button>
     <button data-view="formeln">Formeln</button>
@@ -654,19 +724,20 @@
       <a data-view="karten"><span class="n">06</span> Karteikarten</a>
       <a data-view="uebung"><span class="n">07</span> Übungsaufgaben</a>
       <a data-view="rechnen"><span class="n">08</span> Rechentrainer</a>
-      <a data-view="klausur"><span class="n">09</span> Probeklausur</a>
-      <a data-view="altklausur"><span class="n">10</span> Altklausuren</a>
+      <a data-view="quiz"><span class="n">09</span> Quiz &amp; Kopftraining</a>
+      <a data-view="klausur"><span class="n">10</span> Probeklausur</a>
+      <a data-view="altklausur"><span class="n">11</span> Altklausuren</a>
     </nav>
     <div class="eyebrow">Nachschlagen</div>
     <nav id="nav3">
-      <a data-view="formeln"><span class="n">11</span> Formelsammlung</a>
-      <a data-view="lexikon"><span class="n">12</span> Lexikon</a>
-      <a data-view="notizen"><span class="n">13</span> Meine Notizen</a>
+      <a data-view="formeln"><span class="n">12</span> Formelsammlung</a>
+      <a data-view="lexikon"><span class="n">13</span> Lexikon</a>
+      <a data-view="notizen"><span class="n">14</span> Meine Notizen</a>
     </nav>
     <div class="eyebrow">Planen</div>
     <nav id="nav4">
-      <a data-view="plan"><span class="n">14</span> Lernplan</a>
-      <a data-view="termine"><span class="n">15</span> Termine</a>
+      <a data-view="plan"><span class="n">15</span> Lernplan</a>
+      <a data-view="termine"><span class="n">16</span> Termine</a>
     </nav>
     </div>
     <div class="eyebrow">Fortschritt Lernplan</div>
@@ -792,6 +863,33 @@
         <div class="rweg" id="r-weg"></div>
       </div>
       <div class="rstat" id="r-stat"></div>
+      <div class="panel">
+        <h2 style="margin-top:0">Übungsblatt erstellen</h2>
+        <p style="margin:4px 0 12px;color:var(--muted);font-size:14px">Stell dir ein Blatt aus beliebigen Themen zusammen – zum Abschreiben, Ausdrucken oder als eigene Probeklausur. Jedes Blatt ist neu gewürfelt. Ohne Auswahl nimmt es alle Mathe-Themen.</p>
+        <div class="modpick" id="blatt-themen"></div>
+        <div class="blattsteuer">
+          <label>Aufgaben <select id="blatt-anz"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
+          <label><input type="checkbox" id="blatt-loes" /> Lösungen anhängen</label>
+          <label><input type="checkbox" id="blatt-weg" /> mit Rechenweg</label>
+        </div>
+        <div class="blattsteuer" style="margin-top:10px">
+          <button class="prim" id="blatt-erstellen">Blatt erstellen</button>
+          <button id="blatt-kopie">Als Text kopieren</button>
+          <button id="blatt-druck">Drucken</button>
+        </div>
+        <p class="blattmeld" id="blatt-meld"></p>
+        <div class="blatt" id="blatt" hidden></div>
+      </div>
+    </section>
+
+    <!-- QUIZ & KOPFTRAINING -->
+    <section class="view" data-view="quiz">
+      <div class="kicker">Quiz &amp; Kopftraining</div>
+      <h1>Verstehen üben</h1>
+      <p class="lead">Vier schnelle Übungsarten für zwischendurch: Multiple Choice mit Erklärung, Begriffe zuordnen, Lösungsschritte in die richtige Reihenfolge bringen und Kopfrechnen auf Zeit. Fehlerfragen und Bestwerte merkt sich das Tool.</p>
+      <div class="seg qseg" id="qart"><button data-a="mc" class="on">Multiple Choice</button><button data-a="zu">Zuordnen</button><button data-a="rf">Reihenfolge</button><button data-a="kopf">Kopftraining</button></div>
+      <div class="modpick" id="qber" style="margin-top:14px"></div>
+      <div class="qbox" id="qbox"></div>
     </section>
 
     <!-- LEXIKON -->
@@ -6285,8 +6383,8 @@ function termPruefen(){
 }
 function termTasten(){
   const box=document.getElementById('r-tasten');
-  if(!rAuf||!rAuf.term){box.hidden=true;box.innerHTML='';return;}
-  const t=rAuf.vars.concat(['²','³','+','−','(',')']);
+  if(!rAuf)return;
+  const t=rAuf.term?rAuf.vars.concat(['²','³','+','−','(',')']):['−'];
   box.innerHTML=t.map(z=>'<button type="button" data-z="'+z+'">'+z+'</button>').join('');
   box.hidden=false;
   box.querySelectorAll('button').forEach(b=>b.onclick=()=>{
@@ -6378,11 +6476,12 @@ const RTHEMEN=[
     a:c,e:'m',tol:0.005,
     w:'Pythagoras: c² = a² + b² = '+nz(a,2)+'² + '+nz(b,2)+'² = '+nz(a*a,3)+' + '+nz(b*b,3)+' = '+nz(a*a+b*b,3)+
       '<br>c = √'+nz(a*a+b*b,3)+' = <b>'+nz(c,3)+' m</b>'};
-  const al=Math.atan(a/b)*180/Math.PI;
-  return {f:'Eine Rampe steigt auf <b>'+nz(b,2)+' m</b> Länge um <b>'+nz(a,2)+' m</b> an. Wie groß ist der Steigungswinkel α?',
+  /* Eine Rampe steigt nie um mehr, als sie lang ist */
+  const hr=Math.min(a,b), lr=Math.max(a,b)+0.5, al=Math.atan(hr/lr)*180/Math.PI;
+  return {f:'Eine Rampe steigt auf <b>'+nz(lr,2)+' m</b> Länge um <b>'+nz(hr,2)+' m</b> an. Wie groß ist der Steigungswinkel α?',
     a:al,e:'°',tol:0.005,
-    w:'tan α = Gegenkathete / Ankathete = '+nz(a,2)+' / '+nz(b,2)+' = '+nz(a/b,4)+
-      '<br>α = arctan '+nz(a/b,4)+' = <b>'+nz(al,2)+'°</b>'};
+    w:'tan α = Gegenkathete / Ankathete = '+nz(hr,2)+' / '+nz(lr,2)+' = '+nz(hr/lr,4)+
+      '<br>α = arctan '+nz(hr/lr,4)+' = <b>'+nz(al,2)+'°</b>'};
 }},
 {id:'kosinus',fach:'Mathematik',n:'Schiefwinkliges Dreieck',gen:function(){
   const b=rs(3,12,0.1), c=rs(3,12,0.1), al=rz(28,128);
@@ -6728,6 +6827,403 @@ document.getElementById('r-eingabe').addEventListener('keydown',e=>{
 });
 renderRThema(); neueAufgabe(); renderRStat();
 
+/* ================= QUIZ: Fragensammlung =================
+   b = Bereich: m1..m4 = Mathematik Lernmodul 1..4, nw = Naturwissenschaft
+   mc: q Frage, a Antworten (die erste ist richtig, angezeigt wird gemischt), e Erklaerung
+   zu: t Titel, p Paare [links, rechts]
+   rf: t Titel, s Schritte in der richtigen Reihenfolge */
+const QUIZ={
+mc:[
+ {b:'m1',q:'Wie schreibt man 0,000 47 in wissenschaftlicher Schreibweise?',a:['4,7 · 10⁻⁴','4,7 · 10⁴','47 · 10⁻⁵','4,7 · 10⁻³'],e:'Das Komma wandert 4 Stellen nach rechts, bis die Mantisse zwischen 1 und 10 liegt – also Exponent −4. 47 · 10⁻⁵ hat zwar denselben Wert, ist aber keine wissenschaftliche Schreibweise.'},
+ {b:'m1',q:'1 mm² sind wie viel m²?',a:['10⁻⁶ m²','10⁻³ m²','10⁻² m²','10⁻⁴ m²'],e:'1 mm = 10⁻³ m. Bei Flächen wird der Exponent mitquadriert: (10⁻³)² = 10⁻⁶.'},
+ {b:'m1',q:'2,3851 auf zwei Nachkommastellen gerundet ergibt …',a:['2,39','2,38','2,4','2,385'],e:'Die dritte Nachkommastelle ist 5 – also wird aufgerundet: 2,38 → 2,39.'},
+ {b:'m1',q:'Welchen Wert hat die Dualzahl 1011 im Dezimalsystem?',a:['11','13','9','7'],e:'1·8 + 0·4 + 1·2 + 1·1 = 11.'},
+ {b:'m1',q:'Zu welcher Zahlenmenge gehört √2?',a:['ℝ, aber nicht ℚ','ℚ','ℤ','ℕ'],e:'√2 lässt sich nicht als Bruch schreiben – sie ist irrational und gehört nur zu den reellen Zahlen.'},
+ {b:'m1',q:'Zu welcher Zahlenmenge gehört −0,75, und zwar als kleinste passende?',a:['ℚ – rationale Zahlen','ℤ – ganze Zahlen','ℕ – natürliche Zahlen','ℂ – nur komplexe Zahlen'],e:'−0,75 = −3/4 ist ein Bruch, also rational. Ganzzahlig ist sie nicht.'},
+ {b:'m1',q:'20 − (5 − 8) = ?',a:['23','7','17','33'],e:'Minusklammer: alle Vorzeichen drehen → 20 − 5 + 8 = 23. Kontrolle: 5 − 8 = −3, und 20 − (−3) = 23.'},
+ {b:'m1',q:'12 − 3 · 2² = ?',a:['0','324','36','6'],e:'Erst die Potenz (2² = 4), dann Punkt (3 · 4 = 12), dann Strich (12 − 12 = 0).'},
+ {b:'m1',q:'(a − b)² = ?',a:['a² − 2ab + b²','a² − b²','a² + b²','a² − 2ab − b²'],e:'2. binomische Formel. Das mittlere Glied −2ab wird am häufigsten vergessen, und b² ist immer positiv.'},
+ {b:'m1',q:'(x + 5)(x − 5) = ?',a:['x² − 25','x² + 25','x² − 10x − 25','x² − 10x + 25'],e:'3. binomische Formel: (a + b)(a − b) = a² − b². Die gemischten Glieder +5x und −5x heben sich auf.'},
+ {b:'m1',q:'3/4 + 1/6 = ?',a:['11/12','4/10','4/24','1/3'],e:'Hauptnenner 12: 9/12 + 2/12 = 11/12. Nenner werden nie addiert.'},
+ {b:'m1',q:'5/8 : 15/16 = ?',a:['2/3','75/128','3/2','15/24'],e:'Mit dem Kehrwert des zweiten Bruchs malnehmen: 5/8 · 16/15 = 80/120 = 2/3.'},
+ {b:'m1',q:'2x · 3x = ?',a:['6x²','5x','6x','5x²'],e:'Zahlen mit Zahlen (2 · 3 = 6), Buchstaben mit Buchstaben (x · x = x²).'},
+ {b:'m1',q:'7x − (2x − 4) = ?',a:['5x + 4','5x − 4','9x − 4','5x'],e:'Minusklammer: −2x bleibt −2x, aus −4 wird +4. Dann 7x − 2x = 5x.'},
+ {b:'m1',q:'Welche beiden Glieder sind gleichartig?',a:['3ab und −2ba','3x und 3x²','2x und 2y','5 und 5x'],e:'ba = ab, weil die Reihenfolge beim Malnehmen egal ist. x und x² sind verschiedene Sorten.'},
+ {b:'m1',q:'(x² + 5x + 6) : (x + 2) = ?',a:['x + 3','x + 2','x² + 3','x − 3'],e:'Probe: (x + 2)(x + 3) = x² + 3x + 2x + 6 = x² + 5x + 6 ✓'},
+ {b:'m1',q:'Was ergibt 3x + 2y, fertig vereinfacht?',a:['3x + 2y – es bleibt so stehen','5xy','5x + y','6xy'],e:'x und y sind nicht gleichartig. Beim Plus darf nur Gleichartiges zusammengefasst werden.'},
+ {b:'m2',q:'4 Arbeiter brauchen 6 Tage. Wie lange brauchen 3 Arbeiter bei gleicher Leistung?',a:['8 Tage','4,5 Tage','5 Tage','9 Tage'],e:'Antiproportional: das Produkt bleibt gleich. 4 · 6 = 24 Arbeitstage, 24 : 3 = 8 Tage.'},
+ {b:'m2',q:'Welche Zuordnung ist proportional?',a:['Menge Beton → Preis bei festem m³-Preis','Anzahl Arbeiter → Bauzeit','Seitenlänge eines Quadrats → Fläche','Geschwindigkeit → Fahrzeit für eine feste Strecke'],e:'Doppelte Menge, doppelter Preis – der Quotient Preis : Menge bleibt gleich. Arbeiter → Bauzeit und Geschwindigkeit → Fahrzeit sind antiproportional, die Fläche wächst quadratisch.'},
+ {b:'m2',q:'Welche Steigung hat die Gerade durch P(1|2) und Q(3|8)?',a:['3','1/3','6','2'],e:'m = (8 − 2) : (3 − 1) = 6 : 2 = 3.'},
+ {b:'m2',q:'Wo liegt die Nullstelle von f(x) = −2x + 4?',a:['x = 2','x = −2','x = 4','x = 0,5'],e:'−2x + 4 = 0 → −2x = −4 → x = 2.'},
+ {b:'m2',q:'3x − 7 = x + 5. Wie groß ist x?',a:['6','3','−1','12'],e:'x-Glieder nach links, Zahlen nach rechts: 2x = 12 → x = 6. Probe: 18 − 7 = 11 und 6 + 5 = 11 ✓'},
+ {b:'m2',q:'Zwei Geraden haben dieselbe Steigung, aber verschiedene y-Achsenabschnitte. Dann …',a:['sind sie parallel und schneiden sich nie','schneiden sie sich in genau einem Punkt','sind sie identisch','stehen sie senkrecht aufeinander'],e:'Gleiche Steigung heißt gleiche Richtung – mit verschiedenem Abschnitt laufen sie nebeneinander her. Das Gleichungssystem hat dann keine Lösung.'},
+ {b:'m2',q:'Ein lineares Gleichungssystem hat unendlich viele Lösungen. Was bedeutet das für die beiden Geraden?',a:['Sie sind identisch','Sie sind parallel','Sie stehen senkrecht','Sie schneiden sich im Ursprung'],e:'Jeder Punkt der einen Geraden liegt auch auf der anderen – beide Gleichungen beschreiben dieselbe Gerade.'},
+ {b:'m2',q:'Wie lautet die Umkehrfunktion von f(x) = 2x + 6?',a:['f⁻¹(x) = 0,5x − 3','f⁻¹(x) = 2x − 6','f⁻¹(x) = −2x − 6','f⁻¹(x) = 0,5x + 3'],e:'y = 2x + 6 nach x auflösen: x = (y − 6) : 2 = 0,5y − 3. Dann x und y tauschen.'},
+ {b:'m2',q:'Welchen y-Achsenabschnitt hat die Gerade y = 0,5x − 1?',a:['−1','0,5','2','1'],e:'In y = mx + b ist b der y-Achsenabschnitt – hier −1. Die 0,5 ist die Steigung.'},
+ {b:'m2',q:'Eine Gerade hat die Steigung m = 2. Welche Steigung hat eine Gerade, die senkrecht dazu steht?',a:['−0,5','0,5','−2','2'],e:'Für senkrechte Geraden gilt m₁ · m₂ = −1. Also m₂ = −1 : 2 = −0,5.'},
+ {b:'m3',q:'Wo liegt der Scheitelpunkt von f(x) = (x − 3)² + 2?',a:['S(3|2)','S(−3|2)','S(3|−2)','S(2|3)'],e:'Scheitelpunktform f(x) = (x − d)² + e mit S(d|e). Achtung: „x − 3“ heißt um 3 nach rechts, also d = +3.'},
+ {b:'m3',q:'Welche Lösungen hat x² − 6x + 8 = 0?',a:['x₁ = 2 und x₂ = 4','x₁ = −2 und x₂ = −4','x₁ = 1 und x₂ = 8','keine reelle Lösung'],e:'p-q-Formel mit p = −6, q = 8: x = 3 ± √(9 − 8) = 3 ± 1. Kontrolle nach Vieta: 2 + 4 = 6 und 2 · 4 = 8 ✓'},
+ {b:'m3',q:'Die Diskriminante (Wert unter der Wurzel) ist negativ. Wie viele reelle Lösungen hat die quadratische Gleichung?',a:['keine','genau eine','zwei','unendlich viele'],e:'Aus einer negativen Zahl kann man keine reelle Wurzel ziehen. Die Parabel schneidet die x-Achse nicht.'},
+ {b:'m3',q:'Wie sieht die Parabel f(x) = −0,5x² aus?',a:['nach unten geöffnet und gestaucht','nach oben geöffnet und gestreckt','nach unten geöffnet und gestreckt','nach oben geöffnet und gestaucht'],e:'Das Minus öffnet sie nach unten. Der Betrag 0,5 ist kleiner als 1 – sie ist also flacher als die Normalparabel (gestaucht).'},
+ {b:'m3',q:'a³ · a⁴ = ?',a:['a⁷','a¹²','2a⁷','a¹'],e:'Gleiche Basis malnehmen: Exponenten addieren, 3 + 4 = 7.'},
+ {b:'m3',q:'(a³)² = ?',a:['a⁶','a⁵','a⁹','2a³'],e:'Potenz einer Potenz: Exponenten malnehmen, 3 · 2 = 6.'},
+ {b:'m3',q:'a⁻² = ?',a:['1/a²','−a²','−2a','√a'],e:'Ein negativer Exponent bedeutet Kehrwert: a⁻² = 1 : a². Das Ergebnis ist nicht negativ.'},
+ {b:'m3',q:'√(16x²) = ? (für x ≥ 0)',a:['4x','8x','16x','4x²'],e:'Wurzel aus jedem Faktor: √16 = 4 und √(x²) = x.'},
+ {b:'m3',q:'lg 1000 = ?',a:['3','100','10','0,001'],e:'lg fragt: 10 hoch wie viel ergibt 1000? 10³ = 1000, also 3.'},
+ {b:'m3',q:'lg(a · b) = ?',a:['lg a + lg b','lg a · lg b','lg a − lg b','b · lg a'],e:'Logarithmengesetz: Aus einem Produkt wird eine Summe. b · lg a wäre lg(aᵇ).'},
+ {b:'m3',q:'Ein Wert wächst jährlich um 5 %. Welcher Wachstumsfaktor gehört dazu?',a:['1,05','0,05','5','0,95'],e:'100 % + 5 % = 105 % = 1,05. Der Faktor 0,95 gehört zu einer Abnahme um 5 %.'},
+ {b:'m3',q:'Ein Stoff hat eine Halbwertszeit von 10 Jahren. Wie viel ist nach 30 Jahren noch übrig?',a:['12,5 %','25 %','33 %','0 %'],e:'Drei Halbwertszeiten: 100 % → 50 % → 25 % → 12,5 %.'},
+ {b:'m4',q:'Wie groß ist die Innenwinkelsumme eines Vierecks?',a:['360°','180°','540°','720°'],e:'Eine Diagonale teilt das Viereck in zwei Dreiecke: 2 · 180° = 360°.'},
+ {b:'m4',q:'Wann gilt der Satz des Pythagoras?',a:['nur im rechtwinkligen Dreieck','in jedem Dreieck','nur im gleichseitigen Dreieck','nur im gleichschenkligen Dreieck'],e:'c² = a² + b² gilt nur mit rechtem Winkel. Für alle anderen Dreiecke gibt es den Kosinussatz.'},
+ {b:'m4',q:'sin α = ?',a:['Gegenkathete : Hypotenuse','Ankathete : Hypotenuse','Gegenkathete : Ankathete','Hypotenuse : Gegenkathete'],e:'Merksatz „GAGA HHAA“: sin = G/H, cos = A/H, tan = G/A.'},
+ {b:'m4',q:'tan 45° = ?',a:['1','0','0,5','√2'],e:'Bei 45° sind Gegen- und Ankathete gleich lang, ihr Verhältnis ist 1.'},
+ {b:'m4',q:'Wann brauchst du den Kosinussatz, um eine Seite zu berechnen?',a:['wenn zwei Seiten und der eingeschlossene Winkel bekannt sind','wenn zwei Winkel und eine Seite bekannt sind','wenn nur die drei Winkel bekannt sind','in jedem rechtwinkligen Dreieck'],e:'Fall SWS: zwei Seiten und der Winkel dazwischen. Bei zwei Winkeln und einer Seite reicht der Sinussatz.'},
+ {b:'m4',q:'Ein Schacht hat den Durchmesser 2 m. Wie groß ist die Querschnittsfläche?',a:['≈ 3,14 m²','≈ 12,57 m²','≈ 6,28 m²','≈ 1,57 m²'],e:'r = 1 m, A = π · r² = π · 1² ≈ 3,14 m². 12,57 m² wäre π · d² – dann wurde mit dem Durchmesser statt dem Radius gerechnet.'},
+ {b:'m4',q:'Wie berechnet man das Volumen eines Zylinders?',a:['V = π · r² · h','V = 2 · π · r · h','V = π · r · h','V = ⅓ · π · r² · h'],e:'Grundfläche (Kreis π · r²) mal Höhe. ⅓ · π · r² · h ist der Kegel, 2 · π · r · h die Mantelfläche.'},
+ {b:'m4',q:'Wie berechnet man das Volumen einer Pyramide?',a:['V = ⅓ · G · h','V = G · h','V = ½ · G · h','V = ⅔ · G · h'],e:'Spitze Körper (Pyramide, Kegel) haben ein Drittel des Volumens des passenden Prismas.'},
+ {b:'m4',q:'Eine Rampe hat 10 % Steigung. Welchem Winkel entspricht das ungefähr?',a:['5,7°','10°','0,1°','45°'],e:'10 % heißt tan α = 0,1 → α = arctan 0,1 ≈ 5,71°. Prozent und Grad sind nicht dasselbe – 100 % wären 45°.'},
+ {b:'nw',q:'1 kN = ?',a:['1000 N','100 N','10 N','1 000 000 N'],e:'kilo heißt 10³ = 1000.'},
+ {b:'nw',q:'Welche Gewichtskraft hat eine Masse von 100 kg (g = 9,81 m/s²)?',a:['981 N','100 N','9,81 N','98,1 kN'],e:'F_G = m · g = 100 kg · 9,81 m/s² = 981 N ≈ 1 kN.'},
+ {b:'nw',q:'Wie ist der Druck definiert?',a:['Kraft durch Fläche','Kraft mal Fläche','Masse durch Volumen','Kraft mal Weg'],e:'p = F / A. Masse durch Volumen ist die Dichte, Kraft mal Weg die Arbeit.'},
+ {b:'nw',q:'Wie berechnet man das Drehmoment?',a:['Kraft · Hebelarm','Kraft : Hebelarm','Masse · Weg','Kraft · Zeit'],e:'M = F · l. Der Hebelarm ist der senkrechte Abstand von der Wirkungslinie der Kraft zum Drehpunkt.'},
+ {b:'nw',q:'Wie berechnet man die mechanische Arbeit?',a:['W = F · s','W = F : s','W = m · v','W = P : t'],e:'Arbeit = Kraft mal Weg in Kraftrichtung. Aus P = W : t folgt W = P · t, nicht P : t.'},
+ {b:'nw',q:'Was ist Leistung?',a:['Arbeit pro Zeit','Arbeit mal Zeit','Kraft mal Masse','Energie mal Weg'],e:'P = W / t, Einheit Watt = Joule pro Sekunde.'},
+ {b:'nw',q:'Welche Dichte hat Wasser ungefähr?',a:['1000 kg/m³','1 kg/m³','100 kg/m³','2400 kg/m³'],e:'1 Liter Wasser wiegt rund 1 kg, 1 m³ = 1000 Liter. 2400 kg/m³ ist ungefähr Stahlbeton.'},
+ {b:'nw',q:'Wie groß ist die Auftriebskraft nach Archimedes?',a:['so groß wie die Gewichtskraft der verdrängten Flüssigkeit','so groß wie die Gewichtskraft des Körpers','so groß wie das Volumen des Körpers','so groß wie der Druck an der Oberfläche'],e:'F_A = ρ_Flüssigkeit · g · V_verdrängt. Ist sie größer als die Gewichtskraft des Körpers, schwimmt er.'},
+ {b:'nw',q:'0 °C entsprechen …',a:['273,15 K','0 K','−273,15 K','100 K'],e:'T in K = ϑ in °C + 273,15. 0 K ist der absolute Nullpunkt.'},
+ {b:'nw',q:'Wie berechnet man die Längenänderung beim Erwärmen?',a:['Δl = α · l₀ · Δϑ','Δl = α : l₀ · Δϑ','Δl = l₀ · Δϑ','Δl = α · Δϑ'],e:'Die Ausdehnung hängt vom Material (α), der Ausgangslänge l₀ und der Temperaturänderung Δϑ ab.'},
+ {b:'nw',q:'Welche Formel gilt für die Wärmemenge beim Erwärmen?',a:['Q = m · c · Δϑ','Q = m · c : Δϑ','Q = c · Δϑ','Q = m · Δϑ'],e:'Masse mal spezifische Wärmekapazität mal Temperaturänderung.'},
+ {b:'nw',q:'Wie berechnet man die Reibungskraft?',a:['F_R = μ · F_N','F_R = μ : F_N','F_R = F_N : μ','F_R = μ · m'],e:'Reibungszahl mal Normalkraft. Mit der Masse allein fehlt g – und auf der schiefen Ebene ist F_N kleiner als F_G.'},
+ {b:'nw',q:'Was gilt bei der gleichförmigen Bewegung?',a:['v = s / t','v = a · t²','s = v / t','v = s · t'],e:'Geschwindigkeit = Weg durch Zeit. Daraus folgt s = v · t, nicht v / t.'}
+],
+zu:[
+ {b:'m1',t:'Klammern und Binome',p:[['(a + b)²','a² + 2ab + b²'],['(a − b)²','a² − 2ab + b²'],['(a + b)(a − b)','a² − b²'],['a(b + c)','ab + ac'],['−(a − b)','−a + b']]},
+ {b:'m1',t:'Zahlenmengen',p:[['ℕ','natürliche Zahlen'],['ℤ','ganze Zahlen, auch negative'],['ℚ','rationale Zahlen (Brüche)'],['ℝ','reelle Zahlen, auch √2 und π'],['ℂ','komplexe Zahlen']]},
+ {b:'m1',t:'Vorsätze für Einheiten',p:[['kilo (k)','10³'],['mega (M)','10⁶'],['giga (G)','10⁹'],['milli (m)','10⁻³'],['mikro (µ)','10⁻⁶']]},
+ {b:'m1',t:'Terme vereinfachen',p:[['3x + 2x','5x'],['x · x','x²'],['2(x + 3)','2x + 6'],['4x² − x²','3x²'],['3x · 2','6x']]},
+ {b:'m2',t:'Die Gerade y = mx + b',p:[['m','Steigung'],['b','y-Achsenabschnitt'],['m = 0','waagerechte Gerade'],['m < 0','fallende Gerade'],['Nullstelle','Schnittpunkt mit der x-Achse']]},
+ {b:'m2',t:'Gleichungssysteme lösen',p:[['Gleichsetzungsverfahren','beide Gleichungen nach derselben Variablen auflösen und gleichsetzen'],['Einsetzungsverfahren','eine Gleichung auflösen und in die andere einsetzen'],['Additionsverfahren','Gleichungen so addieren, dass eine Variable wegfällt'],['grafisches Verfahren','Schnittpunkt der beiden Geraden ablesen']]},
+ {b:'m3',t:'Potenz- und Logarithmengesetze',p:[['aᵐ · aⁿ','aᵐ⁺ⁿ'],['aᵐ : aⁿ','aᵐ⁻ⁿ'],['(aᵐ)ⁿ','aᵐ·ⁿ'],['a⁰','1'],['lg(a · b)','lg a + lg b']]},
+ {b:'m3',t:'Parabeln erkennen',p:[['f(x) = x²','Normalparabel'],['f(x) = 2x²','nach oben offen, schmaler'],['f(x) = −x²','nach unten offen'],['f(x) = (x − 2)²','um 2 nach rechts verschoben'],['f(x) = x² + 3','um 3 nach oben verschoben']]},
+ {b:'m4',t:'Rechtwinkliges Dreieck',p:[['sin α','Gegenkathete : Hypotenuse'],['cos α','Ankathete : Hypotenuse'],['tan α','Gegenkathete : Ankathete'],['Pythagoras','c² = a² + b²']]},
+ {b:'m4',t:'Flächen und Körper',p:[['Rechteck','A = a · b'],['Dreieck','A = ½ · g · h'],['Kreis','A = π · r²'],['Trapez','A = ½ · (a + c) · h'],['Zylinder','V = π · r² · h'],['Pyramide','V = ⅓ · G · h']]},
+ {b:'nw',t:'Größen und Einheiten',p:[['Kraft','Newton (N)'],['Druck','Pascal (Pa)'],['Arbeit, Energie','Joule (J)'],['Leistung','Watt (W)'],['absolute Temperatur','Kelvin (K)']]},
+ {b:'nw',t:'Formeln der Mechanik',p:[['Druck','p = F / A'],['Dichte','ρ = m / V'],['Gewichtskraft','F_G = m · g'],['Drehmoment','M = F · l'],['Leistung','P = W / t']]}
+],
+rf:[
+ {b:'m1',t:'Rangfolge der Rechenarten',s:['Klammern','Potenzen und Wurzeln','Punktrechnung (· und :)','Strichrechnung (+ und −)']},
+ {b:'m1',t:'Terme vereinfachen – das Rezept',s:['Innerste Klammern und Klammerprodukte ausrechnen','Klammern auflösen, Vorzeichen beachten','Gleichartige Glieder markieren','Zusammenfassen: nur die Zahlen davor verrechnen','Ordnen: höchste Hochzahl zuerst','Einsetzprobe machen']},
+ {b:'m1',t:'Eine Runde Polynomdivision',s:['Höchstes Glied des Dividenden durch das höchste Glied des Divisors teilen','Ergebnis mit dem ganzen Divisor malnehmen','Produkt darunterschreiben und abziehen','Nächstes Glied herunterholen und wiederholen']},
+ {b:'m1',t:'Brüche addieren',s:['Hauptnenner (kgV der Nenner) suchen','Jeden Bruch auf den Hauptnenner erweitern','Zähler addieren, Nenner beibehalten','Ergebnis vollständig kürzen']},
+ {b:'m1',t:'Dezimalzahl in Dualzahl umwandeln',s:['Zahl durch 2 teilen','Rest (0 oder 1) notieren','Mit dem ganzzahligen Ergebnis weiterteilen, bis 0 herauskommt','Reste von unten nach oben lesen']},
+ {b:'m2',t:'Lineare Gleichung lösen',s:['Klammern auflösen und jede Seite zusammenfassen','Alle x-Glieder auf eine Seite bringen','Alle Zahlen auf die andere Seite bringen','Durch die Zahl vor dem x teilen','Probe in der Ausgangsgleichung']},
+ {b:'m2',t:'Geradengleichung aus zwei Punkten',s:['Steigung m = (y₂ − y₁) : (x₂ − x₁) berechnen','Einen Punkt und m in y = mx + b einsetzen','Nach b auflösen','y = mx + b vollständig hinschreiben','Mit dem zweiten Punkt prüfen']},
+ {b:'m3',t:'Quadratische Gleichung mit der p-q-Formel',s:['Auf die Form ax² + bx + c = 0 bringen','Durch a teilen, damit vor x² eine 1 steht','p und q ablesen','(p/2)² − q unter der Wurzel berechnen','x₁ und x₂ ausrechnen']},
+ {b:'m3',t:'Exponentialgleichung lösen',s:['Die Potenz allein auf eine Seite bringen','Beide Seiten logarithmieren','Exponent mit dem Logarithmengesetz nach vorn holen','Nach der Variablen auflösen']},
+ {b:'m4',t:'Seite im rechtwinkligen Dreieck berechnen',s:['Rechten Winkel und Hypotenuse markieren','Gegeben und gesucht benennen (Gegenkathete, Ankathete, Hypotenuse)','Passende Winkelfunktion wählen','Formel nach der gesuchten Seite umstellen','Einsetzen und ausrechnen']},
+ {b:'nw',t:'Eine Physik-Rechenaufgabe lösen',s:['Gegebene Größen mit Einheiten notieren','Gesuchte Größe benennen','Passende Formel wählen und umstellen','Werte in passenden Einheiten einsetzen und ausrechnen','Ergebnis mit Einheit angeben und auf Plausibilität prüfen']},
+ {b:'nw',t:'Eis wird bis zum Dampf erwärmt',s:['Eis erwärmt sich bis 0 °C','Eis schmilzt, die Temperatur bleibt bei 0 °C','Wasser erwärmt sich bis 100 °C','Wasser verdampft, die Temperatur bleibt bei 100 °C','Der Dampf erwärmt sich weiter']}
+]};
+
+/* ================= QUIZ & KOPFTRAINING ================= */
+const TKEY='lerntool-bautechnik-training';
+let tstat=(function(){try{return JSON.parse(localStorage.getItem(TKEY))||{};}catch(e){return {};}})();
+function saveT(){try{localStorage.setItem(TKEY,JSON.stringify(tstat));}catch(e){}}
+const QBER=[['alle','Alle'],['m1','Mathe LM 1'],['m2','Mathe LM 2'],['m3','Mathe LM 3'],['m4','Mathe LM 4'],['nw','Naturwissenschaft']];
+let qArt='mc', qBer='alle';
+function qid(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return (h>>>0).toString(36);}
+function qMisch(l){return mischen(l.slice());}
+function qFilter(l){return l.filter(x=>qBer==='alle'||x.b===qBer);}
+function qBerName(b){const x=QBER.find(y=>y[0]===b);return x?x[1]:'';}
+
+function renderQKopf(){
+  document.querySelectorAll('#qart button').forEach(b=>b.classList.toggle('on',b.dataset.a===qArt));
+  const p=document.getElementById('qber'); p.hidden=(qArt==='kopf'); p.innerHTML='';
+  QBER.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;if(k===qBer)b.classList.add('on');
+    b.onclick=()=>{qBer=k;renderQKopf();qStart();};p.appendChild(b);});
+}
+function qStart(){
+  kopfStopp();
+  if(qArt==='mc')mcStart(); else if(qArt==='zu')zuStart(); else if(qArt==='rf')rfStart(); else kopfZeigen();
+}
+
+/* ---------- Multiple Choice ---------- */
+let mc={liste:[],i:0,r:0,falsch:[]};
+function mcStart(nurFalsch){
+  let l=qFilter(QUIZ.mc);
+  if(nurFalsch)l=l.filter(q=>tstat['mc:'+qid(q.q)]===0);
+  mc={liste:qMisch(l),i:0,r:0,falsch:[]};
+  mcZeigen();
+}
+function mcZeigen(){
+  const box=document.getElementById('qbox');
+  const offen=qFilter(QUIZ.mc).filter(q=>tstat['mc:'+qid(q.q)]===0).length;
+  if(!mc.liste.length){box.innerHTML='<p class="qleer">Hier gibt es gerade keine Fragen.</p>';return;}
+  if(mc.i>=mc.liste.length){
+    const q=Math.round(mc.r/mc.liste.length*100);
+    box.innerHTML='<div class="qende"><div class="qzahl">'+mc.r+' von '+mc.liste.length+'</div><p>richtig ('+q+' %).'+
+      (mc.falsch.length?' Die falsch beantworteten Fragen merkt sich das Tool.':' Alles richtig – stark!')+'</p>'+
+      '<div class="qknoepfe"><button class="prim" id="mc-neu">Noch eine Runde</button>'+
+      (offen?'<button id="mc-fehler">Nur meine Fehlerfragen ('+offen+')</button>':'')+'</div></div>';
+    document.getElementById('mc-neu').onclick=()=>mcStart();
+    const f=document.getElementById('mc-fehler'); if(f)f.onclick=()=>mcStart(true);
+    return;
+  }
+  const q=mc.liste[mc.i], ant=qMisch(q.a.map((t,j)=>({t:t,ok:j===0})));
+  box.innerHTML='<div class="qmeta"><span>'+qBerName(q.b)+'</span><span>Frage '+(mc.i+1)+' von '+mc.liste.length+' · '+mc.r+' richtig</span></div>'+
+    '<div class="qfortschritt"><i style="width:'+(mc.i/mc.liste.length*100)+'%"></i></div>'+
+    '<p class="qfrage">'+q.q+'</p><div class="qantw">'+
+    ant.map((a,j)=>'<button data-j="'+j+'"><span class="qbu">'+'ABCD'[j]+'</span>'+a.t+'</button>').join('')+
+    '</div><div class="qerkl" id="mc-erkl" hidden></div>'+
+    (offen&&mc.i===0?'<p class="qhinweis">Du hast '+offen+' Fehlerfragen offen. <button class="qlink" id="mc-f0">Nur die üben</button></p>':'');
+  const f0=document.getElementById('mc-f0'); if(f0)f0.onclick=()=>mcStart(true);
+  box.querySelectorAll('.qantw button').forEach(b=>b.onclick=()=>{
+    if(box.querySelector('.qantw').classList.contains('fertig'))return;
+    box.querySelector('.qantw').classList.add('fertig');
+    const a=ant[+b.dataset.j];
+    box.querySelectorAll('.qantw button').forEach((x,j)=>{if(ant[j].ok)x.classList.add('gut');});
+    if(a.ok)mc.r++; else {b.classList.add('schlecht');mc.falsch.push(q);}
+    tstat['mc:'+qid(q.q)]=a.ok?1:0; saveT();
+    const e=document.getElementById('mc-erkl'); e.hidden=false;
+    e.innerHTML='<strong>'+(a.ok?'Richtig.':'Nicht ganz.')+'</strong> '+q.e+'<div class="qknoepfe"><button class="prim" id="mc-weiter">'+(mc.i+1<mc.liste.length?'Nächste Frage →':'Auswertung')+'</button></div>';
+    e.className='qerkl '+(a.ok?'gut':'schlecht');
+    const w=document.getElementById('mc-weiter'); w.focus();
+    w.onclick=()=>{mc.i++;mcZeigen();};
+  });
+}
+
+/* ---------- Zuordnen ---------- */
+let zu={set:null,links:null,fehler:0,fertig:0};
+function zuStart(titel){
+  const l=qFilter(QUIZ.zu); if(!l.length){document.getElementById('qbox').innerHTML='<p class="qleer">Hier gibt es gerade keine Aufgaben.</p>';return;}
+  let s=titel?l.find(x=>x.t===titel):null;
+  if(!s){const andere=l.filter(x=>!zu.set||x.t!==zu.set.t);s=rw(andere.length?andere:l);}
+  zu={set:s,links:null,fehler:0,fertig:0,rechts:qMisch(s.p.map((p,i)=>({t:p[1],i:i})))};
+  zuZeigen();
+}
+function zuZeigen(){
+  const s=zu.set, box=document.getElementById('qbox');
+  box.innerHTML='<div class="qmeta"><span>'+qBerName(s.b)+'</span><span>Zuordnen · '+s.p.length+' Paare</span></div>'+
+    '<p class="qfrage">'+s.t+' <small>Tippe links einen Begriff an, dann rechts das Passende.</small></p>'+
+    '<div class="zuraster"><div class="zuspalte" id="zu-l">'+s.p.map((p,i)=>'<button data-i="'+i+'">'+p[0]+'</button>').join('')+'</div>'+
+    '<div class="zuspalte" id="zu-r">'+zu.rechts.map(r=>'<button data-i="'+r.i+'">'+r.t+'</button>').join('')+'</div></div>'+
+    '<div class="qerkl" id="zu-erg" hidden></div>'+
+    '<div class="qknoepfe"><button id="zu-neu">Anderes Thema</button><button id="zu-loes">Lösung zeigen</button></div>';
+  const L=box.querySelectorAll('#zu-l button'), R=box.querySelectorAll('#zu-r button');
+  L.forEach(b=>b.onclick=()=>{if(b.disabled)return;L.forEach(x=>x.classList.remove('wahl'));b.classList.add('wahl');zu.links=+b.dataset.i;});
+  R.forEach(b=>b.onclick=()=>{
+    if(b.disabled)return;
+    if(zu.links===null){b.classList.add('wackel');setTimeout(()=>b.classList.remove('wackel'),400);return;}
+    const l=box.querySelector('#zu-l button[data-i="'+zu.links+'"]');
+    if(+b.dataset.i===zu.links){
+      [l,b].forEach(x=>{x.classList.remove('wahl');x.classList.add('gut');x.disabled=true;});
+      zu.fertig++; zu.links=null;
+      if(zu.fertig===s.p.length)zuFertig();
+    } else {
+      zu.fehler++; b.classList.add('schlecht'); setTimeout(()=>b.classList.remove('schlecht'),600);
+    }
+  });
+  document.getElementById('zu-neu').onclick=()=>zuStart();
+  document.getElementById('zu-loes').onclick=()=>{
+    const e=document.getElementById('zu-erg'); e.hidden=false; e.className='qerkl';
+    e.innerHTML='<strong>Die richtigen Paare</strong><ul>'+s.p.map(p=>'<li>'+p[0]+' → '+p[1]+'</li>').join('')+'</ul>';
+  };
+}
+function zuFertig(){
+  const e=document.getElementById('zu-erg'); e.hidden=false; e.className='qerkl gut';
+  e.innerHTML='<strong>Geschafft!</strong> '+(zu.fehler?zu.fehler+' Fehlversuch'+(zu.fehler>1?'e':'')+'.':'Ohne einen einzigen Fehlversuch.')+
+    '<div class="qknoepfe"><button class="prim" id="zu-weiter">Nächstes Thema →</button></div>';
+  document.getElementById('zu-weiter').onclick=()=>zuStart();
+  const k='zu:'+qid(zu.set.t); if(tstat[k]===undefined||zu.fehler<tstat[k]){tstat[k]=zu.fehler;saveT();}
+}
+
+/* ---------- Reihenfolge ---------- */
+let rf={set:null,ord:[]};
+function rfStart(){
+  const l=qFilter(QUIZ.rf); if(!l.length){document.getElementById('qbox').innerHTML='<p class="qleer">Hier gibt es gerade keine Aufgaben.</p>';return;}
+  const andere=l.filter(x=>!rf.set||x.t!==rf.set.t), s=rw(andere.length?andere:l);
+  let ord; do{ord=qMisch(s.s.map((_,i)=>i));}while(ord.every((v,i)=>v===i));
+  rf={set:s,ord:ord}; rfZeigen();
+}
+function rfZeigen(markiert){
+  const s=rf.set, box=document.getElementById('qbox');
+  box.innerHTML='<div class="qmeta"><span>'+qBerName(s.b)+'</span><span>Reihenfolge · '+s.s.length+' Schritte</span></div>'+
+    '<p class="qfrage">'+s.t+' <small>Bring die Schritte mit ↑ und ↓ in die richtige Reihenfolge.</small></p>'+
+    '<ol class="rfliste">'+rf.ord.map((v,p)=>'<li class="'+(markiert?(v===p?'gut':'schlecht'):'')+'"><span class="rftext">'+s.s[v]+'</span>'+
+      '<span class="rfpfeile"><button data-p="'+p+'" data-d="-1" aria-label="nach oben"'+(p===0?' disabled':'')+'>↑</button>'+
+      '<button data-p="'+p+'" data-d="1" aria-label="nach unten"'+(p===rf.ord.length-1?' disabled':'')+'>↓</button></span></li>').join('')+'</ol>'+
+    '<div class="qerkl" id="rf-erg" hidden></div>'+
+    '<div class="qknoepfe"><button class="prim" id="rf-pruefen">Prüfen</button><button id="rf-loes">Lösung zeigen</button><button id="rf-neu">Anderes Thema</button></div>';
+  box.querySelectorAll('.rfpfeile button').forEach(b=>b.onclick=()=>{
+    const p=+b.dataset.p, q=p+(+b.dataset.d);
+    [rf.ord[p],rf.ord[q]]=[rf.ord[q],rf.ord[p]];
+    rfZeigen();
+    const z=document.querySelector('.rfliste li:nth-child('+(q+1)+') button[data-d="'+b.dataset.d+'"]')||document.querySelector('.rfliste li:nth-child('+(q+1)+') button');
+    if(z)z.focus();
+  });
+  document.getElementById('rf-pruefen').onclick=()=>{
+    const ok=rf.ord.filter((v,i)=>v===i).length;
+    rfZeigen(true);
+    const e=document.getElementById('rf-erg'); e.hidden=false;
+    if(ok===s.s.length){e.className='qerkl gut';e.innerHTML='<strong>Alles in der richtigen Reihenfolge.</strong><div class="qknoepfe"><button class="prim" id="rf-weiter">Nächstes Thema →</button></div>';
+      document.getElementById('rf-weiter').onclick=rfStart; tstat['rf:'+qid(s.t)]=1; saveT();}
+    else{e.className='qerkl schlecht';e.innerHTML='<strong>'+ok+' von '+s.s.length+' Schritten stehen richtig</strong> (grün). Schieb die roten weiter und prüf noch einmal.';}
+  };
+  document.getElementById('rf-loes').onclick=()=>{rf.ord=s.s.map((_,i)=>i);rfZeigen(true);};
+  document.getElementById('rf-neu').onclick=rfStart;
+}
+
+/* ---------- Kopftraining: 60 Sekunden je Runde ---------- */
+const KOPF=[
+ {id:'mal',n:'Einmaleins bis 20',gen:()=>{const a=rz(3,19),b=rz(3,9);return {f:a+' · '+b,a:a*b};}},
+ {id:'quadrat',n:'Quadratzahlen und Wurzeln',gen:()=>{const n=rz(2,25);return Math.random()<0.6?{f:n+'²',a:n*n}:{f:'√'+(n*n),a:n};}},
+ {id:'vorzeichen',n:'Vorzeichen',gen:()=>{const a=rnz(-12,12),b=rnz(-12,12),op=rw(['+','−','·']);
+   const t=x=>x<0?'('+'−'+(-x)+')':String(x);
+   return {f:t(a)+' '+op+' '+t(b),a:op==='+'?a+b:op==='−'?a-b:a*b};}},
+ {id:'potenz',n:'Potenzen',gen:()=>{const art=rw(['2','10','x']);
+   if(art==='2'){const n=rz(0,10);return {f:'2^'+n,h:'2'+'<sup>'+n+'</sup>',a:Math.pow(2,n)};}
+   if(art==='10'){const n=rz(-3,6);return {f:'10^'+n,h:'10<sup>'+n+'</sup>',a:+Math.pow(10,n).toFixed(6)};}
+   const b=rz(3,5),n=rz(2,b===3?4:3);return {f:b+'^'+n,h:b+'<sup>'+n+'</sup>',a:Math.pow(b,n)};}},
+ {id:'prozent',n:'Prozent und Brüche',gen:()=>{
+   if(Math.random()<0.5){const p=rw([5,10,20,25,50,75,15]),g=rw([40,60,80,120,200,240,400,1000]);return {f:p+' % von '+g,a:+(p*g/100).toFixed(4)};}
+   const br=rw([[1,2],[1,4],[3,4],[1,5],[2,5],[1,8],[3,8],[1,10],[3,5],[7,10]]);return {f:br[0]+'/'+br[1]+' als Dezimalzahl',a:br[0]/br[1]};}},
+ {id:'einheit',n:'Einheiten',gen:()=>{const s=rw([
+   ()=>{const v=rz(2,90)/10;return {f:nz(v,1)+' m in cm',a:+(v*100).toFixed(4)};},
+   ()=>{const v=rz(2,40);return {f:v+' m² in dm²',a:v*100};},
+   ()=>{const v=rz(150,950);return {f:v+' mm in m',a:+(v/1000).toFixed(4)};},
+   ()=>{const v=rz(2,60)/2;return {f:nz(v,1)+' kN in N',a:v*1000};},
+   ()=>{const v=rz(1,9)*250;return {f:v+' l in m³',a:+(v/1000).toFixed(4)};},
+   ()=>{const v=rz(2,9);return {f:v+' t in kg',a:v*1000};}]);return s();}},
+ {id:'terme',n:'Terme im Kopf',gen:()=>{const x=rw(['x','a','y']);
+   if(Math.random()<0.5){const l=[rnz(-9,9),rnz(-9,9),rnz(-9,9)];
+     return {f:'Zahl vor dem '+x+': '+gtxt(l.map(c=>mono(c,{[x]:1}))),a:l[0]+l[1]+l[2]};}
+   const m=rz(2,6),b=rnz(-9,9),w=rz(-4,5);
+   return {f:gtxt([mono(m,{[x]:1}),mono(b,{})])+' für '+x+' = '+w,a:m*w+b};}}
+];
+let kopf={id:'mal',lauf:false,zeit:0,r:0,f:0,auf:null,uhr:null};
+function kopfBest(id){return tstat['kopf:'+id]||0;}
+function kopfZeigen(){
+  const box=document.getElementById('qbox');
+  box.innerHTML='<p class="qfrage">Kopftraining <small>60 Sekunden, so viele richtige Antworten wie möglich. Enter schickt ab, ohne Taschenrechner.</small></p>'+
+    '<div class="modpick" id="kopf-art">'+KOPF.map(k=>'<button data-id="'+k.id+'" class="'+(k.id===kopf.id?'on':'')+'">'+k.n+
+      (kopfBest(k.id)?' · <b>'+kopfBest(k.id)+'</b>':'')+'</button>').join('')+'</div>'+
+    '<div class="kopfbox" id="kopf-box">'+
+      '<div class="kopfkopf"><span id="kopf-uhr">60 s</span><span id="kopf-stand">Bestwert: '+kopfBest(kopf.id)+'</span></div>'+
+      '<div class="kopfaufgabe" id="kopf-aufgabe">Bereit?</div>'+
+      '<div class="kopfeingabe"><button id="kopf-vz" aria-label="Vorzeichen wechseln">±</button>'+
+      '<input id="kopf-in" inputmode="decimal" autocomplete="off" placeholder="Ergebnis" disabled />'+
+      '<button class="prim" id="kopf-start">Start</button></div>'+
+      '<div class="kopfmeld" id="kopf-meld"></div></div>';
+  box.querySelectorAll('#kopf-art button').forEach(b=>b.onclick=()=>{kopfStopp();kopf.id=b.dataset.id;kopfZeigen();});
+  document.getElementById('kopf-start').onclick=kopfStart;
+  const inp=document.getElementById('kopf-in');
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();kopfPruef();}});
+  document.getElementById('kopf-vz').onclick=()=>{const v=inp.value.trim();inp.value=v.startsWith('-')||v.startsWith('−')?v.slice(1):'-'+v;inp.focus();};
+}
+function kopfNeu(){
+  const k=KOPF.find(x=>x.id===kopf.id); kopf.auf=k.gen();
+  document.getElementById('kopf-aufgabe').innerHTML=(kopf.auf.h||esc(kopf.auf.f))+' = ?';
+  const inp=document.getElementById('kopf-in'); inp.value=''; inp.focus();
+}
+function kopfStart(){
+  kopfStopp(); kopf.lauf=true; kopf.zeit=60; kopf.r=0; kopf.f=0;
+  const inp=document.getElementById('kopf-in'); inp.disabled=false;
+  document.getElementById('kopf-start').textContent='Neu starten';
+  document.getElementById('kopf-meld').textContent='';
+  kopfStand(); kopfNeu();
+  const ende=Date.now()+60000;
+  kopf.uhr=setInterval(()=>{
+    kopf.zeit=Math.max(0,Math.ceil((ende-Date.now())/1000));
+    const u=document.getElementById('kopf-uhr'); if(!u){kopfStopp();return;}
+    u.textContent=kopf.zeit+' s'; u.classList.toggle('knapp',kopf.zeit<=10);
+    if(kopf.zeit<=0)kopfEnde();
+  },250);
+}
+function kopfStopp(){if(kopf.uhr){clearInterval(kopf.uhr);kopf.uhr=null;}kopf.lauf=false;}
+function kopfStand(){const s=document.getElementById('kopf-stand');
+  if(s)s.textContent=kopf.r+' richtig · '+kopf.f+' falsch · Bestwert '+kopfBest(kopf.id);}
+function kopfPruef(){
+  if(!kopf.lauf)return;
+  const v=zahlAus(document.getElementById('kopf-in').value), m=document.getElementById('kopf-meld');
+  if(v===null)return;
+  if(Math.abs(v-kopf.auf.a)<1e-9){kopf.r++;m.className='kopfmeld gut';m.textContent='✓';}
+  else{kopf.f++;m.className='kopfmeld schlecht';m.innerHTML='✗ '+esc(kopf.auf.f)+' = <b>'+nz(kopf.auf.a,Math.abs(kopf.auf.a-Math.round(kopf.auf.a))<1e-9?0:Math.min(4,String(kopf.auf.a).split('.')[1].length))+'</b>';}
+  kopfStand(); kopfNeu();
+}
+function kopfEnde(){
+  kopfStopp();
+  const inp=document.getElementById('kopf-in'); inp.disabled=true;
+  const alt=kopfBest(kopf.id), neu=kopf.r>alt;
+  if(neu){tstat['kopf:'+kopf.id]=kopf.r;saveT();}
+  document.getElementById('kopf-aufgabe').innerHTML='Zeit um! <b>'+kopf.r+'</b> richtig';
+  const m=document.getElementById('kopf-meld');
+  m.className='kopfmeld '+(neu?'gut':'');
+  m.textContent=neu?'Neuer Bestwert!'+(alt?' Vorher: '+alt+'.':''):(kopf.f?kopf.f+' falsch – Genauigkeit vor Tempo.':'Bestwert bleibt '+alt+'.');
+  document.getElementById('kopf-start').textContent='Noch eine Runde';
+  kopfStand();
+  document.querySelectorAll('#kopf-art button').forEach(b=>{const k=KOPF.find(x=>x.id===b.dataset.id);
+    b.innerHTML=k.n+(kopfBest(k.id)?' · <b>'+kopfBest(k.id)+'</b>':'');});
+}
+document.querySelectorAll('#qart button').forEach(b=>b.onclick=()=>{qArt=b.dataset.a;renderQKopf();qStart();});
+renderQKopf(); qStart();
+
+/* ================= ÜBUNGSBLATT ================= */
+let blattThemen=new Set(), blattDaten=null;
+function renderBlattThemen(){
+  const p=document.getElementById('blatt-themen'); p.innerHTML='';
+  RTHEMEN.forEach(t=>{const b=document.createElement('button');b.textContent=t.n;b.type='button';
+    if(blattThemen.has(t.id))b.classList.add('on');
+    b.onclick=()=>{blattThemen.has(t.id)?blattThemen.delete(t.id):blattThemen.add(t.id);renderBlattThemen();};
+    p.appendChild(b);});
+}
+function blattAntwort(a){
+  if(a.term)return ptxt(a.p);
+  const glatt=Math.abs(a.a-Math.round(a.a))<1e-9, nk=stellen(a.a);
+  return nz(glatt?a.a:rundeAuf(a.a,nk),glatt?0:nk)+(a.e?' '+a.e:'');
+}
+function blattErstellen(){
+  const ids=blattThemen.size?[...blattThemen]:RTHEMEN.filter(t=>t.fach==='Mathematik').map(t=>t.id);
+  const n=+document.getElementById('blatt-anz').value;
+  const auf=[];
+  for(let i=0;i<n;i++){const t=RTHEMEN.find(x=>x.id===ids[i%ids.length]);const a=t.gen();a.thema=t;auf.push(a);}
+  if(ids.length>1)mischen(auf);
+  blattDaten=auf; blattZeigen();
+}
+function blattZeigen(){
+  const auf=blattDaten, box=document.getElementById('blatt');
+  if(!auf){box.hidden=true;return;}
+  const mitWeg=document.getElementById('blatt-weg').checked, loes=document.getElementById('blatt-loes').checked;
+  const heute=new Date(), datum=heute.getDate()+'.'+(heute.getMonth()+1)+'.'+heute.getFullYear();
+  const themen=[...new Set(auf.map(a=>a.thema.n))].join(' · ');
+  box.innerHTML='<div class="blattkopf"><div><strong>Übungsblatt</strong><span>'+themen+'</span></div><span>'+datum+'</span></div>'+
+    '<ol class="blattauf">'+auf.map(a=>{
+      const rund=!a.term&&Math.abs(a.a-Math.round(a.a))>1e-9?' <span class="blattrund">'+stellenText(stellen(a.a)).replace(/<[^>]+>/g,'')+'</span>':'';
+      return '<li><span class="blattthema">'+a.thema.n+'</span><div>'+a.f+rund+'</div><div class="blattlinie">'+(a.term?'Ergebnis:':'Ergebnis: ______________ '+(a.e||''))+'</div></li>';}).join('')+'</ol>'+
+    (loes?'<div class="blattloes"><h3>Lösungen</h3><ol>'+auf.map(a=>'<li><b>'+blattAntwort(a)+'</b>'+(mitWeg?'<div class="blattweg">'+a.w+'</div>':'')+'</li>').join('')+'</ol></div>':'');
+  box.hidden=false;
+}
+function blattText(){
+  const strip=s=>String(s).replace(/<br\s*\/?>/g,'\n   ').replace(/<sup>(.*?)<\/sup>/g,'^$1').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ');
+  const a=blattDaten; if(!a)return '';
+  return 'Übungsblatt\n\n'+a.map((x,i)=>(i+1)+'. '+strip(x.f)).join('\n\n')+'\n\nLösungen\n'+a.map((x,i)=>(i+1)+'. '+blattAntwort(x)+
+    (document.getElementById('blatt-weg').checked?'\n   '+strip(x.w):'')).join('\n');
+}
+document.getElementById('blatt-erstellen').onclick=blattErstellen;
+document.getElementById('blatt-loes').onchange=blattZeigen;
+document.getElementById('blatt-weg').onchange=blattZeigen;
+document.getElementById('blatt-kopie').onclick=e=>{
+  const m=document.getElementById('blatt-meld');
+  if(!blattDaten){m.textContent='Erst ein Blatt erstellen.';return;}
+  try{navigator.clipboard.writeText(blattText()).then(()=>{m.textContent='Kopiert – du kannst es jetzt z. B. in Word oder eine Notiz einfügen.';},()=>{m.textContent='Kopieren wurde vom Browser blockiert.';});}
+  catch(err){m.textContent='Kopieren wurde vom Browser blockiert.';}
+};
+(function(){ /* Drucken geht nur in der heruntergeladenen Datei – im Online-Fenster blockiert claude.ai den Druckdialog */
+  const d=document.getElementById('blatt-druck');
+  if(/^https?:/.test(location.protocol)){d.hidden=true;return;}
+  d.onclick=()=>{if(!blattDaten)blattErstellen();document.body.classList.add('blattdruck');window.print();setTimeout(()=>document.body.classList.remove('blattdruck'),500);};
+})();
+renderBlattThemen();
+
 /* ================= GLOBALE SUCHE ================= */
 function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
 function hl(txt,q){const t=esc(txt);if(!q)return t;const i=t.toLowerCase().indexOf(q);if(i<0)return t;
@@ -6801,7 +7297,8 @@ const SPEICHER={
   srs:    {k:SKEY, hol:()=>srs,     setz:o=>{srs=o;},     neu:()=>{try{refreshWdhStats();}catch(e){}}},
   notizen:{k:NKEY, hol:()=>notizen, setz:o=>{notizen=o;}, neu:()=>{try{loadNotizIntoBox();}catch(e){}}},
   ueb:    {k:UKEY, hol:()=>ustand,  setz:o=>{ustand=o;},  neu:()=>{try{renderUeb();}catch(e){}}},
-  rechnen:{k:RKEY, hol:()=>rstat,   setz:o=>{rstat=o;},   neu:()=>{try{renderRStat();}catch(e){}}}
+  rechnen:{k:RKEY, hol:()=>rstat,   setz:o=>{rstat=o;},   neu:()=>{try{renderRStat();}catch(e){}}},
+  training:{k:TKEY, hol:()=>tstat, setz:o=>{tstat=o;},   neu:()=>{try{if(qArt==='kopf'&&!kopf.lauf)kopfZeigen();}catch(e){}}}
 };
 
 let zeit=(function(){try{return JSON.parse(localStorage.getItem(ZKEY))||{};}catch(e){return {};}})();
@@ -6935,6 +7432,7 @@ saveState=function(s){ _saveState(s); aenderungenErfassen('plan'); };
 saveSrs=function(){ _saveSrs(); aenderungenErfassen('srs'); };
 saveU=function(){ _saveU(); aenderungenErfassen('ueb'); };
 saveR=function(){ _saveR(); aenderungenErfassen('rechnen'); };
+const _saveT=saveT; saveT=function(){ _saveT(); aenderungenErfassen('training'); };
 saveNotizNow=function(){ _saveNotizNow(); aenderungenErfassen('notizen'); };
 
 document.getElementById('sync-sichern').onclick=e=>fortschrittSichern(e.target);
