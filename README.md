@@ -117,6 +117,7 @@ Beide bündeln alles in einer App für Handy und PC:
 | **`tools/bauen.py`** | baut die drei Fassungen neu – nach einem Container-Reset genügt dieser Aufruf |
 | **Notizen** | eigene Merker je Modul (bleiben auf dem Gerät) |
 | **Lernplan / Termine** | Checkliste je Semester und die **echten Schultage** aus dem Betreuungsplan, mit Kalender-Download |
+| **Wochenplan** | Oben im Lernplan: Tag für Tag bis zum nächsten Präsenztag (7.–11.12.: Probeklausur, Terme, Kräfte/schiefe Ebene), jeder Punkt mit Abhaken und „öffnen“-Sprung direkt zu Klausur, Kapitelabschnitt, Rechentrainer oder Kopftraining |
 | **Globale Suche** | findet alles auf einmal – auch im **Originaltext der PDFs**, mit Sprung auf die richtige Seite |
 | **Geräteabgleich** | Haken, Karteikarten-Stand, Fehlerbuch und Notizen gleichen sich über den Online-Link zwischen Geräten ab; zusätzlich Sicherung als Datei |
 

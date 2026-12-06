@@ -935,6 +935,9 @@
   .viz .vspitze.vgruen{fill:var(--good)}
   @media (max-width:620px){ .viz.skizze{padding:10px 8px 8px} .viz.skizze .vbuehne{padding:10px 4px;justify-content:flex-start}
     .viz.skizze .vbuehne svg{min-width:430px} }
+  .tpalt{margin:18px 0 6px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:4px 14px}
+  .tpalt summary{cursor:pointer;padding:10px 2px;font-weight:600;color:var(--muted)}
+  .tpalt[open]{padding-bottom:12px}
 </style>
 
 <header class="topbar">
@@ -3330,6 +3333,46 @@ function pid(ai,ii){return curSem+'-'+ai+'-'+ii;}
 function totalItems(){return curData().PLAN.reduce((n,a)=>n+a[2].length,0);}
 function updateProgress(){const P=curData().PLAN;const tot=totalItems();let done=0;P.forEach((ab,ai)=>ab[2].forEach((_,ii)=>{if(state[pid(ai,ii)])done++;}));const pct=tot?Math.round(done/tot*100):0;document.getElementById('pct').textContent=pct+' %';document.getElementById('barfill').style.width=pct+'%';}
 
+/* Wochenplan bis zum naechsten Praesenztag (Schwerpunkt Terme + Kraefte).
+   Ziele wie beim Tagesplan, zusaetzlich: ['klausur',Name,Variante] · ['kopf',Id] · ['notizen'] · ['formeltrainer']
+   Bei 'kapitel' springt ein fuenfter Eintrag zur Ueberschrift, die so beginnt. */
+const WOCHENPLAN = {
+ ziel:'2026-12-12',
+ was:'Präsenztag Naturwissenschaft · Schwerpunkt Terme und Kräfte',
+ tage:[
+  {d:'2026-12-07',min:105,h:'Standort bestimmen · Probeklausur',
+   p:[['Probeklausur Mathe LM1, Variante A: 90 Minuten mit Timer, nur Formelsammlung und Taschenrechner',['klausur','Mathematik I · Lernmodul 1',0]],
+      ['Lösungen aufklappen und selbst korrigieren',['klausur','Mathematik I · Lernmodul 1',0]],
+      ['Jeden Fehler unter „Meine Notizen“ aufschreiben, nach Thema sortiert',['notizen']]],
+   tipp:'Ehrlich bleiben, nicht nachschlagen. Jeder Fehler heute sagt dir, was du diese Woche übst.'},
+  {d:'2026-12-08',min:60,h:'Terme zusammenfassen · Kräfte zerlegen',
+   p:[['Wiederholen: 20 bis 30 fällige Karten',['wdh']],
+      ['Terme: Abschnitte 5.1 bis 5.3 lesen (gleichartige Glieder, Malnehmen)',['kapitel','Mathematik I',0,4,'5.1']],
+      ['Rechentrainer „Terme zusammenfassen“, bis 8 von 10 richtig sind',['rechnen','terme']],
+      ['Physik: Abschnitt 2.3 Kräfte zerlegen lesen, die Zeichnung einmal selbst skizzieren',['kapitel','Naturwissenschaft',0,2,'2.3']]]},
+  {d:'2026-12-09',min:60,h:'Klammern auflösen · Kräfte addieren',
+   p:[['Wiederholen: 20 bis 30 fällige Karten',['wdh']],
+      ['Terme: Abschnitt 5.4 Klammern mit Variablen auflösen',['kapitel','Mathematik I',0,4,'5.4']],
+      ['Rechentrainer „Klammern auflösen“, bis 8 von 10 richtig sind',['rechnen','klammern']],
+      ['Physik: Abschnitt 2.4 Kräfte addieren, die Zeichnung zum Ausprobieren durchspielen',['kapitel','Naturwissenschaft',0,2,'2.4']]],
+   tipp:'Minus vor der Klammer dreht jedes Vorzeichen in der Klammer – das ist der häufigste Fehler.'},
+  {d:'2026-12-10',min:60,h:'Zwei Klammern malnehmen · schiefe Ebene',
+   p:[['Wiederholen: 20 bis 30 fällige Karten',['wdh']],
+      ['Terme: Abschnitt 5.5 Zwei Klammern malnehmen (mit binomischen Formeln)',['kapitel','Mathematik I',0,4,'5.5']],
+      ['Rechentrainer „Klammern malnehmen“, bis 8 von 10 richtig sind',['rechnen','klammermal']],
+      ['Physik: Abschnitt 2.5 Die schiefe Ebene lesen',['kapitel','Naturwissenschaft',0,2,'2.5']],
+      ['Rechentrainer „Schiefe Ebene“, 10 Aufgaben – jedes Mal erst skizzieren',['rechnen','schiefe']]],
+   tipp:'Skizze zuerst: F_G nach unten, dann zerlegen. cos gehört zur Normalkraft, sin zum Hang.'},
+  {d:'2026-12-11',min:60,h:'Gemischt üben · Präsenztag vorbereiten',
+   p:[['Wiederholen: 20 bis 30 fällige Karten',['wdh']],
+      ['Terme: Aufgabe 7 „Gemischt – Prüfungsniveau“ rechnen',['kapitel','Mathematik I',0,4,'Aufgabe 7']],
+      ['Kopftraining „Terme im Kopf“, zwei Runden',['kopf','terme']],
+      ['Physik: Abschnitt 2.6 Reibung schon mal lesen – kommt wahrscheinlich als Nächstes',['kapitel','Naturwissenschaft',0,2,'2.6']],
+      ['Formel-Trainer: 10 Fragen „Welche Formel brauche ich?“',['formeltrainer']],
+      ['Was unklar ist, als Frage für morgen notieren',['notizen']]],
+   tipp:'Morgen ist Präsenztag Naturwissenschaft. Deine notierten Fragen sind das Wertvollste, was du mitnehmen kannst.'}
+ ]
+};
 /* ---------- TAGESPLAN bis zum naechsten Schultag ---------- */
 function springe(ziel){
   if(!ziel) return;
@@ -3338,6 +3381,8 @@ function springe(ziel){
     const fi=KAP.findIndex(f=>f.f===ziel[1]); if(fi<0) return;
     show('kapitel'); kFach=fi; kModul=ziel[2];
     renderKapFach(); renderKapModul(); openKap(ziel[3]);
+    if(ziel[4]) setTimeout(()=>{ const hd=[...document.querySelectorAll('#kap-inhalt h2,#kap-inhalt h3')]
+      .find(x=>x.textContent.trim().startsWith(ziel[4])); if(hd) hd.scrollIntoView({behavior:'smooth',block:'start'}); },350);
   } else if(art==='karten'){
     show('karten'); curDeck=ziel[1]; idx=0; renderDeckPicks(); renderCard();
   } else if(art==='uebung'){
@@ -3350,28 +3395,26 @@ function springe(ziel){
     renderRThema(); neueAufgabe();
   } else if(art==='wdh'){ show('wdh'); refreshWdhStats(); }
   else if(art==='formeln'){ show('formeln'); renderFFach(); renderFormeln(); }
+  else if(art==='formeltrainer'){ show('formeln'); renderFFach(); renderFormeln(); fModus('train'); }
+  else if(art==='notizen'){ show('notizen'); }
+  else if(art==='klausur'){ show('klausur'); if(KLAUSUREN[ziel[1]]){ curK=ziel[1]; curKV=ziel[2]||0; }
+    renderKlausurPicks(); renderKlausurVar(); renderKlausur(); }
+  else if(art==='kopf'){ show('quiz'); qArt='kopf'; renderQKopf(); kopfStopp(); kopf.id=ziel[1]||kopf.id; kopfZeigen(); }
 }
-function renderTagesplan(){
-  const box=document.getElementById('tagesplan');
-  const ueber=document.getElementById('plan-ueber');
-  if(curSem!==1 || !TAGESPLAN){ box.innerHTML=''; ueber.style.display='none'; return; }
-  ueber.style.display='';
+function tpHtml(P,pre,titel,abgelaufenText){
   const heute=new Date(); heute.setHours(0,0,0,0);
-  const ziel=d(TAGESPLAN.ziel);
-  const offen=Math.ceil((ziel-heute)/DAY);
-  const alle=TAGESPLAN.tage.reduce((n,t)=>n+t.p.length,0);
-  const fertig=TAGESPLAN.tage.reduce((n,t,ti)=>n+t.p.filter((_,pi)=>state['tp-'+ti+'-'+pi]).length,0);
-
-  let html='<div class="tpkopf"><div><span class="kicker">Lernplan bis zum ersten Schultag</span>'+
-    '<h2>'+(offen>0? 'Noch '+offen+' Tage' : 'Heute ist Schultag')+'</h2>'+
-    '<p>'+TAGESPLAN.was+' · '+fmtD(ziel)+'</p></div>'+
+  const ziel=d(P.ziel), offen=Math.ceil((ziel-heute)/DAY);
+  const alle=P.tage.reduce((n,t)=>n+t.p.length,0);
+  const fertig=P.tage.reduce((n,t,ti)=>n+t.p.filter((_,pi)=>state[pre+ti+'-'+pi]).length,0);
+  let html='<div class="tpkopf"><div><span class="kicker">'+titel+'</span>'+
+    '<h2>'+(offen>1? 'Noch '+offen+' Tage' : offen===1? 'Morgen ist es so weit' : offen===0? 'Heute ist Schultag' : abgelaufenText)+'</h2>'+
+    '<p>'+P.was+' · '+fmtD(ziel)+'</p></div>'+
     '<div class="tpfort"><b>'+fertig+'</b><span>von '+alle+' erledigt</span>'+
     '<div class="tpbalken"><i style="width:'+(alle?Math.round(fertig/alle*100):0)+'%"></i></div></div></div>';
-
-  TAGESPLAN.tage.forEach((t,ti)=>{
+  P.tage.forEach((t,ti)=>{
     const dt=d(t.d);
     const cls = dt.getTime()===heute.getTime() ? 'heute' : (dt<heute ? 'vorbei' : '');
-    const erledigt=t.p.filter((_,pi)=>state['tp-'+ti+'-'+pi]).length;
+    const erledigt=t.p.filter((_,pi)=>state[pre+ti+'-'+pi]).length;
     html+='<div class="tptag '+cls+'" data-ti="'+ti+'">'+
       '<div class="tpkopfz"><span class="tpdat">'+fmtD(dt)+'</span>'+
       '<span class="tph">'+t.h+'</span>'+
@@ -3379,27 +3422,43 @@ function renderTagesplan(){
       '<span class="tpmin">'+t.min+' min</span>'+
       '<span class="tpzahl">'+erledigt+'/'+t.p.length+'</span></div>'+
       t.p.map((p,pi)=>{
-        const id='tp-'+ti+'-'+pi;
+        const id=pre+ti+'-'+pi;
         return '<label class="tpz'+(state[id]?' done':'')+'">'+
           '<input type="checkbox" data-id="'+id+'" '+(state[id]?'checked':'')+'>'+
           '<span>'+p[0]+'</span>'+
-          (p[1]?'<button class="tpgo" data-ti="'+ti+'" data-pi="'+pi+'">öffnen</button>':'')+
+          (p[1]?'<button class="tpgo" data-pre="'+pre+'" data-ti="'+ti+'" data-pi="'+pi+'">öffnen</button>':'')+
           '</label>';
       }).join('')+
       (t.tipp?'<p class="tptipp">'+t.tipp+'</p>':'')+
     '</div>';
   });
+  return html;
+}
+function renderTagesplan(){
+  const box=document.getElementById('tagesplan');
+  const ueber=document.getElementById('plan-ueber');
+  if(curSem!==1){ box.innerHTML=''; ueber.style.display='none'; return; }
+  ueber.style.display='';
+  const heute=new Date(); heute.setHours(0,0,0,0);
+  const plaene={'wp-':WOCHENPLAN,'tp-':TAGESPLAN};
+  let html='';
+  if(typeof WOCHENPLAN!=='undefined' && WOCHENPLAN) html+=tpHtml(WOCHENPLAN,'wp-','Wochenplan bis zum nächsten Präsenztag','Woche abgeschlossen');
+  if(TAGESPLAN){
+    const alt=d(TAGESPLAN.ziel)<heute;
+    const inner=tpHtml(TAGESPLAN,'tp-','Lernplan bis zum ersten Schultag','Abgeschlossen');
+    html+= alt ? '<details class="tpalt"><summary>Früherer Plan: bis zum ersten Schultag ('+fmtD(d(TAGESPLAN.ziel))+')</summary>'+inner+'</details>' : inner;
+  }
+  const offenAlt=box.querySelector('details.tpalt[open]');
   box.innerHTML=html;
+  if(offenAlt){ const dd=box.querySelector('details.tpalt'); if(dd) dd.open=true; }
   box.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{
     if(c.checked) state[c.dataset.id]=1; else delete state[c.dataset.id];
     saveState(state); renderTagesplan();
   });
   box.querySelectorAll('.tpgo').forEach(b=>b.onclick=e=>{
     e.preventDefault(); e.stopPropagation();
-    springe(TAGESPLAN.tage[+b.dataset.ti].p[+b.dataset.pi][1]);
+    springe(plaene[b.dataset.pre].tage[+b.dataset.ti].p[+b.dataset.pi][1]);
   });
-  const h=box.querySelector('.tptag.heute');
-  if(h && !box.dataset.gescrollt){ box.dataset.gescrollt='1'; }
 }
 
 function renderPlan(){renderTagesplan();const wrap=document.getElementById('plan-list');wrap.innerHTML='';const P=curData().PLAN;if(!P.length){wrap.innerHTML=emptyMsg('Lernabschnitte');return;}P.forEach((ab,ai)=>{const box=document.createElement('div');box.className='chk-abschnitt';const done=ab[2].filter((_,ii)=>state[pid(ai,ii)]).length;box.innerHTML='<div class="chk-head"><span>'+ab[0]+'</span><span class="meta">'+done+'/'+ab[2].length+' · '+ab[1]+'</span></div>';const body=document.createElement('div');body.className='chk-body';ab[2].forEach((t,ii)=>{const id=pid(ai,ii);const soon=/\[Material folgt\]/.test(t);const label=t.replace(/\s*\[Material folgt\]/,'');const row=document.createElement('label');row.className='chk'+(state[id]?' done':'');row.innerHTML='<input type="checkbox" '+(state[id]?'checked':'')+'><span>'+label+(soon?' <span class="soon">Material folgt</span>':'')+'</span>';row.querySelector('input').addEventListener('change',e=>{state[id]=e.target.checked;saveState(state);renderPlan();updateProgress();});body.appendChild(row);});box.appendChild(body);wrap.appendChild(box);});}
