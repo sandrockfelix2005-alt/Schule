@@ -873,6 +873,25 @@
       scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
     #rthema button,#blatt-themen button,#rthema label,#blatt-themen label{flex:none;scroll-snap-align:start}
   }
+
+  /* Brüche mit Bruchstrich */
+  .bruch{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;
+    font-size:.92em;line-height:1.12;margin:0 .12em;white-space:nowrap}
+  .bruch>.bz{border-bottom:1.5px solid currentColor;padding:0 .18em .08em}
+  .bruch>.bn{padding:.08em .18em 0}
+  pre .bruch{line-height:1.05}
+  .kapbody p .bruch,.kapbody li .bruch,.kapbody td .bruch{margin:.05em .14em}
+  /* Erklärvideos */
+  .videobox{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:14px 16px;margin:6px 0 26px}
+  .videokopf{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:10px}
+  .videokopf b{font-size:15.5px}
+  .videoicon{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#16130A;font-size:11px;padding-left:2px}
+  .videoquelle{color:var(--muted);font-size:13px}
+  .videoliste{display:flex;flex-wrap:wrap;gap:8px}
+  .videolink{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);
+    background:var(--surface-2);color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:550}
+  .videolink::before{content:"▶";font-size:9px;color:var(--mark)}
+  .videolink:hover{border-color:var(--ink)}
 </style>
 
 <header class="topbar">
@@ -3494,6 +3513,11 @@ function openKap(i){
   const k=KAP[kFach].mod[kModul].k[i];
   const box=document.getElementById('kap-inhalt');
   box.innerHTML=k.h; box.classList.add('show');
+  /* Deutsch hat keine Brüche, dafür viele Schrägstriche wie und/oder */
+  box.classList.toggle('nobruch', /^Deutsch/.test(KAP[kFach].f));
+  const vb=videoBlock(KAP[kFach].f,k.t);
+  if(vb){ const hs=box.querySelectorAll('h1'), nach=hs[1]||hs[0];
+    if(nach) nach.after(vb); else box.prepend(vb); }
   mountViz(box);
   document.getElementById('kap-nav').style.display='flex';
   renderKapListe();
@@ -3516,6 +3540,176 @@ document.getElementById('kap-prev').onclick=()=>stepKap(-1);
 document.getElementById('kap-next').onclick=()=>stepKap(1);
 document.getElementById('kap-top').onclick=()=>document.querySelector('.view[data-view="kapitel"]').scrollIntoView({behavior:'smooth'});
 renderKapFach(); renderKapModul(); renderKapListe();
+
+const VIDEOS={"Mathematik I|K1 · Mathematische Zahlendarstellungen":[["Runden","mathematik/runden-3139"],["Zehnerpotenzen","mathematik/zehnerpotenzen-3311"],["Dualsystem","mathematik/dualsystem-6547"]],"Mathematik I|K2 · Zahlenmengen":[["Zahlenmengen","mathematik/zahlenmengen-3260"],["Komplexe Zahlen","mathematik/komplexe-zahlen-2521"]],"Mathematik I|K3 · Grundrechenarten":[["Punkt vor Strich","mathematik/punkt-vor-strich-2819"],["Ausmultiplizieren und Ausklammern","mathematik/ausmultiplizieren-und-ausklammern-2770"],["Binomische Formeln","mathematik/binomische-formeln-2350"],["Polynomdivision einfach erklärt","mathematik/polynomdivision-einfach-erklaert-3971"]],"Mathematik I|K4 · Bruchrechnen":[["Bruchrechnen","mathematik/bruchrechnen-2591"],["Brüche kürzen","mathematik/brueche-kuerzen-2594"],["Brüche gleichnamig machen","mathematik/brueche-gleichnamig-machen-4939"],["Bruchterme","mathematik/bruchterme-8187"]],"Mathematik I|K5 · Terme vereinfachen":[["Terme vereinfachen","mathematik/terme-vereinfachen-2820"],["Terme vereinfachen Übungen","mathematik/terme-vereinfachen-uebungen-8210"],["Ausmultiplizieren und Ausklammern","mathematik/ausmultiplizieren-und-ausklammern-2770"],["Bruchterme","mathematik/bruchterme-8187"]],"Mathematik I|K1 · Zuordnungen und Gleichungen":[["Proportionale Zuordnung","mathematik/proportionale-zuordnung-3238"],["Antiproportionale Zuordnung","mathematik/antiproportionale-zuordnung-3254"],["Dreisatz einfach erklärt","mathematik/dreisatz-einfach-erklaert-3896"],["Gleichungen lösen","mathematik/gleichungen-loesen-2839"],["Formel umstellen","mathematik/formel-umstellen-2846"]],"Mathematik I|K2 · Funktionen und Geraden":[["Lineare Funktionen einfach erklärt","mathematik/lineare-funktionen-einfach-erklaert-3897"],["Geradengleichung aus zwei Punkten","mathematik/geradengleichung-aus-zwei-punkten-6237"],["Lineare Gleichungssysteme","mathematik/lineare-gleichungssysteme-2904"],["Umkehrfunktion","mathematik/umkehrfunktion-1885"]],"Mathematik I|K1 · Quadratische Funktionen":[["Parabel","mathematik/parabel-3999"],["Scheitelpunktform","mathematik/scheitelpunktform-1948"],["Quadratische Gleichungen lösen","mathematik/quadratische-gleichungen-loesen-3916"],["Mitternachtsformel einfach erklärt","mathematik/mitternachtsformel-einfach-erklaert-3948"]],"Mathematik I|K2 · Wurzel- und Potenzfunktionen":[["Wurzelfunktion","mathematik/wurzelfunktion-1952"],["Potenzfunktionen","mathematik/potenzfunktionen-1953"],["Potenzgesetze","mathematik/potenzgesetze-2477"],["Wurzelgesetze","mathematik/wurzelgesetze-2638"]],"Mathematik I|K3 · Exponential- und Logarithmus":[["Exponentialfunktion","mathematik/exponentialfunktion-1934"],["Logarithmus","mathematik/logarithmus-2463"],["Logarithmusgesetze","mathematik/logarithmusgesetze-3487"],["Exponentialgleichungen lösen","mathematik/exponentialgleichungen-loesen-5307"]],"Mathematik I|K1 · Planimetrie":[["Winkelarten","mathematik/winkelarten-2596"],["Strahlensätze","mathematik/strahlensaetze-2528"],["Satz des Pythagoras","mathematik/satz-des-pythagoras-2479"],["Kreis berechnen","mathematik/kreis-berechnen-4004"],["Flächeninhalt","mathematik/flaecheninhalt-4772"]],"Mathematik I|K2 · Trigonometrie":[["Sinus Cosinus Tangens","mathematik/sinus-cosinus-tangens-3418"],["Einheitskreis","mathematik/einheitskreis-2061"],["Sinussatz","mathematik/sinussatz-2028"],["Kosinussatz","mathematik/kosinussatz-2027"],["Gradmaß und Bogenmaß berechnen","mathematik/gradmass-und-bogenmass-berechnen-2644"]],"Mathematik I|K3 · Stereometrie":[["Prisma Volumen und Oberfläche","mathematik/prisma-volumen-und-oberflaeche-2812"],["Volumen Zylinder","mathematik/volumen-zylinder-2609"],["Volumen Kegel","mathematik/volumen-kegel-2605"],["Volumen Kugel","mathematik/volumen-kugel-2606"],["Kegelstumpf","mathematik/kegelstumpf-2815"]],"Naturwissenschaft|K0 · Von ganz vorn":[["Gewichtskraft","ingenieurwissenschaften/gewichtskraft-1768"],["SI Einheiten","ingenieurwissenschaften/si-einheiten-3988"],["Einheiten umrechnen","mathematik/einheiten-umrechnen-3421"]],"Naturwissenschaft|K1 · Messen und Maßeinheiten":[["SI Einheiten","ingenieurwissenschaften/si-einheiten-3988"],["Einheiten umrechnen","mathematik/einheiten-umrechnen-3421"],["Maßeinheiten","mathematik/masseinheiten-4241"]],"Naturwissenschaft|K2 · Kräfte":[["Dichte einfach erklärt","chemie/dichte-einfach-erklart-5766"],["Kräfteparallelogramm","ingenieurwissenschaften/krafteparallelogramm-1501"],["Schiefe Ebene","ingenieurwissenschaften/schiefe-ebene-1964"],["Reibungskraft","ingenieurwissenschaften/reibungskraft-198"],["Hookesches Gesetz","ingenieurwissenschaften/hookesches-gesetz-1537"]],"Naturwissenschaft|K3 · Hebel und Drehmoment":[["Drehmoment","ingenieurwissenschaften/drehmoment-6412"],["Hebelgesetz","ingenieurwissenschaften/hebelgesetz-4532"],["Loslager und Festlager","ingenieurwissenschaften/lagerreaktionen-i-190"]],"Naturwissenschaft|K4 · Bewegungen":[["Gleichförmige Bewegung","ingenieurwissenschaften/gleichformige-bewegung-2558"],["Gleichmäßig beschleunigte Bewegung","ingenieurwissenschaften/gleichmasig-beschleunigte-bewegung-2573"],["Freier Fall","ingenieurwissenschaften/freier-fall-1354"],["Kreisbewegung","ingenieurwissenschaften/kreisbewegung-2538"],["Newtonsche Axiome","ingenieurwissenschaften/newtonsche-axiome-1432"]],"Naturwissenschaft|K5 · Arbeit, Energie, Leistung":[["Mechanische Arbeit","ingenieurwissenschaften/mechanische-arbeit-203"],["Potentielle Energie","ingenieurwissenschaften/potentielle-energie-1583"],["Kinetische Energie","ingenieurwissenschaften/kinetische-energie-1582"],["Mechanische Leistung","ingenieurwissenschaften/mechanische-leistung-1960"],["Wirkungsgrad","ingenieurwissenschaften/wirkungsgrad-3673"]],"Naturwissenschaft|K6 · Flüssigkeiten und Gase":[["Druck","ingenieurwissenschaften/druck-3220"],["Hydrostatischer Druck","ingenieurwissenschaften/hydrostatischer-druck-1967"],["Auftriebskraft","ingenieurwissenschaften/hydrostatik-auftrieb-325"]],"Naturwissenschaft|K1 · Wärme und Temperatur":[["Temperatur","ingenieurwissenschaften/temperatur-4023"],["Wärmeausdehnungskoeffizient","ingenieurwissenschaften/waermeausdehnungskoeffizient-1091"],["Wärmeleitung","ingenieurwissenschaften/waermeleitung-1306"],["Konvektion","ingenieurwissenschaften/konvektion-1307"],["Wärmestrahlung","ingenieurwissenschaften/waermestrahlung-1308"]],"Naturwissenschaft|K2 · Wärme als Energie":[["Der 1. Hauptsatz der Thermodynamik","ingenieurwissenschaften/der-1-hauptsatz-der-thermodynamik-1138"],["Wärmekapazität","ingenieurwissenschaften/warmekapazitat-1311"],["Spezifische Wärmekapazität - Beispiel","ingenieurwissenschaften/spezifische-warmekapazitat-beispiel-1312"],["Aggregatzustände","chemie/aggregatzustande-2011"]],"Deutsch/Kommunikation|K1 · Geschäftsbrief DIN 5008":[["Geschäftsbrief","jobs/karriere-tipps/geschaftsbrief-5974"],["DIN 5008 Bewerbung","jobs/karriere-tipps/din-5008-bewerbung-5564"]],"Deutsch/Kommunikation|K2 · Bewerbung und E-Mail":[["Anschreiben Bewerbung Ausbildung","ausbildung/karriere-ausbildung/anschreiben-bewerbung-ausbildung-5951"],["Tabellarischer Lebenslauf","jobs/karriere-tipps/tabellarischer-lebenslauf-5876"],["Arbeitszeugnis","jobs/karriere-tipps/arbeitszeugnis-4859"],["E-Mail schreiben","jobs/karriere-tipps/e-mail-schreiben-5568"]],"Deutsch/Kommunikation|K3 · Berichte und Protokolle":[["Bericht schreiben","deutsch/bericht-schreiben-2674"],["Unfallbericht schreiben","deutsch/unfallbericht-schreiben-2745"],["Protokoll schreiben","deutsch/protokoll-schreiben-3140"],["Ergebnisprotokoll","ausbildung/karriere-ausbildung/ergebnisprotokoll-6217"]],"Deutsch/Kommunikation|K4 · Beschreibungen":[["Gegenstandsbeschreibung","deutsch/gegenstandsbeschreibung-3225"],["Vorgangsbeschreibung","deutsch/vorgangsbeschreibung-2786"]],"Deutsch/Kommunikation|K1 · Argumentation":[["Argumentation schreiben","deutsch/argumentation-schreiben-2930"],["Argumenttypen","deutsch/argumenttypen-3120"]],"Deutsch/Kommunikation|K2 · Die Erörterung":[["Erörterung schreiben","deutsch/erorterung-schreiben-2788"],["Lineare Erörterung","deutsch/lineare-erorterung-2789"],["Dialektische Erörterung","deutsch/dialektische-erorterung-2792"]],"Deutsch/Kommunikation|K3 · Arbeit mit Texten · Textanalyse":[["Sachtextanalyse","deutsch/sachtextanalyse-2669"],["Sprachliche Mittel","deutsch/sprachliche-mittel-2677"],["Stellungnahme schreiben","deutsch/stellungnahme-schreiben-2746"]],"Deutsch/Kommunikation|K1 · Wortarten und Satzglieder":[["Wortarten","deutsch/wortarten-3715"],["Satzglieder","deutsch/satzglieder-3798"],["Hauptsatz und Nebensatz","deutsch/hauptsatz-und-nebensatz-3691"],["Nebensatzarten","deutsch/nebensatzarten-8339"]],"Deutsch/Kommunikation|K2 · Groß- und Kleinschreibung":[["Groß- und Kleinschreibung","deutsch/gros-und-kleinschreibung-3286"]],"Deutsch/Kommunikation|K3 · Zusammen- und Getrenntschreibung":[["Getrennt- und Zusammenschreibung","deutsch/getrennt-und-zusammenschreibung-5746"]],"Deutsch/Kommunikation|K4 · Schreibregeln für Konsonanten":[["ss oder ß?","deutsch/ss-oder-s-3721"],["dass oder das?","deutsch/dass-oder-das-9273"]],"Deutsch/Kommunikation|K5 · Satzzeichen außer Komma":[["Nach Doppelpunkt: groß oder klein?","deutsch/nach-doppelpunkt-gros-oder-klein-3313"],["Semikolon","deutsch/semikolon-7267"],["Gedankenstrich (–)","deutsch/gedankenstrich-3292"],["Apostroph im Deutschen","deutsch/apostroph-im-deutschen-7058"]],"Deutsch/Kommunikation|K6 · Die Kommaregeln":[["Kommasetzung","deutsch/kommasetzung-3420"],["Infinitivgruppen","deutsch/infinitivgruppen-6768"]],"Deutsch/Kommunikation|K7 · Wörtliche und indirekte Rede":[["Wörtliche Rede Satzzeichen","deutsch/wortliche-rede-satzzeichen-3413"],["Indirekte Rede","deutsch/indirekte-rede-3619"],["Konjunktiv I","deutsch/konjunktiv-i-3590"]],"Deutsch/Kommunikation|K8 · Zeitformen, Aktiv und Passiv":[["Zeitformen Deutsch","deutsch/zeitformen-deutsch-3535"],["Präteritum Perfekt","deutsch/prateritum-perfekt-4749"],["Aktiv und Passiv","deutsch/aktiv-und-passiv-3623"]]};
+
+/* ================= ERKLÄRVIDEOS (Studyflix) =================
+   Nur Seiten, die in der Video-Übersicht von studyflix.de stehen und geprüft erreichbar waren. */
+function videoBlock(fach,titel){
+  const v=VIDEOS[fach+'|'+titel];
+  if(!v||!v.length) return null;
+  const d=document.createElement('div'); d.className='videobox';
+  d.innerHTML='<div class="videokopf"><span class="videoicon" aria-hidden="true">▶</span><b>Erklärvideos zum Kapitel</b>'+
+    '<span class="videoquelle">bei Studyflix · öffnet sich in einem neuen Fenster</span></div>'+
+    '<div class="videoliste">'+v.map(x=>'<a class="videolink" href="https://studyflix.de/'+x[1]+'" target="_blank" rel="noopener">'+
+      x[0].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</a>').join('')+'</div>';
+  return d;
+}
+
+/* ================= BRÜCHE ALS ECHTE BRÜCHE =================
+   Schreibweisen wie 3/4, F / A oder (x+1)/(x−2) werden beim Anzeigen als Bruch mit
+   Bruchstrich gesetzt. Einheiten (m/s, kN/m²), Daten (03/2023) und Wortpaare
+   (und/oder) bleiben, wie sie sind. In den Daten selbst ändert sich nichts. */
+const BR_TOK='[\uE000-\uE0FF]';
+const BR_SUP='[²³⁴⁵⁶⁷⁸⁹⁰¹⁻]';
+const BR_NUM='(?:\\d{1,3}(?:[ \u00a0\u202f]\\d{3})+|\\d+)(?:,\\d+)?';
+const BR_KOEF='\\d+(?:,\\d+)?(?:[a-zα-ωπ](?:'+'[²³⁴⁵⁶⁷⁸⁹⁰¹⁻]'+')*){1,3}(?![A-Za-zäöüßÄÖÜ])';
+const BR_VAR='√?[A-Za-zα-ωΔπ](?:_[A-Za-z0-9]+|[₀-₉]+|'+BR_TOK+')*(?:'+BR_SUP+'|'+BR_TOK+')*′?(?![A-Za-zäöüßÄÖÜ])';
+const BR_PAR='\\((?:[^()/]|\\([^()/]*\\))+\\)(?:'+BR_SUP+'|'+BR_TOK+')*';
+const BR_EINH='[ \u00a0](?:°C|(?:k|M|m|c|d|µ)?(?:Wh|Pa|bar|min|mol|m|g|N|J|W|l|t|s|h|K|V|A))[²³]?(?![A-Za-zäöüß])';
+const BR_ATOM='(?:'+BR_PAR+'|'+BR_KOEF+'|'+BR_NUM+'(?:'+BR_SUP+')*(?:'+BR_EINH+')?|'+BR_VAR+')';
+const BR_KETTE=BR_ATOM+'(?:[ \u00a0]?·[ \u00a0]?'+BR_ATOM+')*';
+const BR_RE=new RegExp('('+BR_KETTE+')[ \u00a0]?/[ \u00a0]?('+BR_ATOM+')','g');
+const BR_ZAEHLER_EINH=['m','m²','m³','J','N','W','l','g','t'], BR_NENNER_EINH=['s','s²','s³','h','K','m','m²','m³'];
+const BR_EINH_WORT=/^(?:k|M|m|c|d|µ)?(?:m|g|N|J|W|Wh|Pa|l|t|s|h|K|bar|min|mol|V|A)[²³]?$/;
+function brEinheitenKlammer(a){
+  if(a.charAt(0)!=='(') return false;
+  const innen=a.replace(/[()]/g,'').split(/[·\s]+/).filter(Boolean);
+  return innen.length>0 && innen.every(t=>BR_EINH_WORT.test(t));
+}
+function brPruefen(s,ganz,z,n,pos){
+  const vor=pos>0?s.charAt(pos-1):'', nach=s.charAt(pos+ganz.length);
+  if(/[A-Za-z0-9äöüÄÖÜß_.,²³°)\]·:\/]/.test(vor)) return false;    /* Teil eines Wortes oder einer Einheit */
+  if(/[A-Za-z0-9äöüßÄÖÜ(\/]/.test(nach)) return false;
+  const roh=x=>x.replace(/[\uE000-\uE0FF]/g,'');
+  const zr=roh(z), nr=roh(n);
+  if(zr.split(/[ \u00a0]?·[ \u00a0]?/).every(t=>BR_ZAEHLER_EINH.includes(t))&&BR_NENNER_EINH.includes(nr)) return false;   /* m/s, N·m/s ... */
+  if(zr==='1'&&/^(s|K|h|min)$/.test(nr)) return false;                         /* 1/K, 1/s */
+  if(/^[A-Za-z]$/.test(zr)&&zr.toLowerCase()===nr.toLowerCase()) return false;  /* (d/D)ie */
+  if(/^\d{1,2}$/.test(zr)&&/^(19|20)\d\d$/.test(nr)) return false;              /* 03/2023 */
+  if(brEinheitenKlammer(zr)||brEinheitenKlammer(nr)) return false;              /* W/(m·K) */
+  const mitEinh=x=>/\d[ \u00a0][A-Za-zµ°]/.test(x);                      /* 50 kN / 0,09 m² nur Zahl über Zahl */
+  if((mitEinh(zr)||mitEinh(nr)) && !(/^\d/.test(zr)&&/^\d/.test(nr))) return false;
+  const koefEinh=x=>{const m=/^\d+(?:,\d+)?([a-zα-ωπ²³]+)$/.exec(x); return m&&BR_EINH_WORT.test(m[1]);};
+  if(koefEinh(zr)||koefEinh(nr)) return false;                               /* 5km/h */
+  return true;
+}
+function brTeil(x,esc){
+  let t=x;
+  if(/^\(.*\)$/.test(t)){                     /* Außenklammer übernimmt der Bruchstrich */
+    let tiefe=0, ok=true;
+    for(let i=0;i<t.length-1;i++){ if(t[i]==='(')tiefe++; else if(t[i]===')'){tiefe--; if(tiefe===0){ok=false;break;}} }
+    if(ok) t=t.slice(1,-1);
+  }
+  return esc(t).replace(/_([A-Za-z0-9]+)/g,'<sub>$1</sub>');
+}
+function brLauf(knoten){
+  const teile=[]; let s='';
+  knoten.forEach(k=>{
+    if(k.nodeType===3) s+=k.nodeValue;
+    else { s+=String.fromCharCode(0xE000+teile.length); teile.push(k.outerHTML); }
+  });
+  if(s.indexOf('/')<0) return;
+  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+                .replace(/[\uE000-\uE0FF]/g,c=>teile[c.charCodeAt(0)-0xE000]);
+  let neu='', letzt=0, treffer=false, m;
+  BR_RE.lastIndex=0;
+  while((m=BR_RE.exec(s))){
+    if(!brPruefen(s,m[0],m[1],m[2],m.index)){ BR_RE.lastIndex=m.index+1; continue; }
+    neu+=esc(s.slice(letzt,m.index))+'<span class="bruch"><span class="bz">'+brTeil(m[1],esc)+
+         '</span><span class="bn">'+brTeil(m[2],esc)+'</span></span>';
+    letzt=m.index+m[0].length; treffer=true;
+  }
+  if(!treffer) return;
+  neu+=esc(s.slice(letzt));
+  const tpl=document.createElement('template'); tpl.innerHTML=neu;
+  const erstes=knoten[0], eltern=erstes.parentNode;
+  eltern.insertBefore(tpl.content,erstes);
+  knoten.forEach(k=>eltern.removeChild(k));
+}
+const BR_AUS='SCRIPT,STYLE,TEXTAREA,INPUT,SELECT,OPTION,svg,.bruch,.nobruch,[contenteditable]';
+function bruecheSetzen(wurzel){
+  if(!wurzel||wurzel.nodeType!==1) return;
+  if(wurzel.closest(BR_AUS)) return;
+  const liste=[wurzel, ...wurzel.querySelectorAll('*')];
+  liste.forEach(el=>{
+    if(!el.isConnected || el.closest(BR_AUS)) return;
+    if(el.tagName==='SUB'||el.tagName==='SUP') return;
+    let lauf=[];
+    const fertig=()=>{ if(lauf.length && lauf.some(k=>k.nodeType===3&&k.nodeValue.indexOf('/')>=0)) brLauf(lauf); lauf=[]; };
+    Array.from(el.childNodes).forEach(k=>{
+      if(k.nodeType===3 || ((k.tagName==='SUB'||k.tagName==='SUP') && !k.firstElementChild)) lauf.push(k);
+      else fertig();
+    });
+    fertig();
+  });
+}
+/* Alles, was später auf der Seite erscheint, gleich mit setzen */
+(function bruchBeobachter(){
+  let warte=new Set(), geplant=false;
+  const lauf=()=>{ geplant=false; const w=Array.from(warte); warte.clear();
+    w.forEach(el=>{ if(el.isConnected) bruecheSetzen(el); }); };
+  const mo=new MutationObserver(ms=>{
+    ms.forEach(m=>{
+      const ziel=m.type==='characterData'?m.target.parentElement:m.target;
+      if(ziel && !ziel.closest('.bruch')) warte.add(ziel);
+    });
+    if(!geplant){ geplant=true; Promise.resolve().then(lauf); }
+  });
+  const start=()=>{ bruecheSetzen(document.querySelector('main')||document.body);
+    mo.observe(document.body,{childList:true,subtree:true,characterData:true}); };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
+
+/* In den Zeichnungen: Text mit Bruch wird in Stücke zerlegt und der Bruch gestapelt gesetzt */
+function vBrueche(svg){
+  svg.querySelectorAll('text').forEach(t=>{
+    const s=t.textContent;
+    if(s.indexOf('/')<0 || t.querySelector('tspan')) return;
+    const teile=[]; let m, letzt=0; BR_RE.lastIndex=0;
+    while((m=BR_RE.exec(s))){
+      if(!brPruefen(s,m[0],m[1],m[2],m.index)){ BR_RE.lastIndex=m.index+1; continue; }
+      teile.push(s.slice(letzt,m.index)); teile.push([m[1],m[2]]); letzt=m.index+m[0].length;
+    }
+    if(!teile.some(Array.isArray)) return;
+    teile.push(s.slice(letzt));
+    let breit; try{ breit=t.getBBox().width; }catch(e){ return; }
+    if(!breit) return;
+    const fs=parseFloat(getComputedStyle(t).fontSize)||13, farbe=getComputedStyle(t).fill;
+    const x=+t.getAttribute('x'), y=+t.getAttribute('y'), anker=t.getAttribute('text-anchor')||'start';
+    const g=document.createElementNS(VNS,'g'); t.parentNode.insertBefore(g,t);
+    const at={}; Array.from(t.attributes).forEach(a=>{ if(!/^(x|y|text-anchor)$/.test(a.name)) at[a.name]=a.value; });
+    const ohneKl=v=>/^\(.*\)$/.test(v)?v.slice(1,-1):v;
+    const stuecke=[];
+    teile.forEach(tl=>{
+      if(typeof tl==='string'){ if(!tl) return;
+        const e=ve(g,'text',Object.assign({},at,{x:0,y:y,'text-anchor':'start'}),tl.replace(/ /g,'\u00a0'));
+        stuecke.push({e:e,w:e.getComputedTextLength()}); }
+      else {
+        const z=ve(g,'text',Object.assign({},at,{x:0,y:0,'text-anchor':'middle'}),ohneKl(tl[0]));
+        const n=ve(g,'text',Object.assign({},at,{x:0,y:0,'text-anchor':'middle'}),ohneKl(tl[1]));
+        z.style.fontSize=n.style.fontSize=(fs*0.86)+'px';
+        const w=Math.max(z.getComputedTextLength(),n.getComputedTextLength())+fs*0.36;
+        stuecke.push({z:z,n:n,w:w});
+      }
+    });
+    const ges=stuecke.reduce((a,b)=>a+b.w,0);
+    let px= anker==='middle'? x-ges/2 : anker==='end'? x-ges : x;
+    const strich=y-fs*0.32;
+    stuecke.forEach(st=>{
+      if(st.e){ st.e.setAttribute('x',px); }
+      else {
+        const mx=px+st.w/2;
+        st.z.setAttribute('x',mx); st.z.setAttribute('y',strich-fs*0.2);
+        st.n.setAttribute('x',mx); st.n.setAttribute('y',strich+fs*0.82);
+        ve(g,'line',{x1:px+fs*0.1,y1:strich,x2:px+st.w-fs*0.1,y2:strich,style:'stroke:'+farbe+';stroke-width:1.3'});
+      }
+      px+=st.w;
+    });
+    t.remove();
+  });
+}
+
 
 /* ================= WIEDERHOLEN (Spaced Repetition) ================= */
 const SKEY='lerntool-bautechnik-srs';
@@ -3705,11 +3899,11 @@ function newFT(){
   while(opts.length<4&&pool.length){const k=pool.splice(Math.floor(Math.random()*pool.length),1)[0];if(!opts.includes(k))opts.push(k);}
   opts.sort(()=>Math.random()-0.5);
   const box=document.getElementById('ft-opts');box.innerHTML='';
-  opts.forEach(o=>{const b=document.createElement('button');b.textContent=o;
+  opts.forEach(o=>{const b=document.createElement('button');b.textContent=o;b.dataset.o=o;
     b.onclick=()=>{
       if(ftAnswered)return;ftAnswered=true;
       const f=FORMELN.find(x=>x[2]===right);
-      box.querySelectorAll('button').forEach(x=>{if(x.textContent===right)x.classList.add('ok');else if(x===b)x.classList.add('no');});
+      box.querySelectorAll('button').forEach(x=>{if(x.dataset.o===right)x.classList.add('ok');else if(x===b)x.classList.add('no');});
       if(o===right){ftScore++;document.getElementById('ft-fb').innerHTML='✅ Richtig! <span class="formula">'+f[3]+'</span>';}
       else document.getElementById('ft-fb').innerHTML='❌ Richtig wäre: <b>'+right+'</b> – <span class="formula">'+f[3]+'</span>';
       document.getElementById('ft-score').textContent=ftScore+' richtig';
@@ -4153,6 +4347,7 @@ function mountViz(wurzel){
       svg.innerHTML='';
       try{ v.zeichne(svg,stand,erg,neu); }
       catch(e){ ve(svg,'text',{x:20,y:30,class:'vtxt'},'Zeichnung nicht darstellbar'); }
+      try{ vBrueche(svg); }catch(e){}
       if(v.werte){
         wBox.innerHTML=v.werte(stand,erg).map(w=>
           '<div class="vwert'+(w[2]?' '+w[2]:'')+'"><span>'+vtief(w[0])+'</span><b>'+w[1]+'</b></div>').join('');
@@ -5010,7 +5205,7 @@ function brText(z,n){                /* "3/4", "2" oder "−3/4" */
   const [a,b]=brKuerz(z,n);
   return b===1 ? String(a) : a+'/'+b;}
 VIZ.bruchrechnen={
- titel:'Bruchrechnen mit Balken', vb:'0 0 640 300',
+ titel:'Bruchrechnen mit Balken', vb:'0 0 640 316',
  was:'Stell zwei Brüche ein und wähle die Rechenart. Bei Plus und Minus siehst du den Zwischenschritt: beide Brüche müssen erst in gleich große Stücke geteilt werden – das ist der Hauptnenner. Bei Mal und Geteilt braucht es ihn nicht.',
  regler:[{k:'z1',l:'1. Bruch · Zähler',min:1,max:12,step:1,val:1,e:v=>vn(v,0)},
          {k:'n1',l:'1. Bruch · Nenner',min:2,max:12,step:1,val:2,e:v=>vn(v,0)},
@@ -5075,17 +5270,17 @@ VIZ.bruchrechnen={
        'Hauptnenner '+r.H+':');
      ve(s,'text',{x:X,y:y+14,class:'vtxt','font-size':'12.5'},
        r.e1+'/'+r.H+'  '+r.zeichen+'  '+r.e2+'/'+r.H+'   →   '+(r.e1+(r.op?-1:1)*r.e2)+'/'+r.H);
-     y+=16;
+     y+=27;
      balken(y, r.e1/r.H, r.H, '', r.e1+'/'+r.H, 'var(--accent)');
-     y+=30;
+     y+=34;
      balken(y, r.e2/r.H, r.H, '', r.e2+'/'+r.H, 'var(--blue)');
-     y+=38;
+     y+=40;
    } else {
      ve(s,'text',{x:X,y:y+12,class:'vtxtm','font-size':'11.5'},
        r.op===2 ? 'Mal: Zähler mal Zähler, Nenner mal Nenner – kein Hauptnenner nötig.'
                 : 'Geteilt: mit dem Kehrwert malnehmen – kein Hauptnenner nötig.');
      ve(s,'text',{x:X,y:y+30,class:'vtxt','font-size':'12.5'},
-       r.op===2 ? r.z1+'·'+r.z2+' / '+r.n1+'·'+r.n2+'  =  '+r.roh
+       r.op===2 ? r.z1+'·'+r.z2+' / ('+r.n1+'·'+r.n2+')  =  '+r.roh
                 : brText(r.z1,r.n1)+' · '+brText(r.n2,r.z2)+'  =  '+r.roh);
      y+=44;
    }

@@ -109,6 +109,8 @@ Beide bündeln alles in einer App für Handy und PC:
 | **Lernkapitel** | **der komplette Lehrstoff in 37 Kapiteln**, darunter das Übungskapitel **Terme vereinfachen** – ersetzt die gedruckten Hefte, mit **27 Grafiken zum Ausprobieren** direkt im Text |
 | **Original-PDFs** | alle 14 DAA-Dokumente direkt öffnen oder aufs Gerät speichern |
 | **Unterlagen von Lars** | Links auf seine digitale Wiederholung von Mathe LM 1–3 und sein Mathe-Selbstlernprogramm; in den Lernkapiteln Mathe LM 1–3 steht der passende Link direkt dabei |
+| **Erklärvideos** | In jedem der 37 Lernkapitel 1–5 passende Videos bei Studyflix (125 Links, aus deren Video-Übersicht ausgewählt und auf Erreichbarkeit geprüft) |
+| **Brüche** | Werden beim Anzeigen überall als Bruch mit Bruchstrich gesetzt (Kapitel, Rechentrainer, Quiz, Zeichnungen); Einheiten wie m/s, Daten und Wortpaare bleiben mit Schrägstrich |
 | **Lexikon** | 74 Begriffe mit ausführlicher Erklärung |
 | **`tools/bauen.py`** | baut die drei Fassungen neu – nach einem Container-Reset genügt dieser Aufruf |
 | **Notizen** | eigene Merker je Modul (bleiben auf dem Gerät) |
