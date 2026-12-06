@@ -3558,16 +3558,19 @@ function videoBlock(fach,titel){
 
 /* ================= BRÜCHE ALS ECHTE BRÜCHE =================
    Schreibweisen wie 3/4, F / A oder (x+1)/(x−2) werden beim Anzeigen als Bruch mit
-   Bruchstrich gesetzt. Einheiten (m/s, kN/m²), Daten (03/2023) und Wortpaare
-   (und/oder) bleiben, wie sie sind. In den Daten selbst ändert sich nichts. */
+   Bruchstrich gesetzt. Einheiten wie m/s oder kN/m² ebenso.
+   Daten (03/2023), Betonsorten (C25/30) und Wortpaare (und/oder) bleiben, wie sie sind. In den Daten selbst ändert sich nichts. */
 const BR_TOK='[\uE000-\uE0FF]';
-const BR_SUP='[²³⁴⁵⁶⁷⁸⁹⁰¹⁻]';
+const BR_SUP='[²³⁴⁵⁶⁷⁸⁹⁰¹⁻ⁿ]';
 const BR_NUM='(?:\\d{1,3}(?:[ \u00a0\u202f]\\d{3})+|\\d+)(?:,\\d+)?';
-const BR_KOEF='\\d+(?:,\\d+)?(?:[a-zα-ωπ](?:'+'[²³⁴⁵⁶⁷⁸⁹⁰¹⁻]'+')*){1,3}(?![A-Za-zäöüßÄÖÜ])';
-const BR_VAR='√?[A-Za-zα-ωΔπ](?:_[A-Za-z0-9]+|[₀-₉]+|'+BR_TOK+')*(?:'+BR_SUP+'|'+BR_TOK+')*′?(?![A-Za-zäöüßÄÖÜ])';
+const BR_KOEF='\\d+(?:,\\d+)?(?:[A-Za-zα-ωπ](?:'+'[²³⁴⁵⁶⁷⁸⁹⁰¹⁻]'+')*){1,3}(?![A-Za-zäöüßÄÖÜ])';
+const BR_VAR='(?:√|Δ)?[A-Za-zα-ωπ](?:_[A-Za-z0-9]+|[₀-₉]+|'+BR_TOK+')*(?:'+BR_SUP+'|'+BR_TOK+')*′?(?![A-Za-zäöüßÄÖÜ])';
 const BR_PAR='\\((?:[^()/]|\\([^()/]*\\))+\\)(?:'+BR_SUP+'|'+BR_TOK+')*';
 const BR_EINH='[ \u00a0](?:°C|(?:k|M|m|c|d|µ)?(?:Wh|Pa|bar|min|mol|m|g|N|J|W|l|t|s|h|K|V|A))[²³]?(?![A-Za-zäöüß])';
-const BR_ATOM='(?:'+BR_PAR+'|'+BR_KOEF+'|'+BR_NUM+'(?:'+BR_SUP+')*(?:'+BR_EINH+')?|'+BR_VAR+')';
+const BR_EINHR='(?:€|rad|°C|(?:k|M|m|c|d|µ|G)?(?:Wh|Pa|bar|min|mol|m|g|N|J|W|l|t|s|h|K|V|A))[²³]?';
+const BR_EINHEIT=BR_EINHR+'(?:'+BR_EINHR+')*(?![A-Za-zäöüßÄÖÜ])';      /* km, kN, mm², kWh, m²K */
+const BR_FKT='(?:lg|ln|log|sin|cos|tan)[ \u00a0]?(?:'+BR_NUM+'°?|'+BR_VAR+')';   /* lg200, sin 35° */
+const BR_ATOM='(?:'+BR_PAR+'|'+BR_FKT+'|'+BR_KOEF+'|√?'+BR_NUM+'(?:'+BR_SUP+')*(?:'+BR_EINH+')?|'+BR_VAR+'|'+BR_EINHEIT+')';
 const BR_KETTE=BR_ATOM+'(?:[ \u00a0]?·[ \u00a0]?'+BR_ATOM+')*';
 const BR_RE=new RegExp('('+BR_KETTE+')[ \u00a0]?/[ \u00a0]?('+BR_ATOM+')','g');
 const BR_ZAEHLER_EINH=['m','m²','m³','J','N','W','l','g','t'], BR_NENNER_EINH=['s','s²','s³','h','K','m','m²','m³'];
@@ -3583,11 +3586,8 @@ function brPruefen(s,ganz,z,n,pos){
   if(/[A-Za-z0-9äöüßÄÖÜ(\/]/.test(nach)) return false;
   const roh=x=>x.replace(/[\uE000-\uE0FF]/g,'');
   const zr=roh(z), nr=roh(n);
-  if(zr.split(/[ \u00a0]?·[ \u00a0]?/).every(t=>BR_ZAEHLER_EINH.includes(t))&&BR_NENNER_EINH.includes(nr)) return false;   /* m/s, N·m/s ... */
-  if(zr==='1'&&/^(s|K|h|min)$/.test(nr)) return false;                         /* 1/K, 1/s */
   if(/^[A-Za-z]$/.test(zr)&&zr.toLowerCase()===nr.toLowerCase()) return false;  /* (d/D)ie */
   if(/^\d{1,2}$/.test(zr)&&/^(19|20)\d\d$/.test(nr)) return false;              /* 03/2023 */
-  if(brEinheitenKlammer(zr)||brEinheitenKlammer(nr)) return false;              /* W/(m·K) */
   const mitEinh=x=>/\d[ \u00a0][A-Za-zµ°]/.test(x);                      /* 50 kN / 0,09 m² nur Zahl über Zahl */
   if((mitEinh(zr)||mitEinh(nr)) && !(/^\d/.test(zr)&&/^\d/.test(nr))) return false;
   const koefEinh=x=>{const m=/^\d+(?:,\d+)?([a-zα-ωπ²³]+)$/.exec(x); return m&&BR_EINH_WORT.test(m[1]);};
