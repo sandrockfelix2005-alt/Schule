@@ -24,6 +24,8 @@ Diese Kapitel ersetzen die gedruckten Unterlagen. Jedes Kapitel enthält:
 | LM1 | K1 | Mathematische Zahlendarstellungen | ✅ |
 | LM1 | K2 | Zahlenmengen (ℕ, ℤ, ℚ, ℝ, ℂ) | ✅ |
 | LM1 | K3 | Grundrechenarten, Klammern, Binome, Polynomdivision | ✅ |
+| LM1 | K4 | Bruchrechnen | ✅ |
+| LM1 | K5 | Terme vereinfachen (Übungskapitel) | ✅ |
 | LM2 | K1 | Zuordnungen, Dreisatz, Äquivalenzumformungen | ✅ |
 | LM2 | K2 | Funktionen, Gerade, Nullstellen, Gleichungssysteme, Umkehrfunktion | ✅ |
 | LM3 | K1 | Quadratische Funktionen und Gleichungen | ✅ |

@@ -14,7 +14,7 @@ Hier laufen alle Unterlagen, Zusammenfassungen, Karteikarten und ein Lexikon zus
 | **`Zusammenfassungen/`** | Je Lernmodul **zwei Varianten**: *kompakt* (schneller Überblick zum Wiederholen) und *ausführlich* (detailliertes Nachschlagewerk mit Schritt-für-Schritt-Beispielen). |
 | **`Karteikarten/`** | Frage-Antwort-Karten zum Auswendiglernen. Als `.csv` direkt in **Anki** importierbar. |
 | **`Uebungsaufgaben/`** | Aufgaben zum Selbertesten mit **eingeklappten Lösungen**. |
-| **`Lernkapitel/`** | **Der vollständige Lehrstoff** in 24 Kapiteln (600 KB) – zum Lernen ohne gedruckte Hefte. Naturwissenschaft beginnt mit einem **Kapitel 0**, das die Grundlagen von vorn aufbaut. |
+| **`Lernkapitel/`** | **Der vollständige Lehrstoff** in 37 Kapiteln (rund 900 KB) – zum Lernen ohne gedruckte Hefte. Naturwissenschaft beginnt mit einem **Kapitel 0**, das die Grundlagen von vorn aufbaut. |
 | **`Formelsammlung/`** | Alle Formeln kompakt – Prüfungshilfsmittel-Training. |
 | **`Termine/`** | Der **Betreuungsplan des DAA** als PDF und ausgelesen als JSON. |
 | **`Lexikon/`** | Nachschlagewerk: Begriffe, Formeln und Regeln mit Erklärung **und Beispiel**. |
@@ -101,11 +101,12 @@ Beide bündeln alles in einer App für Handy und PC:
 | **Zusammenfassungen** | kompakt/ausführlich umschaltbar, je Modul |
 | **Karteikarten** | freies Üben nach Stapeln |
 | **Übungen** | 120 Aufgaben mit aufklappbarer Lösung, **Fehlerbuch** und Fortschrittsanzeige |
-| **Rechentrainer** | 23 Aufgabentypen mit **immer neuen Zahlen**, Rechenweg und Trefferquote je Thema |
+| **Rechentrainer** | 26 Aufgabentypen mit **immer neuen Zahlen**, Rechenweg und Trefferquote je Thema – drei davon zum **Terme vereinfachen**: Term eintippen, das Tool prüft, ob er stimmt und fertig zusammengefasst ist |
 | **Probeklausur** | 6 Klausuren – je 2 Varianten für Mathematik, Naturwissenschaft und Deutsch, 90 min mit Timer |
 | **Formelsammlung** | durchsuchbar + Trainer „Welche Formel brauche ich?“ |
-| **Lernkapitel** | **der komplette Lehrstoff in 24 Kapiteln** – ersetzt die gedruckten Hefte, mit **27 Grafiken zum Ausprobieren** direkt im Text |
+| **Lernkapitel** | **der komplette Lehrstoff in 37 Kapiteln**, darunter das Übungskapitel **Terme vereinfachen** – ersetzt die gedruckten Hefte, mit **27 Grafiken zum Ausprobieren** direkt im Text |
 | **Original-PDFs** | alle 14 DAA-Dokumente direkt öffnen oder aufs Gerät speichern |
+| **Unterlagen von Lars** | Links auf seine digitale Wiederholung von Mathe LM 1–3 und sein Mathe-Selbstlernprogramm; in den Lernkapiteln Mathe LM 1–3 steht der passende Link direkt dabei |
 | **Lexikon** | 74 Begriffe mit ausführlicher Erklärung |
 | **`tools/bauen.py`** | baut die drei Fassungen neu – nach einem Container-Reset genügt dieser Aufruf |
 | **Notizen** | eigene Merker je Modul (bleiben auf dem Gerät) |
