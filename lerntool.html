@@ -891,6 +891,39 @@
     background:var(--surface-2);color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:550}
   .videolink::before{content:"▶";font-size:9px;color:var(--mark)}
   .videolink:hover{border-color:var(--ink)}
+  /* Spickzettel Rechengesetze */
+  #f-gesetze{margin-top:14px}
+  .gsprung{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .gsprung a{padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px}
+  .gsprung a:hover{border-color:var(--ink)}
+  .gkarte{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 22px;overflow:hidden;scroll-margin-top:64px}
+  .gkarte header{padding:14px 18px 12px;border-bottom:3px solid var(--accent);background:var(--surface-2)}
+  .gkarte h2{margin:0;font-size:21px}
+  .gkarte header p{margin:4px 0 0;color:var(--muted);font-size:14px}
+  .grow{display:grid;grid-template-columns:190px 1fr 1fr;gap:6px 18px;align-items:center;padding:11px 18px;border-bottom:1px solid var(--line-soft)}
+  .grow:nth-child(even){background:color-mix(in srgb,var(--surface-2) 45%,transparent)}
+  .gname{font-weight:650;font-size:14px;color:var(--muted)}
+  .gformel{font-size:19px;font-weight:600;line-height:1.9}
+  .gbsp{font-size:15.5px;color:var(--muted);line-height:1.9}
+  .gbsp::before{content:"z. B.  ";font-size:12px;letter-spacing:.04em;text-transform:uppercase;white-space:pre}
+  .gachtung{padding:12px 18px 6px;background:var(--fehler-bg);border-top:1px solid var(--fehler-line)}
+  .gachtung b{color:var(--fehler)}
+  .gachtung ul{margin:6px 0 6px;padding-left:20px;line-height:1.9;font-size:15px}
+  #f-gesetze sup{font-size:.66em;line-height:0}
+  #f-gesetze .bruch.klein{font-size:.85em}
+  #f-gesetze sup .bruch{vertical-align:.15em}
+  .wz{display:inline-flex;align-items:stretch;white-space:nowrap;vertical-align:middle}
+  .wz .wi{font-size:.6em;margin-right:-.42em;align-self:flex-start;line-height:1;padding-top:.05em}
+  .wz .wsym{font-size:1.08em;line-height:1}
+  .wz .rad{border-top:1.6px solid currentColor;padding:.12em .15em 0 .1em;margin-left:-.02em;display:inline-block;line-height:1.35}
+  .wz .rad .bruch{vertical-align:middle}
+  .kgesetzlink{display:inline-flex;align-items:center;gap:8px;margin:2px 0 14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--accent-soft);color:var(--ink);font-weight:600;font-size:14.5px;cursor:pointer}
+  .kgesetzlink:hover{border-color:var(--ink)}
+  @media (max-width:700px){
+    .grow{grid-template-columns:1fr;gap:2px;padding:11px 14px}
+    .gformel{font-size:18px}
+    .gkarte{scroll-margin-top:140px}
+  }
 </style>
 
 <header class="topbar">
@@ -1252,13 +1285,14 @@
       <div class="kicker">Formelsammlung</div>
       <h1>Formeln finden</h1>
       <p class="lead">In beiden Prüfungen ist die Formelsammlung das <strong>einzige Hilfsmittel</strong> – hier trainierst du, die richtige Formel schnell zu finden.</p>
-      <div class="seg" id="fmode"><button data-m="liste" class="on">Nachschlagen</button><button data-m="train">Trainer</button></div>
+      <div class="seg" id="fmode"><button data-m="liste" class="on">Nachschlagen</button><button data-m="gesetze">Rechengesetze</button><button data-m="train">Trainer</button></div>
       <div id="f-liste">
         <input class="search" id="fsearch" placeholder="Suchen: z. B. Wärmemenge, Pythagoras, Wirkungsgrad …" />
         <div class="modpick" id="ffach"></div>
         <div class="lexcount" id="fcount"></div>
         <div id="formel-out"></div>
       </div>
+<div id="f-gesetze" class="nobruch" style="display:none"><div class="gsprung"><a href="#g-potenz">Potenzen</a><a href="#g-wurzel">Wurzeln</a><a href="#g-log">Logarithmen</a></div><p class="hint" style="margin:0 0 6px">Alle drei hängen zusammen: Wurzeln sind Potenzen mit Bruch-Exponent, und die Logarithmengesetze sind die Potenzgesetze „rückwärts“.</p><section class="gkarte" id="g-potenz"><header><h2>Potenzgesetze</h2><p>Basis<sup>Exponent</sup> · gilt für a, b ≠ 0</p></header><div class="grows"><div class="grow"><div class="gname">Gleiche Basis · mal</div><div class="gformel">a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup></div><div class="gbsp">x<sup>2</sup> · x<sup>3</sup> = x<sup>5</sup></div></div><div class="grow"><div class="gname">Gleiche Basis · geteilt</div><div class="gformel"><span class="bruch"><span class="bz">a<sup>m</sup></span><span class="bn">a<sup>n</sup></span></span> = a<sup>m−n</sup></div><div class="gbsp"><span class="bruch"><span class="bz">x<sup>5</sup></span><span class="bn">x<sup>2</sup></span></span> = x<sup>3</sup></div></div><div class="grow"><div class="gname">Gleicher Exponent · mal</div><div class="gformel">a<sup>n</sup> · b<sup>n</sup> = (a · b)<sup>n</sup></div><div class="gbsp">2<sup>3</sup> · 5<sup>3</sup> = 10<sup>3</sup> = 1000</div></div><div class="grow"><div class="gname">Gleicher Exponent · geteilt</div><div class="gformel"><span class="bruch"><span class="bz">a<sup>n</sup></span><span class="bn">b<sup>n</sup></span></span> = (<span class="bruch"><span class="bz">a</span><span class="bn">b</span></span>)<sup>n</sup></div><div class="gbsp"><span class="bruch"><span class="bz">6<sup>2</sup></span><span class="bn">3<sup>2</sup></span></span> = 2<sup>2</sup> = 4</div></div><div class="grow"><div class="gname">Potenz potenzieren</div><div class="gformel">(a<sup>m</sup>)<sup>n</sup> = a<sup>m · n</sup></div><div class="gbsp">(x<sup>2</sup>)<sup>3</sup> = x<sup>6</sup></div></div><div class="grow"><div class="gname">Exponent 0 und 1</div><div class="gformel">a<sup>0</sup> = 1 &nbsp;·&nbsp; a<sup>1</sup> = a</div><div class="gbsp">5<sup>0</sup> = 1</div></div><div class="grow"><div class="gname">Negativer Exponent</div><div class="gformel">a<sup>−n</sup> = <span class="bruch"><span class="bz">1</span><span class="bn">a<sup>n</sup></span></span></div><div class="gbsp">2<sup>−3</sup> = <span class="bruch"><span class="bz">1</span><span class="bn">8</span></span> &nbsp;·&nbsp; 10<sup>−3</sup> = 0,001</div></div><div class="grow"><div class="gname">Bruch als Exponent</div><div class="gformel">a<sup><span class="bruch klein"><span class="bz">1</span><span class="bn">n</span></span></sup> = <span class="wz"><sup class="wi">n</sup><span class="wsym">√</span><span class="rad">a</span></span> &nbsp;·&nbsp; a<sup><span class="bruch klein"><span class="bz">m</span><span class="bn">n</span></span></sup> = <span class="wz"><sup class="wi">n</sup><span class="wsym">√</span><span class="rad">a<sup>m</sup></span></span></div><div class="gbsp">8<sup><span class="bruch klein"><span class="bz">2</span><span class="bn">3</span></span></sup> = <span class="wz"><sup class="wi">3</sup><span class="wsym">√</span><span class="rad">8<sup>2</sup></span></span> = 4</div></div></div><div class="gachtung"><b>⚠️ Typische Fehler</b><ul><li>Bei <b>Plus/Minus</b> gibt es kein Potenzgesetz: a<sup>2</sup> + a<sup>3</sup> ≠ a<sup>5</sup>. Zusammenfassen geht nur bei gleichen Potenzen: 2x<sup>3</sup> + 5x<sup>3</sup> = 7x<sup>3</sup>.</li><li>Die Basis wird <b>nicht</b> mitmultipliziert: 2<sup>3</sup> · 2<sup>4</sup> = 2<sup>7</sup>, nicht 4<sup>7</sup>.</li><li>Vorzeichen: (−2)<sup>2</sup> = 4, aber −2<sup>2</sup> = −4.</li><li>(a + b)<sup>2</sup> ≠ a<sup>2</sup> + b<sup>2</sup> → binomische Formel: a<sup>2</sup> + 2ab + b<sup>2</sup>.</li></ul></div></section><section class="gkarte" id="g-wurzel"><header><h2>Wurzelgesetze</h2><p><span class="wz"><sup class="wi">n</sup><span class="wsym">√</span><span class="rad">a</span></span> = a<sup><span class="bruch klein"><span class="bz">1</span><span class="bn">n</span></span></sup> · gilt für a, b ≥ 0 und gleichen Wurzelexponenten n</p></header><div class="grows"><div class="grow"><div class="gname">Produkt</div><div class="gformel"><span class="wz"><span class="wsym">√</span><span class="rad">a</span></span> · <span class="wz"><span class="wsym">√</span><span class="rad">b</span></span> = <span class="wz"><span class="wsym">√</span><span class="rad">a · b</span></span></div><div class="gbsp"><span class="wz"><span class="wsym">√</span><span class="rad">12</span></span> · <span class="wz"><span class="wsym">√</span><span class="rad">3</span></span> = <span class="wz"><span class="wsym">√</span><span class="rad">36</span></span> = 6</div></div><div class="grow"><div class="gname">Quotient</div><div class="gformel"><span class="bruch"><span class="bz"><span class="wz"><span class="wsym">√</span><span class="rad">a</span></span></span><span class="bn"><span class="wz"><span class="wsym">√</span><span class="rad">b</span></span></span></span> = <span class="wz"><span class="wsym">√</span><span class="rad"><span class="bruch"><span class="bz">a</span><span class="bn">b</span></span></span></span></div><div class="gbsp"><span class="bruch"><span class="bz"><span class="wz"><span class="wsym">√</span><span class="rad">98</span></span></span><span class="bn"><span class="wz"><span class="wsym">√</span><span class="rad">2</span></span></span></span> = <span class="wz"><span class="wsym">√</span><span class="rad">49</span></span> = 7</div></div><div class="grow"><div class="gname">Wurzel als Potenz</div><div class="gformel"><span class="wz"><sup class="wi">n</sup><span class="wsym">√</span><span class="rad">a</span></span> = a<sup><span class="bruch klein"><span class="bz">1</span><span class="bn">n</span></span></sup></div><div class="gbsp"><span class="wz"><sup class="wi">3</sup><span class="wsym">√</span><span class="rad">8</span></span> = 8<sup><span class="bruch klein"><span class="bz">1</span><span class="bn">3</span></span></sup> = 2</div></div><div class="grow"><div class="gname">Wurzel aus Potenz</div><div class="gformel"><span class="wz"><sup class="wi">n</sup><span class="wsym">√</span><span class="rad">a<sup>m</sup></span></span> = a<sup><span class="bruch klein"><span class="bz">m</span><span class="bn">n</span></span></sup> = (<span class="wz"><sup class="wi">n</sup><span class="wsym">√</span><span class="rad">a</span></span>)<sup>m</sup></div><div class="gbsp"><span class="wz"><sup class="wi">3</sup><span class="wsym">√</span><span class="rad">x<sup>6</sup></span></span> = x<sup>2</sup></div></div><div class="grow"><div class="gname">Wurzel aus Wurzel</div><div class="gformel"><span class="wz"><sup class="wi">m</sup><span class="wsym">√</span><span class="rad"><span class="wz"><sup class="wi">n</sup><span class="wsym">√</span><span class="rad">a</span></span></span></span> = <span class="wz"><sup class="wi">m·n</sup><span class="wsym">√</span><span class="rad">a</span></span></div><div class="gbsp"><span class="wz"><span class="wsym">√</span><span class="rad"><span class="wz"><sup class="wi">3</sup><span class="wsym">√</span><span class="rad">64</span></span></span></span> = <span class="wz"><sup class="wi">6</sup><span class="wsym">√</span><span class="rad">64</span></span> = 2</div></div><div class="grow"><div class="gname">Hin und zurück</div><div class="gformel">(<span class="wz"><span class="wsym">√</span><span class="rad">a</span></span>)<sup>2</sup> = a &nbsp;·&nbsp; <span class="wz"><span class="wsym">√</span><span class="rad">a<sup>2</sup></span></span> = |a|</div><div class="gbsp">(<span class="wz"><span class="wsym">√</span><span class="rad">7</span></span>)<sup>2</sup> = 7 &nbsp;·&nbsp; <span class="wz"><span class="wsym">√</span><span class="rad">(−7)<sup>2</sup></span></span> = 7</div></div><div class="grow"><div class="gname">Teilweise Wurzelziehen</div><div class="gformel"><span class="wz"><span class="wsym">√</span><span class="rad">a<sup>2</sup> · b</span></span> = a · <span class="wz"><span class="wsym">√</span><span class="rad">b</span></span></div><div class="gbsp"><span class="wz"><span class="wsym">√</span><span class="rad">50</span></span> = <span class="wz"><span class="wsym">√</span><span class="rad">25 · 2</span></span> = 5<span class="wz"><span class="wsym">√</span><span class="rad">2</span></span></div></div><div class="grow"><div class="gname">Wurzel aus dem Nenner</div><div class="gformel"><span class="bruch"><span class="bz">1</span><span class="bn"><span class="wz"><span class="wsym">√</span><span class="rad">a</span></span></span></span> = <span class="bruch"><span class="bz"><span class="wz"><span class="wsym">√</span><span class="rad">a</span></span></span><span class="bn">a</span></span></div><div class="gbsp"><span class="bruch"><span class="bz">1</span><span class="bn"><span class="wz"><span class="wsym">√</span><span class="rad">2</span></span></span></span> = <span class="bruch"><span class="bz"><span class="wz"><span class="wsym">√</span><span class="rad">2</span></span></span><span class="bn">2</span></span> ≈ 0,707</div></div></div><div class="gachtung"><b>⚠️ Typische Fehler</b><ul><li>Bei <b>Plus/Minus</b> gibt es kein Wurzelgesetz: <span class="wz"><span class="wsym">√</span><span class="rad">9 + 16</span></span> = <span class="wz"><span class="wsym">√</span><span class="rad">25</span></span> = 5, aber <span class="wz"><span class="wsym">√</span><span class="rad">9</span></span> + <span class="wz"><span class="wsym">√</span><span class="rad">16</span></span> = 7.</li><li>Verschiedene Wurzelexponenten nicht zusammenziehen: <span class="wz"><span class="wsym">√</span><span class="rad">a</span></span> · <span class="wz"><sup class="wi">3</sup><span class="wsym">√</span><span class="rad">b</span></span> bleibt so (erst in Potenzen umschreiben).</li><li>Unter einer geraden Wurzel (√, <span class="wz"><sup class="wi">4</sup><span class="wsym">√</span><span class="rad"></span></span> …) darf keine negative Zahl stehen.</li></ul></div></section><section class="gkarte" id="g-log"><header><h2>Logarithmengesetze</h2><p>lg = log<sub>10</sub> · ln = log<sub>e</sub> · gilt für u, v &gt; 0</p></header><div class="grows"><div class="grow"><div class="gname">Definition</div><div class="gformel">log<sub>a</sub> b = x &nbsp;⟺&nbsp; a<sup>x</sup> = b</div><div class="gbsp">log<sub>2</sub> 8 = 3, weil 2<sup>3</sup> = 8</div></div><div class="grow"><div class="gname">Produkt</div><div class="gformel">lg(u · v) = lg u + lg v</div><div class="gbsp">lg 200 = lg 2 + lg 100 = lg 2 + 2</div></div><div class="grow"><div class="gname">Quotient</div><div class="gformel">lg <span class="bruch"><span class="bz">u</span><span class="bn">v</span></span> = lg u − lg v</div><div class="gbsp">lg <span class="bruch"><span class="bz">x</span><span class="bn">y</span></span> = lg x − lg y</div></div><div class="grow"><div class="gname">Potenz</div><div class="gformel">lg(u<sup>n</sup>) = n · lg u</div><div class="gbsp">lg(x<sup>3</sup>y<sup>2</sup>) = 3 lg x + 2 lg y</div></div><div class="grow"><div class="gname">Wurzel</div><div class="gformel">lg <span class="wz"><sup class="wi">n</sup><span class="wsym">√</span><span class="rad">u</span></span> = <span class="bruch"><span class="bz">1</span><span class="bn">n</span></span> · lg u</div><div class="gbsp">lg <span class="wz"><span class="wsym">√</span><span class="rad">10</span></span> = <span class="bruch"><span class="bz">1</span><span class="bn">2</span></span></div></div><div class="grow"><div class="gname">Sonderwerte</div><div class="gformel">lg 1 = 0 &nbsp;·&nbsp; lg 10 = 1 &nbsp;·&nbsp; lg 10<sup>n</sup> = n</div><div class="gbsp">lg 1000 = 3 &nbsp;·&nbsp; lg 0,01 = −2</div></div><div class="grow"><div class="gname">Basiswechsel</div><div class="gformel">log<sub>a</sub> x = <span class="bruch"><span class="bz">lg x</span><span class="bn">lg a</span></span></div><div class="gbsp">log<sub>5</sub> 200 = <span class="bruch"><span class="bz">lg 200</span><span class="bn">lg 5</span></span> ≈ 3,292</div></div><div class="grow"><div class="gname">Exponentialgleichung</div><div class="gformel">a<sup>x</sup> = b &nbsp;→&nbsp; x = <span class="bruch"><span class="bz">lg b</span><span class="bn">lg a</span></span></div><div class="gbsp">2<sup>x</sup> = 32 → x = <span class="bruch"><span class="bz">lg 32</span><span class="bn">lg 2</span></span> = 5</div></div></div><div class="gachtung"><b>⚠️ Typische Fehler</b><ul><li>lg(u + v) ≠ lg u + lg v – für Plus gibt es kein Gesetz.</li><li>lg(u · v) ≠ lg u · lg v &nbsp;und&nbsp; <span class="bruch"><span class="bz">lg u</span><span class="bn">lg v</span></span> ≠ lg <span class="bruch"><span class="bz">u</span><span class="bn">v</span></span>.</li><li>Logarithmus von 0 oder einer negativen Zahl gibt es nicht.</li><li>Bei der Exponentialgleichung erst allein stellen: 3 · 2<sup>x</sup> = 96 → 2<sup>x</sup> = 32.</li></ul></div></section></div>
       <div id="f-train" style="display:none">
         <div class="panel"><strong>Welche Formel brauchst du?</strong><p style="margin:8px 0 0" id="ft-frage"></p></div>
         <div id="ft-opts" class="ft-opts"></div>
@@ -2535,13 +2569,23 @@ const FORMELN = [
  ["Mathematik","Potenzen","Potenz mal Potenz","aᵐ · aⁿ = aᵐ⁺ⁿ","gleiche Basis: Exponenten addieren"],
  ["Mathematik","Potenzen","Potenz durch Potenz","aᵐ : aⁿ = aᵐ⁻ⁿ",""],
  ["Mathematik","Potenzen","Potenz potenzieren","(aᵐ)ⁿ = aᵐ·ⁿ","Exponenten multiplizieren"],
- ["Mathematik","Potenzen","Negativer Exponent","a⁻ⁿ = 1 / aⁿ",""],
+ ["Mathematik","Potenzen","Gleicher Exponent mal","aⁿ · bⁿ = (a · b)ⁿ","Potenzgesetz"],
+ ["Mathematik","Potenzen","Gleicher Exponent geteilt","aⁿ : bⁿ = (a : b)ⁿ","Potenzgesetz"],
+ ["Mathematik","Potenzen","Exponent null","a⁰ = 1","für a ≠ 0"],
+ ["Mathematik","Potenzen","Negativer Exponent","a⁻ⁿ = 1/aⁿ",""],
  ["Mathematik","Potenzen","Wurzel als Potenz","ⁿ√a = a^(1/n)",""],
+ ["Mathematik","Wurzeln","Wurzelgesetz Produkt","√a · √b = √(a · b)","gleicher Wurzelexponent; für Plus gilt es nicht"],
+ ["Mathematik","Wurzeln","Wurzelgesetz Quotient","√a : √b = √(a : b)",""],
+ ["Mathematik","Wurzeln","Wurzel aus Potenz","ⁿ√(aᵐ) = a^(m/n)",""],
+ ["Mathematik","Wurzeln","Wurzel aus Wurzel","ᵐ√(ⁿ√a) = ᵐ·ⁿ√a","Wurzelexponenten malnehmen"],
+ ["Mathematik","Wurzeln","Teilweise Wurzelziehen","√(a² · b) = a · √b","√50 = 5√2"],
  ["Mathematik","Logarithmus","Definition","log_a b = y  ⟺  aʸ = b","b = Numerus"],
  ["Mathematik","Logarithmus","Basiswechsel","log_a x = lg x / lg a","für den Taschenrechner"],
  ["Mathematik","Logarithmus","Produktregel","lg(u · v) = lg u + lg v",""],
  ["Mathematik","Logarithmus","Quotientenregel","lg(u / v) = lg u − lg v",""],
  ["Mathematik","Logarithmus","Potenzregel","lg(uⁿ) = n · lg u","Schlüssel für Exponentialgleichungen"],
+ ["Mathematik","Logarithmus","Wurzelregel","lg(ⁿ√u) = (1/n) · lg u",""],
+ ["Mathematik","Logarithmus","Sonderwerte","lg 1 = 0 · lg 10 = 1 · lg 10ⁿ = n",""],
  ["Mathematik","Logarithmus","Exponentialgleichung","aˣ = b → x = lg b / lg a","beide Seiten logarithmieren"],
  ["Mathematik","Geometrie","Satz des Pythagoras","a² + b² = c²","nur im rechtwinkligen Dreieck, c = Hypotenuse"],
  ["Mathematik","Geometrie","Winkelsumme Dreieck","α + β + γ = 180°",""],
@@ -3514,6 +3558,13 @@ function openKap(i){
   const vb=videoBlock(KAP[kFach].f,k.t);
   if(vb){ const hs=box.querySelectorAll('h1'), nach=hs[1]||hs[0];
     if(nach) nach.after(vb); else box.prepend(vb); }
+  /* Sprung zum Spickzettel bei den Gesetz-Abschnitten */
+  box.querySelectorAll('h2').forEach(hd=>{
+    const m=hd.textContent.match(/Die (Potenz|Wurzel|Logarithmen)gesetze/); if(!m) return;
+    const teil={Potenz:'potenz',Wurzel:'wurzel',Logarithmen:'log'}[m[1]];
+    const bt=document.createElement('button'); bt.className='kgesetzlink';
+    bt.textContent='📌 Alle Rechengesetze auf einen Blick'; bt.onclick=()=>gesetzeOeffnen(teil);
+    hd.after(bt);});
   mountViz(box);
   document.getElementById('kap-nav').style.display='flex';
   renderKapListe();
@@ -3910,11 +3961,23 @@ function newFT(){
 document.getElementById('ft-next').onclick=()=>{ftIdx++;newFT();};
 document.querySelectorAll('#fmode button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#fmode button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-  const t=b.dataset.m==='train';
-  document.getElementById('f-train').style.display=t?'':'none';
-  document.getElementById('f-liste').style.display=t?'none':'';
-  if(t)newFT();
+  fModus(b.dataset.m);
 });
+function fModus(m){
+  document.querySelectorAll('#fmode button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));
+  document.getElementById('f-train').style.display=m==='train'?'':'none';
+  document.getElementById('f-liste').style.display=m==='liste'?'':'none';
+  document.getElementById('f-gesetze').style.display=m==='gesetze'?'':'none';
+  if(m==='train')newFT();
+}
+/* Spickzettel Rechengesetze öffnen, optional direkt bei Potenz/Wurzel/Log */
+function gesetzeOeffnen(teil){
+  show('formeln'); renderFFach(); renderFormeln(); fModus('gesetze');
+  const z=teil&&document.getElementById('g-'+teil);
+  if(z) setTimeout(()=>z.scrollIntoView({behavior:'smooth',block:'start'}),60); else window.scrollTo(0,0);
+}
+document.querySelectorAll('#f-gesetze .gsprung a').forEach(a=>a.onclick=e=>{e.preventDefault();
+  document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'});});
 document.getElementById('fsearch').addEventListener('input',renderFormeln);
 
 /* ================= NOTIZEN ================= */
@@ -7851,6 +7914,8 @@ function globalSearch(q){
   const U=curData().UEB;
   Object.keys(U).forEach(k=>U[k].forEach(a=>{if((a[0]+' '+a[1]).toLowerCase().includes(q))
     res.push({t:'Übung · '+k,h:hl(a[0],q),p:'Lösung: '+hl(a[1],q),go:()=>{show('uebung');curUeb=k;renderUebPicks();renderUeb();}});}));
+  {const gt=/potenz|wurzel|logarith|\blg\b|\blog|gesetz|exponent/.test(q)?(/wurzel/.test(q)?'wurzel':/log|\blg\b/.test(q)?'log':'potenz'):'';
+   if(gt)res.push({t:'Spickzettel',h:'Rechengesetze auf einen Blick',p:'Alle Potenz-, Wurzel- und Logarithmengesetze mit Beispielen und typischen Fehlern.',go:()=>gesetzeOeffnen(gt)});}
   FORMELN.forEach(f=>{if((f[0]+' '+f[1]+' '+f[2]+' '+f[3]+' '+f[4]).toLowerCase().includes(q))
     res.push({t:'Formel · '+f[1],h:hl(f[2],q),p:'<span class="formula">'+esc(f[3])+'</span>',go:()=>{show('formeln');document.getElementById('fsearch').value=f[2];fFach='alle';renderFFach();renderFormeln();}});});
   LEX.forEach(e=>{if((e[0]+' '+e[1]+' '+e[2]+' '+e[3]).toLowerCase().includes(q))

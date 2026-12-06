@@ -110,6 +110,7 @@ Beide bündeln alles in einer App für Handy und PC:
 | **Original-PDFs** | alle 14 DAA-Dokumente direkt öffnen oder aufs Gerät speichern |
 | **Unterlagen von Lars** | Links auf seine digitale Wiederholung von Mathe LM 1–3 und sein Mathe-Selbstlernprogramm; in den Lernkapiteln Mathe LM 1–3 steht der passende Link direkt dabei |
 | **Erklärvideos** | In jedem der 37 Lernkapitel 1–5 passende Videos bei Studyflix (125 Links, aus deren Video-Übersicht ausgewählt und auf Erreichbarkeit geprüft) |
+| **Rechengesetze** | Formelsammlung → Reiter „Rechengesetze“: alle Potenz-, Wurzel- und Logarithmengesetze mit Beispielen und typischen Fehlern; auch über die Suche und aus den Kapiteln erreichbar |
 | **Brüche** | Werden beim Anzeigen überall als Bruch mit Bruchstrich gesetzt (Kapitel, Rechentrainer, Quiz, Zeichnungen), auch Einheiten wie m/s, kN/m² oder €/m³; Daten (03/2023), Betonsorten (C25/30) und Wortpaare (und/oder) bleiben mit Schrägstrich |
 | **Lexikon** | 74 Begriffe mit ausführlicher Erklärung |
 | **`tools/bauen.py`** | baut die drei Fassungen neu – nach einem Container-Reset genügt dieser Aufruf |
