@@ -1,5 +1,13 @@
 # 📆 Präsenztermine in den Handy-Kalender
 
+> **Neu (Stand 19.12.2026):** **`DAA-Samstagsplan-1b-2b.ics`** – der aktuelle Samstagsplan „Mein Plan“ für Klasse 1b (WS) → 2b (SS):
+> 17 Samstage vom **19.12.2026 bis 25.09.2027**, je ein Eintrag mit Fach, Lernabschnitt, Dozent und **Raum**,
+> Erinnerung am Vorabend um 18:00 Uhr und eine Stunde vorher. Die Daten stehen in
+> `Termine/Samstagsplan_1b-2b_2026-27.json`, neu bauen mit `python3 tools/samstagsplan_kalender.py`.
+> Beim erneuten Import einer neu gebauten Datei werden die Einträge aktualisiert, nicht verdoppelt.
+>
+> Die ältere Datei `DAA-Praesenztermine.ics` (Betreuungsplan vom 22.09.2026) bleibt nur zum Nachsehen.
+
 Die Datei **`DAA-Praesenztermine.ics`** enthält alle Präsenztermine als Kalendereinträge:
 
 - **Zeit:** jeden Samstag **8:00 – 13:00 Uhr**

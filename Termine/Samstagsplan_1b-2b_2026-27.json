@@ -1,0 +1,24 @@
+{
+  "quelle": "Samstagsplan Studierende · DAA-Technikum Kassel · Mein Plan · Klasse 1b (WS) → 2b (SS)",
+  "stand": "Stundenplan WS 2026/27 (V3) und SS 2027 (V9, Entwurf), Räume ab 05.12.2026",
+  "abgelesen": "19.12.2026",
+  "tage": [
+    {"datum":"19.12.2026","bloecke":[["08:00","09:30","Mathe","LA 4","Lars Bruchhäuser","1b","106"],["09:45","13:00","Mathe","LA 5","Lars Bruchhäuser","1b","106"]]},
+    {"datum":"30.01.2027","bloecke":[["08:00","09:30","Mathe","LA 6","Lars Bruchhäuser","1b","206"],["09:45","13:00","Mathe","LA 8","Lars Bruchhäuser","1b","206"],["13:00","13:45","Beratung","","Lars Bruchhäuser","1b","206"]]},
+    {"datum":"06.02.2027","bloecke":[["08:00","09:30","Physik","LA 8","Andreas Hörl","1b","206"],["09:45","12:15","Physik","LA 9","Andreas Hörl","1b","206"],["12:15","13:00","Physik","LA 10","Andreas Hörl","1b","206"]]},
+    {"datum":"13.02.2027","bloecke":[["08:00","13:00","Physik","LA 10","Andreas Hörl","1b","106"]]},
+    {"datum":"20.02.2027","bloecke":[["08:00","08:45","Mathe","LA 8","Lars Bruchhäuser","1b","106"],["08:45","13:00","Mathe","LA 9","Lars Bruchhäuser","1b","106"],["13:00","13:45","Beratung","","Lars Bruchhäuser","1b","106"]]},
+    {"datum":"10.04.2027","bloecke":[["08:00","12:15","Deutsch","LA 4","Gerald Johannes","2b","206"],["12:15","13:00","Deutsch","LA 8","Gerald Johannes","2b","206"]]},
+    {"datum":"17.04.2027","bloecke":[["08:00","11:15","Deutsch","LA 8","Gerald Johannes","2b","206"],["11:30","13:00","Deutsch","LA 11","Gerald Johannes","2b","206"]]},
+    {"datum":"24.04.2027","bloecke":[["08:00","13:45","Physik","LA 2","Lars Bruchhäuser","2b","206"]]},
+    {"datum":"22.05.2027","bloecke":[["08:00","10:30","Deutsch","LA 11","Gerald Johannes","2b","206"],["10:30","12:15","Deutsch","LA 12","Gerald Johannes","2b","206"]]},
+    {"datum":"05.06.2027","bloecke":[["08:00","13:00","Mathe","LA 3","Andreas Hörl","2b","206"]]},
+    {"datum":"12.06.2027","bloecke":[["08:00","13:00","Mathe","LA 5","Andreas Hörl","2b","206"]]},
+    {"datum":"19.06.2027","bloecke":[["08:00","13:00","Physik","LA 7","Lars Bruchhäuser","2b","206"]]},
+    {"datum":"14.08.2027","bloecke":[["08:00","13:00","Physik","LA 9","Lars Bruchhäuser","2b","206"]]},
+    {"datum":"21.08.2027","bloecke":[["08:00","13:00","Englisch","LA 1","Dr. Eva Oppermann","2b","206"]]},
+    {"datum":"04.09.2027","bloecke":[["08:00","13:00","Englisch","LA 6","Dr. Eva Oppermann","2b","200"]]},
+    {"datum":"18.09.2027","bloecke":[["08:00","13:00","Englisch","LA 10","Dr. Eva Oppermann","2b","206"]]},
+    {"datum":"25.09.2027","bloecke":[["08:00","11:15","Physik","LA 12","Lars Bruchhäuser","2b","200"],["11:30","13:00","Beratung","","Lars Bruchhäuser","2b","200"]]}
+  ]
+}

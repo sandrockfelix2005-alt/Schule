@@ -50,7 +50,9 @@ def main():
     h = h[:m.start()] + block + h[m.end():]
 
     # Die fertige Kalenderdatei mit einbetten, damit der Knopf im Tool sie liefert
-    ics = BASIS/'DAA-Praesenztermine.ics'
+    # Der Samstagsplan (mit Raeumen, bis Sept. 2027) ersetzt den alten Betreuungsplan-Kalender
+    ics = BASIS/'DAA-Samstagsplan-1b-2b.ics'
+    if not ics.exists(): ics = BASIS/'DAA-Praesenztermine.ics'
     if ics.exists():
         text = ics.read_text(encoding='utf-8').replace('\r\n', '\n')
         # Ersetzung als Funktion: sonst deutet re.sub die Backslashes im
